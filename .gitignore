@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+.pycache/
+*.py[cod]
+.env
+
+# Large or unrelated local processing artifacts
+outputs/asr_transcripts_filled/
+outputs/.DS_Store
+
+# Ad-hoc analysis exports
+partials_wrong_*.csv
