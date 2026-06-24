@@ -98,6 +98,15 @@ pip install -r requirements.txt
 ## Configure an endpoint
 
 The endpoint must implement the OpenAI-compatible `/v1/chat/completions` API.
+For OpenAI-hosted GPT models, set only your OpenAI API key and omit
+`--base-url`:
+
+```bash
+export OPENAI_API_KEY="your-token"
+```
+
+For Hugging Face or another OpenAI-compatible endpoint, set the endpoint URL and
+model/deployment identifier:
 
 ```bash
 export HF_BASE_URL="https://your-endpoint.example/v1"
@@ -114,7 +123,19 @@ Do not commit tokens. See `.env.example` for the supported variables.
 
 ## Run scoring
 
-First validate the data and configuration without making API calls:
+The scorer writes two columns per run to `ROARS_llm_judged.csv`:
+
+```text
+llm_judge_2class_<run_name>
+llm_judge_3class_<run_name>
+```
+
+Use a stable, unique `--run-name` for each model/prompt/context combination.
+Existing committed columns include GPT-3.5, GPT-4, GPT-4.1, GPT-4o-mini, and
+Qwen3.6 runs.
+
+First validate the data and configuration without making API calls. For the
+current Qwen run:
 
 ```bash
 python llm_judge_scoring.py \
@@ -136,7 +157,7 @@ python llm_judge_scoring.py \
   --limit 10
 ```
 
-Run or resume the full evaluation:
+Run or resume the full Qwen evaluation:
 
 ```bash
 python llm_judge_scoring.py \
@@ -148,6 +169,86 @@ python llm_judge_scoring.py \
 
 The runner checkpoints progress in `ROARS_llm_judged.csv` and skips valid labels
 already present for the same run name.
+
+### OpenAI GPT runs
+
+For OpenAI-hosted GPT models, omit `--base-url` and do not use
+`--disable-thinking`. These examples reproduce the committed GPT run names.
+
+GPT-3.5 zero-shot, passage context:
+
+```bash
+python llm_judge_scoring.py \
+  --model gpt-3.5-turbo \
+  --run-name gpt35_zeroshot_passage_v1 \
+  --prompt-mode zero_shot \
+  --context-mode passage
+```
+
+GPT-3.5 few-shot, passage context:
+
+```bash
+python llm_judge_scoring.py \
+  --model gpt-3.5-turbo \
+  --run-name gpt35_fewshot_passage_v1 \
+  --prompt-mode few_shot \
+  --context-mode passage
+```
+
+GPT-4 zero-shot, passage context:
+
+```bash
+python llm_judge_scoring.py \
+  --model gpt-4 \
+  --run-name gpt4_zeroshot_passage_v1 \
+  --prompt-mode zero_shot \
+  --context-mode passage
+```
+
+GPT-4.1 zero-shot, passage context:
+
+```bash
+python llm_judge_scoring.py \
+  --model gpt-4.1 \
+  --run-name gpt41_zeroshot_passage_v1 \
+  --prompt-mode zero_shot \
+  --context-mode passage
+```
+
+GPT-4.1 few-shot, passage context:
+
+```bash
+python llm_judge_scoring.py \
+  --model gpt-4.1 \
+  --run-name gpt41_fewshot_passage_v1 \
+  --prompt-mode few_shot \
+  --context-mode passage
+```
+
+GPT-4.1 zero-shot, full-story context:
+
+```bash
+python llm_judge_scoring.py \
+  --model gpt-4.1 \
+  --run-name gpt41_zeroshot_fullstory_v1 \
+  --prompt-mode zero_shot \
+  --context-mode full_story
+```
+
+GPT-4.1 few-shot, full-story context:
+
+```bash
+python llm_judge_scoring.py \
+  --model gpt-4.1 \
+  --run-name gpt41_fewshot_fullstory_v1 \
+  --prompt-mode few_shot \
+  --context-mode full_story
+```
+
+Model availability can vary by OpenAI account and over time. If a legacy model
+identifier is unavailable, replace `--model` with the accessible deployment name
+while keeping the same `--run-name` only if you intentionally want to overwrite
+or resume that exact historical run.
 
 ## Generate metrics
 
