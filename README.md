@@ -45,11 +45,13 @@ were predicted as partial.
 The shared results table is maintained in
 [Global_Evaluation_Results](https://docs.google.com/spreadsheets/d/1jpwJNx-R6Gaa0J-FBx3fQzuDVzZM8moaB8Poj0CihIY/edit).
 
-## Repository structure
+## Repository contents
 
 | File | Purpose |
 | --- | --- |
 | `ROARS.csv` | Source dataset |
+| `ROARS_datadictionary.csv` | Dataset column definitions |
+| `ROARS_RC_assessment.pdf` | Reading-comprehension assessment material |
 | `llm_judge_scoring.py` | Configurable OpenAI-compatible scoring runner |
 | `evaluate_llm_judge.py` | Combined summary metrics |
 | `evaluate_llm_judge_by_modality.py` | Written and spoken summary metrics |
@@ -58,9 +60,25 @@ The shared results table is maintained in
 | `export_roars_workbook.py` | Builds `ROARS_master_results.xlsx` |
 | `export_google_sheets_payload.py` | Builds rows for the shared Google Sheet |
 | `RUN_QWEN.md` | Detailed endpoint and execution instructions |
+| `requirements.txt` | Python dependencies for scoring and exports |
 
 Generated prediction and metric files are committed so results can be inspected
 without rerunning the endpoint.
+
+## Committed results
+
+The following generated artifacts are intentionally kept in the repository:
+
+- `ROARS_llm_judged.csv`: dataset plus LLM-judge prediction columns
+- `ROARS_llm_judge_metrics*.csv`: aggregate, modality-specific, and per-class
+  metric tables
+- `ROARS_master_results.xlsx`: workbook version of the dataset and results
+- `outputs/google_sheets/roars_google_sheets_payload.json`: rows prepared for
+  the shared Google Sheet
+
+Local cache files, one-off debugging exports, ASR repair artifacts, and machine
+specific files are ignored. If they need to be retained locally, keep them under
+`archive/`; that folder is intentionally not part of the pushed repository.
 
 ## Environment setup
 

@@ -3,10 +3,13 @@ __pycache__/
 .pycache/
 *.py[cod]
 .env
+archive/
 
 # Large or unrelated local processing artifacts
 outputs/asr_transcripts_filled/
 outputs/.DS_Store
+scripts/fill_asr_outputs.mjs
 
 # Ad-hoc analysis exports
 partials_wrong_*.csv
+llm_judge_scoring_fewshot.py
