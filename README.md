@@ -53,10 +53,9 @@ The shared results table is maintained in
 | `ROARS_datadictionary.csv` | Dataset column definitions |
 | `ROARS_RC_assessment.pdf` | Reading-comprehension assessment material |
 | `llm_judge_scoring.py` | Configurable OpenAI-compatible scoring runner |
-| `evaluate_llm_judge.py` | Combined summary metrics |
-| `evaluate_llm_judge_by_modality.py` | Written and spoken summary metrics |
-| `evaluate_llm_judge_detailed.py` | Combined confusion matrix and per-class metrics |
-| `evaluate_llm_judge_detailed_by_modality.py` | Written and spoken per-class metrics |
+| `evaluate_llm_judge.py` | Combined summary metrics in `eval/` |
+| `evaluate_llm_judge_detailed.py` | Combined confusion matrix and per-class metrics in `eval/` |
+| `evaluate_llm_judge_detailed_by_modality.py` | Written and spoken detailed metrics in `eval/` |
 | `export_roars_workbook.py` | Builds `ROARS_master_results.xlsx` |
 | `export_google_sheets_payload.py` | Builds rows for the shared Google Sheet |
 | `RUN_QWEN.md` | Detailed endpoint and execution instructions |
@@ -70,8 +69,12 @@ without rerunning the endpoint.
 The following generated artifacts are intentionally kept in the repository:
 
 - `ROARS_llm_judged.csv`: dataset plus LLM-judge prediction columns
-- `ROARS_llm_judge_metrics*.csv`: aggregate, modality-specific, and per-class
-  metric tables
+- `eval/ROARS_llm_judge_metrics.csv`: overall summary metrics
+- `eval/ROARS_llm_judge_metrics_detailed.csv`: overall detailed metrics
+- `eval/ROARS_llm_judge_metrics_detailed_written.csv`: written-response
+  summary and per-class metrics
+- `eval/ROARS_llm_judge_metrics_detailed_spoken.csv`: spoken-response summary
+  and per-class metrics
 - `ROARS_master_results.xlsx`: workbook version of the dataset and results
 - `outputs/google_sheets/roars_google_sheets_payload.json`: rows prepared for
   the shared Google Sheet
@@ -150,14 +153,14 @@ already present for the same run name.
 
 ```bash
 python evaluate_llm_judge.py
-python evaluate_llm_judge_by_modality.py
 python evaluate_llm_judge_detailed.py
 python evaluate_llm_judge_detailed_by_modality.py
 python export_roars_workbook.py
 ```
 
-The modality scripts generate separate written and spoken results. The workbook
-contains summary, per-class, and key-results tabs.
+The detailed modality script generates separate written and spoken files that
+include both summary columns and per-class metrics. The workbook contains
+summary, per-class, and key-results tabs.
 
 ## Prepare Google Sheets rows
 

@@ -76,7 +76,6 @@ llm_judge_3class_<run_name>
 
 ```bash
 python evaluate_llm_judge.py
-python evaluate_llm_judge_by_modality.py
 python evaluate_llm_judge_detailed.py
 python evaluate_llm_judge_detailed_by_modality.py
 python export_roars_workbook.py
@@ -84,7 +83,8 @@ python export_google_sheets_payload.py \
   --run-name qwen36_27b_fewshot_passage_v1
 ```
 
-The local workbook is written to `ROARS_master_results.xlsx`.
+Metric CSVs are written to `eval/`. The local workbook is written to
+`ROARS_master_results.xlsx`.
 
 The final source of record is the shared Google Sheet:
 

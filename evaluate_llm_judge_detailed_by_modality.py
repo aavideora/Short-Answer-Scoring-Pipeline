@@ -3,8 +3,8 @@
 Evaluate LLM-as-a-judge outputs after filtering by modality with per-class metrics.
 
 Outputs:
-- ROARS_llm_judge_metrics_detailed_written.csv
-- ROARS_llm_judge_metrics_detailed_spoken.csv
+- eval/ROARS_llm_judge_metrics_detailed_written.csv
+- eval/ROARS_llm_judge_metrics_detailed_spoken.csv
 """
 
 from __future__ import annotations
@@ -22,8 +22,8 @@ TWO_CLASS_GOLD_COLUMN = "2class_human_groundtruth"
 THREE_CLASS_GOLD_COLUMN = "3class_human_groundtruth"
 
 OUTPUT_FILES = {
-    "written": Path("ROARS_llm_judge_metrics_detailed_written.csv"),
-    "spoken": Path("ROARS_llm_judge_metrics_detailed_spoken.csv"),
+    "written": Path("eval/ROARS_llm_judge_metrics_detailed_written.csv"),
+    "spoken": Path("eval/ROARS_llm_judge_metrics_detailed_spoken.csv"),
 }
 
 
@@ -197,6 +197,7 @@ def compute_task_metrics(
 
 
 def write_results(output_path: Path, results: list[dict[str, object]]) -> None:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames: list[str] = []
     for result in results:
         for key in result.keys():

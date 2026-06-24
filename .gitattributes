@@ -1,4 +1,4 @@
 # Generated result tables contain quoted multiline student responses and CSV
 # line endings that are noisy in textual Git diffs.
 ROARS_llm_judged.csv -diff
-ROARS_llm_judge_metrics*.csv -diff
+eval/ROARS_llm_judge_metrics*.csv -diff

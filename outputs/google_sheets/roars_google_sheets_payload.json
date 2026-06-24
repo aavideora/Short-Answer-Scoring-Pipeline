@@ -26,7 +26,7 @@
       "rows": [
         [
           "roars_qwen36_27b_fewshot_passage_v1_spoken_2_class",
-          "2026-06-17",
+          "2026-06-24",
           "ROARS",
           "spoken",
           "2-class",
@@ -44,7 +44,7 @@
         ],
         [
           "roars_qwen36_27b_fewshot_passage_v1_written_2_class",
-          "2026-06-17",
+          "2026-06-24",
           "ROARS",
           "written",
           "2-class",
@@ -62,7 +62,7 @@
         ],
         [
           "roars_qwen36_27b_fewshot_passage_v1_spoken_3_class",
-          "2026-06-17",
+          "2026-06-24",
           "ROARS",
           "spoken",
           "3-class",
@@ -80,7 +80,7 @@
         ],
         [
           "roars_qwen36_27b_fewshot_passage_v1_written_3_class",
-          "2026-06-17",
+          "2026-06-24",
           "ROARS",
           "written",
           "3-class",

@@ -24,7 +24,7 @@ from sklearn.metrics import (
 # Configuration
 # ----------------------------
 INPUT_FILE_PATH = "ROARS_llm_judged.csv"
-OUTPUT_FILE_PATH = "ROARS_llm_judge_metrics_detailed.csv"
+OUTPUT_FILE_PATH = "eval/ROARS_llm_judge_metrics_detailed.csv"
 STUDENT_ANSWER_COLUMN = "student_answer"
 
 TWO_CLASS_GOLD_COLUMN = "2class_human_groundtruth"
@@ -41,6 +41,7 @@ def read_table(input_path: Path) -> pd.DataFrame:
 
 
 def write_table(df: pd.DataFrame, output_path: Path) -> None:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     suffix = output_path.suffix.lower()
     if suffix == ".csv":
         df.to_csv(output_path, index=False, encoding="utf-8-sig")

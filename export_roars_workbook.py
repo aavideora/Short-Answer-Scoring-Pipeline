@@ -21,10 +21,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 ROOT = Path(__file__).resolve().parent
+METRICS_DIR = ROOT / "eval"
 OUTPUT_PATH = ROOT / "ROARS_master_results.xlsx"
-SUMMARY_FILE_PATTERN = re.compile(
-    r"^(?P<dataset>.+)_llm_judge_metrics_(?!detailed(?:_|\.csv))(?P<condition>[^.]+)\.csv$"
-)
 DETAILED_FILE_PATTERN = re.compile(
     r"^(?P<dataset>.+)_llm_judge_metrics_detailed_(?P<condition>[^.]+)\.csv$"
 )
@@ -135,7 +133,7 @@ def parse_run_name(run_name: str) -> tuple[str, str, str, str]:
 
 def discover_metric_files(pattern: re.Pattern[str]) -> list[tuple[str, str, Path]]:
     matches: list[tuple[str, str, Path]] = []
-    for path in sorted(ROOT.glob("*.csv")):
+    for path in sorted(METRICS_DIR.glob("*.csv")):
         matched = pattern.match(path.name)
         if not matched:
             continue
@@ -165,7 +163,7 @@ def build_summary_rows() -> list[SummaryRow]:
     today = str(date.today())
     summary_rows: list[SummaryRow] = []
 
-    for dataset, condition, path in discover_metric_files(SUMMARY_FILE_PATTERN):
+    for dataset, condition, path in discover_metric_files(DETAILED_FILE_PATTERN):
         for row in load_csv_rows(path):
             model, setup, prompt_style, context = parse_run_name(row["run_name"])
             task = row["task"]
