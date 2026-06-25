@@ -81,6 +81,14 @@ Evaluation scripts compare those prediction columns against
 `2class_human_groundtruth` and `3class_human_groundtruth`. Blank student answers
 are retained in the dataset but skipped during scoring and evaluation.
 
+Evaluation files:
+
+| File | Purpose |
+| --- | --- |
+| `evaluate.py` | Overall summary metrics: precision, recall, F1, and kappa. |
+| `evaluate_detailed.py` | Overall confusion matrix and per-class F1. |
+| `evaluate_by_modality.py` | Written vs. spoken summary and per-class metrics. |
+
 ## Commands
 
 Use `run.sh` from the repository root:
