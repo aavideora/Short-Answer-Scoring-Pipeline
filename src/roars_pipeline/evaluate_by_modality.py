@@ -3,27 +3,22 @@
 Evaluate LLM-as-a-judge outputs after filtering by modality with per-class metrics.
 
 Outputs:
-- eval/ROARS_llm_judge_metrics_detailed_written.csv
-- eval/ROARS_llm_judge_metrics_detailed_spoken.csv
+- outputs/eval/ROARS_llm_judge_metrics_detailed_written.csv
+- outputs/eval/ROARS_llm_judge_metrics_detailed_spoken.csv
 """
 
 from __future__ import annotations
 
 import csv
 from collections import Counter
-from pathlib import Path
 from typing import Iterable
 
+from roars_pipeline import config
 
-INPUT_FILE_PATH = Path("ROARS_llm_judged.csv")
-MODALITY_COLUMN = "modality"
-STUDENT_ANSWER_COLUMN = "student_answer"
-TWO_CLASS_GOLD_COLUMN = "2class_human_groundtruth"
-THREE_CLASS_GOLD_COLUMN = "3class_human_groundtruth"
 
 OUTPUT_FILES = {
-    "written": Path("eval/ROARS_llm_judge_metrics_detailed_written.csv"),
-    "spoken": Path("eval/ROARS_llm_judge_metrics_detailed_spoken.csv"),
+    "written": config.DETAILED_WRITTEN_METRICS_PATH,
+    "spoken": config.DETAILED_SPOKEN_METRICS_PATH,
 }
 
 
@@ -33,7 +28,7 @@ def normalize_label(value: str | None) -> str:
     return value.strip()
 
 
-def read_rows(input_path: Path) -> list[dict[str, str]]:
+def read_rows(input_path) -> list[dict[str, str]]:
     with input_path.open(newline="", encoding="utf-8-sig") as handle:
         return list(csv.DictReader(handle))
 
@@ -69,10 +64,10 @@ def filter_eval_rows(
 ) -> list[tuple[int, int]]:
     filtered: list[tuple[int, int]] = []
     for row in rows:
-        if normalize_label(row.get(MODALITY_COLUMN, "")).lower() != modality:
+        if normalize_label(row.get(config.MODALITY_COLUMN, "")).lower() != modality:
             continue
 
-        student_answer = normalize_label(row.get(STUDENT_ANSWER_COLUMN, ""))
+        student_answer = normalize_label(row.get(config.STUDENT_ANSWER_COLUMN, ""))
         gold = normalize_label(row.get(gold_column, ""))
         pred = normalize_label(row.get(pred_column, ""))
 
@@ -196,7 +191,7 @@ def compute_task_metrics(
     return metrics
 
 
-def write_results(output_path: Path, results: list[dict[str, object]]) -> None:
+def write_results(output_path, results: list[dict[str, object]]) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames: list[str] = []
     for result in results:
@@ -210,19 +205,20 @@ def write_results(output_path: Path, results: list[dict[str, object]]) -> None:
 
 
 def main() -> None:
-    if not INPUT_FILE_PATH.exists():
-        raise FileNotFoundError(f"Input file not found: {INPUT_FILE_PATH}")
+    input_path = config.PREDICTIONS_PATH
+    if not input_path.exists():
+        raise FileNotFoundError(f"Input file not found: {input_path}")
 
-    rows = read_rows(INPUT_FILE_PATH)
+    rows = read_rows(input_path)
     if not rows:
-        raise ValueError(f"No data rows found in {INPUT_FILE_PATH}")
+        raise ValueError(f"No data rows found in {input_path}")
 
     run_pairs = find_run_pairs(rows[0].keys())
     if not run_pairs:
         raise ValueError("No matching llm_judge 2-class / 3-class run columns were found.")
 
-    modality_counts = Counter(normalize_label(row.get(MODALITY_COLUMN, "")).lower() for row in rows)
-    print(f"Loaded {len(rows)} rows from {INPUT_FILE_PATH}")
+    modality_counts = Counter(normalize_label(row.get(config.MODALITY_COLUMN, "")).lower() for row in rows)
+    print(f"Loaded {len(rows)} rows from {input_path}")
     print(f"Modalities found: {dict(modality_counts)}")
 
     for modality, output_path in OUTPUT_FILES.items():
@@ -234,7 +230,7 @@ def main() -> None:
                     modality=modality,
                     run_name=run_name,
                     task_name="2-class",
-                    gold_column=TWO_CLASS_GOLD_COLUMN,
+                    gold_column=config.TWO_CLASS_GOLD_COLUMN,
                     pred_column=two_class_pred_column,
                     labels=["0", "1"],
                     kappa_weights="linear",
@@ -246,7 +242,7 @@ def main() -> None:
                     modality=modality,
                     run_name=run_name,
                     task_name="3-class",
-                    gold_column=THREE_CLASS_GOLD_COLUMN,
+                    gold_column=config.THREE_CLASS_GOLD_COLUMN,
                     pred_column=three_class_pred_column,
                     labels=["0", "1", "2"],
                     kappa_weights="quadratic",

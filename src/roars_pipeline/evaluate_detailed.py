@@ -9,7 +9,6 @@ Dependencies:
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import pandas as pd
 from sklearn.metrics import (
@@ -19,43 +18,12 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
 )
 
-
-# ----------------------------
-# Configuration
-# ----------------------------
-INPUT_FILE_PATH = "ROARS_llm_judged.csv"
-OUTPUT_FILE_PATH = "eval/ROARS_llm_judge_metrics_detailed.csv"
-STUDENT_ANSWER_COLUMN = "student_answer"
-
-TWO_CLASS_GOLD_COLUMN = "2class_human_groundtruth"
-THREE_CLASS_GOLD_COLUMN = "3class_human_groundtruth"
-
-
-def read_table(input_path: Path) -> pd.DataFrame:
-    suffix = input_path.suffix.lower()
-    if suffix == ".csv":
-        return pd.read_csv(input_path, encoding="utf-8-sig")
-    if suffix in {".xlsx", ".xls"}:
-        return pd.read_excel(input_path)
-    raise ValueError(f"Unsupported input format: {input_path.suffix}")
-
-
-def write_table(df: pd.DataFrame, output_path: Path) -> None:
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    suffix = output_path.suffix.lower()
-    if suffix == ".csv":
-        df.to_csv(output_path, index=False, encoding="utf-8-sig")
-        return
-    if suffix in {".xlsx", ".xls"}:
-        df.to_excel(output_path, index=False)
-        return
-    raise ValueError(f"Unsupported output format: {output_path.suffix}")
+from roars_pipeline import config
+from roars_pipeline.io import normalize_text, read_table, write_table
 
 
 def normalize_label(value: object) -> str:
-    if pd.isna(value):
-        return ""
-    return str(value).strip()
+    return normalize_text(value)
 
 
 def find_run_pairs(df: pd.DataFrame) -> list[tuple[str, str, str]]:
@@ -87,18 +55,18 @@ def prepare_eval_frame(
     pred_column: str,
     allowed_labels: list[str],
 ) -> pd.DataFrame:
-    required_columns = [STUDENT_ANSWER_COLUMN, gold_column, pred_column]
+    required_columns = [config.STUDENT_ANSWER_COLUMN, gold_column, pred_column]
     missing_columns = [column for column in required_columns if column not in df.columns]
     if missing_columns:
         raise ValueError(f"Missing required columns: {missing_columns}")
 
     eval_df = df[required_columns].copy()
-    eval_df[STUDENT_ANSWER_COLUMN] = eval_df[STUDENT_ANSWER_COLUMN].map(normalize_label)
+    eval_df[config.STUDENT_ANSWER_COLUMN] = eval_df[config.STUDENT_ANSWER_COLUMN].map(normalize_label)
     eval_df[gold_column] = eval_df[gold_column].map(normalize_label)
     eval_df[pred_column] = eval_df[pred_column].map(normalize_label)
 
     eval_df = eval_df[
-        (eval_df[STUDENT_ANSWER_COLUMN] != "")
+        (eval_df[config.STUDENT_ANSWER_COLUMN] != "")
         & eval_df[gold_column].isin(allowed_labels)
         & eval_df[pred_column].isin(allowed_labels)
     ].copy()
@@ -162,8 +130,8 @@ def compute_task_metrics(
 
 
 def main() -> None:
-    input_path = Path(INPUT_FILE_PATH)
-    output_path = Path(OUTPUT_FILE_PATH)
+    input_path = config.PREDICTIONS_PATH
+    output_path = config.DETAILED_METRICS_PATH
 
     if not input_path.exists():
         raise FileNotFoundError(f"Input file not found: {input_path}")
@@ -182,7 +150,7 @@ def main() -> None:
                 df=df,
                 run_name=run_name,
                 task_name="2-class",
-                gold_column=TWO_CLASS_GOLD_COLUMN,
+                gold_column=config.TWO_CLASS_GOLD_COLUMN,
                 pred_column=two_class_pred_column,
                 labels=["0", "1"],
                 kappa_weights="linear",
@@ -193,7 +161,7 @@ def main() -> None:
                 df=df,
                 run_name=run_name,
                 task_name="3-class",
-                gold_column=THREE_CLASS_GOLD_COLUMN,
+                gold_column=config.THREE_CLASS_GOLD_COLUMN,
                 pred_column=three_class_pred_column,
                 labels=["0", "1", "2"],
                 kappa_weights="quadratic",

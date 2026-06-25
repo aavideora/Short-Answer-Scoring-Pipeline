@@ -19,10 +19,10 @@ from typing import Iterable
 from xml.sax.saxutils import escape
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from roars_pipeline import config
 
-ROOT = Path(__file__).resolve().parent
-METRICS_DIR = ROOT / "eval"
-OUTPUT_PATH = ROOT / "ROARS_master_results.xlsx"
+METRICS_DIR = config.EVAL_DIR
+OUTPUT_PATH = config.WORKBOOK_PATH
 DETAILED_FILE_PATTERN = re.compile(
     r"^(?P<dataset>.+)_llm_judge_metrics_detailed_(?P<condition>[^.]+)\.csv$"
 )
@@ -563,6 +563,7 @@ def build_workbook() -> None:
         ("key_results", key_results_sheet, 2),
     ]
 
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(OUTPUT_PATH, "w", compression=ZIP_DEFLATED) as archive:
         archive.writestr("[Content_Types].xml", content_types_xml(len(sheets)))
         archive.writestr("_rels/.rels", package_rels_xml())

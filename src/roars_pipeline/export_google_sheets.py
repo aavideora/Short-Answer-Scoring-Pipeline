@@ -14,17 +14,9 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from export_roars_workbook import build_per_class_rows, build_summary_rows
+from roars_pipeline import config
+from roars_pipeline.export_workbook import build_per_class_rows, build_summary_rows
 
-
-SPREADSHEET_ID = "1jpwJNx-R6Gaa0J-FBx3fQzuDVzZM8moaB8Poj0CihIY"
-SPREADSHEET_URL = (
-    "https://docs.google.com/spreadsheets/d/"
-    f"{SPREADSHEET_ID}/edit"
-)
-RESULTS_SHEET = "Results"
-PER_CLASS_SHEET = "ROARS_per_class_results"
-OUTPUT_PATH = Path("outputs/google_sheets/roars_google_sheets_payload.json")
 
 RESULTS_COLUMNS = [
     "run_id",
@@ -67,7 +59,7 @@ def parse_args() -> argparse.Namespace:
         required=True,
         help="Run name used in llm_judge columns, for example qwen3_32b_fewshot_passage_v1.",
     )
-    parser.add_argument("--output", type=Path, default=OUTPUT_PATH)
+    parser.add_argument("--output", type=Path, default=config.GOOGLE_SHEETS_PAYLOAD_PATH)
     return parser.parse_args()
 
 
@@ -111,16 +103,16 @@ def build_payload(run_name: str) -> dict[str, object]:
         )
 
     return {
-        "spreadsheet_id": SPREADSHEET_ID,
-        "spreadsheet_url": SPREADSHEET_URL,
+        "spreadsheet_id": config.SPREADSHEET_ID,
+        "spreadsheet_url": config.SPREADSHEET_URL,
         "upsert_key": "run_id",
         "run_name": run_name,
         "sheets": {
-            RESULTS_SHEET: {
+            config.RESULTS_SHEET: {
                 "columns": RESULTS_COLUMNS,
                 "rows": [ordered_row(row, RESULTS_COLUMNS) for row in summary_rows],
             },
-            PER_CLASS_SHEET: {
+            config.PER_CLASS_SHEET: {
                 "columns": PER_CLASS_COLUMNS,
                 "rows": [ordered_row(row, PER_CLASS_COLUMNS) for row in per_class_rows],
             },
@@ -134,11 +126,11 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
-    results_count = len(payload["sheets"][RESULTS_SHEET]["rows"])
-    per_class_count = len(payload["sheets"][PER_CLASS_SHEET]["rows"])
+    results_count = len(payload["sheets"][config.RESULTS_SHEET]["rows"])
+    per_class_count = len(payload["sheets"][config.PER_CLASS_SHEET]["rows"])
     print(f"Wrote Google Sheets payload to: {args.output}")
-    print(f"{RESULTS_SHEET} rows: {results_count}")
-    print(f"{PER_CLASS_SHEET} rows: {per_class_count}")
+    print(f"{config.RESULTS_SHEET} rows: {results_count}")
+    print(f"{config.PER_CLASS_SHEET} rows: {per_class_count}")
     print("Write policy: upsert by run_id; do not append duplicate run IDs.")
 
 

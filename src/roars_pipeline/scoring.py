@@ -23,72 +23,23 @@ from typing import Optional
 import pandas as pd
 from openai import APIError, APITimeoutError, OpenAI, RateLimitError
 
+from roars_pipeline import config
+from roars_pipeline.io import normalize_text, read_table, write_table
+from roars_pipeline.prompts import (
+    THREE_CLASS_SYSTEM_PROMPT,
+    TWO_CLASS_SYSTEM_PROMPT,
+    build_user_prompt,
+)
 
-# ----------------------------
-# Configuration
-# ----------------------------
-MODEL_NAME = "gpt-4.1-mini"
-INPUT_FILE_PATH = "ROARS.csv"
-OUTPUT_FILE_PATH = "ROARS_llm_judged.csv"
 
-PROMPT_MODE = "few_shot"  # Options: "zero_shot", "few_shot"
-CONTEXT_MODE = "passage"  # Options: "passage", "full_story"
-RUN_NAME = "gpt41_mini_fewshot_passage_v1"
-
-TEMPERATURE = 0
-MAX_RETRIES = 5
-RETRY_BASE_DELAY_SECONDS = 2
-INVALID_LABEL_VALUE = "ERROR"
-MAX_WORKERS = 8
-SAVE_EVERY_ROWS = 100
-SKIP_EMPTY_STUDENT_ANSWER = True
-REQUEST_TIMEOUT_SECONDS = 60
+PROMPT_MODE = config.DEFAULT_PROMPT_MODE
+CONTEXT_MODE = config.DEFAULT_CONTEXT_MODE
+RUN_NAME = config.DEFAULT_RUN_NAME
+MAX_WORKERS = config.MAX_WORKERS
+SAVE_EVERY_ROWS = config.SAVE_EVERY_ROWS
+REQUEST_TIMEOUT_SECONDS = config.REQUEST_TIMEOUT_SECONDS
 RESUME_INCOMPLETE_ROWS_ONLY = True
 RESUME_FROM_OUTPUT_FILE_IF_AVAILABLE = True
-
-
-TWO_CLASS_SYSTEM_PROMPT = """You are evaluating students' reading comprehension.
-Students have been asked to read a short story and answer reading comprehension questions.
-You will be given a story, a question, and a student response.
-Your task is to classify student responses as correct or incorrect.
-You will be given a story, a question, and a student response.
-If the student's response is correct you will respond "1".
-If the student's response is wrong you will respond "0".
-Return exactly one character: 0 or 1. Do not explain your answer."""
-
-
-THREE_CLASS_SYSTEM_PROMPT = """You are evaluating students' reading comprehension.
-Students have been asked to read a short story and answer reading comprehension questions.
-You will be given a story, a question, and a student response.
-Your task is to classify student responses as wrong, partially correct, or correct.
-An answer is wrong if it does not answer the question correctly.
-An answer is partially correct if it gets part of the answer, but leaves out important information.
-An answer is correct if it answers the question and includes the key information.
-If the student's response is wrong you will respond "0".
-If the student's response is partially correct you will respond "1".
-If the student's response is correct you will respond "2".
-Return exactly one character: 0, 1, or 2. Do not explain your answer."""
-
-
-REQUIRED_COLUMNS = [
-    "story_text",
-    "passage_text",
-    "question_text",
-    "student_answer",
-    "2class_human_groundtruth",
-    "3class_human_groundtruth",
-]
-
-
-def build_user_prompt(story_text: str, question_text: str, student_answer: str) -> str:
-    return f"""Story:
-{story_text}
-
-Question:
-{question_text}
-
-Student Response:
-{student_answer}"""
 
 
 def build_messages(
@@ -111,12 +62,6 @@ def get_output_column_names() -> tuple[str, str]:
     return f"llm_judge_2class_{suffix}", f"llm_judge_3class_{suffix}"
 
 
-def normalize_text(value: object) -> str:
-    if pd.isna(value):
-        return ""
-    return str(value).strip()
-
-
 def has_valid_label(value: object, allowed_labels: set[str]) -> bool:
     return normalize_text(value) in allowed_labels
 
@@ -125,26 +70,6 @@ def row_already_scored(row: pd.Series, output_2class_column: str, output_3class_
     return has_valid_label(row.get(output_2class_column, ""), {"0", "1"}) and has_valid_label(
         row.get(output_3class_column, ""), {"0", "1", "2"}
     )
-
-
-def read_table(input_path: Path) -> pd.DataFrame:
-    suffix = input_path.suffix.lower()
-    if suffix == ".csv":
-        return pd.read_csv(input_path, encoding="utf-8-sig")
-    if suffix in {".xlsx", ".xls"}:
-        return pd.read_excel(input_path)
-    raise ValueError(f"Unsupported input format: {input_path.suffix}")
-
-
-def write_table(df: pd.DataFrame, output_path: Path) -> None:
-    suffix = output_path.suffix.lower()
-    if suffix == ".csv":
-        df.to_csv(output_path, index=False, encoding="utf-8-sig")
-        return
-    if suffix in {".xlsx", ".xls"}:
-        df.to_excel(output_path, index=False)
-        return
-    raise ValueError(f"Unsupported output format: {output_path.suffix}")
 
 
 def extract_first_valid_label(raw_text: str, allowed_labels: set[str]) -> Optional[str]:
@@ -240,11 +165,11 @@ def call_judge(
     last_error: Optional[Exception] = None
     messages = build_messages(system_prompt, few_shot_examples, user_prompt)
 
-    for attempt in range(1, MAX_RETRIES + 1):
+    for attempt in range(1, config.MAX_RETRIES + 1):
         try:
             request_kwargs: dict[str, object] = {
                 "model": model_name,
-                "temperature": TEMPERATURE,
+                "temperature": config.TEMPERATURE,
                 "messages": messages,
                 "timeout": REQUEST_TIMEOUT_SECONDS,
             }
@@ -261,21 +186,21 @@ def call_judge(
             if parsed_label is not None:
                 return parsed_label
 
-            print(f"  Invalid model output after attempt {attempt}/{MAX_RETRIES}: {raw_output!r}")
+            print(f"  Invalid model output after attempt {attempt}/{config.MAX_RETRIES}: {raw_output!r}")
             last_error = ValueError(f"No valid label found in output: {raw_output!r}")
 
         except (APIError, APITimeoutError, RateLimitError) as exc:
             last_error = exc
-            print(f"  API error on attempt {attempt}/{MAX_RETRIES}: {exc}")
+            print(f"  API error on attempt {attempt}/{config.MAX_RETRIES}: {exc}")
         except Exception as exc:
             last_error = exc
-            print(f"  Unexpected error on attempt {attempt}/{MAX_RETRIES}: {exc}")
+            print(f"  Unexpected error on attempt {attempt}/{config.MAX_RETRIES}: {exc}")
 
-        if attempt < MAX_RETRIES:
-            time.sleep(RETRY_BASE_DELAY_SECONDS * attempt)
+        if attempt < config.MAX_RETRIES:
+            time.sleep(config.RETRY_BASE_DELAY_SECONDS * attempt)
 
     print(f"  Returning fallback value because all attempts failed: {last_error}")
-    return INVALID_LABEL_VALUE
+    return config.INVALID_LABEL_VALUE
 
 
 def score_row(
@@ -295,9 +220,9 @@ def score_row(
     question_text = normalize_text(row["question_text"])
     student_answer = normalize_text(row["student_answer"])
 
-    if SKIP_EMPTY_STUDENT_ANSWER and not student_answer:
+    if config.SKIP_EMPTY_STUDENT_ANSWER and not student_answer:
         print(f"  Skipping API call for row {index + 1}: empty student_answer")
-        return index, student_id, question_num, INVALID_LABEL_VALUE, INVALID_LABEL_VALUE
+        return index, student_id, question_num, config.INVALID_LABEL_VALUE, config.INVALID_LABEL_VALUE
 
     client_kwargs = {"api_key": api_key or "public-endpoint"}
     if base_url:
@@ -339,8 +264,8 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Score ROARS with an OpenAI-compatible LLM endpoint."
     )
-    parser.add_argument("--input", default=INPUT_FILE_PATH, help="Input CSV/XLSX path.")
-    parser.add_argument("--output", default=OUTPUT_FILE_PATH, help="Output CSV/XLSX path.")
+    parser.add_argument("--input", default=str(config.DATASET_PATH), help="Input CSV/XLSX path.")
+    parser.add_argument("--output", default=str(config.PREDICTIONS_PATH), help="Output CSV/XLSX path.")
     parser.add_argument(
         "--base-url",
         default=env_first("LLM_BASE_URL", "HF_BASE_URL"),
@@ -348,12 +273,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--model",
-        default=env_first("LLM_MODEL", "HF_MODEL") or MODEL_NAME,
+        default=env_first("LLM_MODEL", "HF_MODEL") or config.DEFAULT_MODEL,
         help="Endpoint model/deployment identifier. Env: LLM_MODEL or HF_MODEL.",
     )
     parser.add_argument(
         "--run-name",
-        default=env_first("LLM_RUN_NAME") or RUN_NAME,
+        default=env_first("LLM_RUN_NAME") or config.DEFAULT_RUN_NAME,
         help="Stable suffix used for output columns.",
     )
     parser.add_argument(
@@ -369,12 +294,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--prompt-mode",
         choices=("zero_shot", "few_shot"),
-        default=PROMPT_MODE,
+        default=config.DEFAULT_PROMPT_MODE,
     )
     parser.add_argument(
         "--context-mode",
         choices=("passage", "full_story"),
-        default=CONTEXT_MODE,
+        default=config.DEFAULT_CONTEXT_MODE,
     )
     parser.add_argument("--max-workers", type=int, default=MAX_WORKERS)
     parser.add_argument("--save-every", type=int, default=SAVE_EVERY_ROWS)
@@ -452,7 +377,7 @@ def main() -> None:
         source_path = output_path
 
     df = read_table(source_path)
-    missing_columns = [column for column in REQUIRED_COLUMNS if column not in df.columns]
+    missing_columns = [column for column in config.REQUIRED_SCORING_COLUMNS if column not in df.columns]
     if missing_columns:
         raise ValueError(f"Missing required columns: {missing_columns}")
 

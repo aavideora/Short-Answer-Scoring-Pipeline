@@ -4,10 +4,14 @@ __pycache__/
 *.py[cod]
 .env
 archive/
+logs/
 
 # Large or unrelated local processing artifacts
 outputs/asr_transcripts_filled/
 outputs/.DS_Store
+outputs/**/.DS_Store
+outputs/**/*.log
+outputs/tmp/
 scripts/fill_asr_outputs.mjs
 
 # Ad-hoc analysis exports
