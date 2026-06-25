@@ -1,0 +1,127 @@
+error_bucket,student,modality,story,question_num,question_text,student_answer,3class_human_groundtruth,llm_judge_3class_gpt41_fewshot_passage_v1,llm_judge_3class_qwen36_27b_fewshot_passage_v1,gold_label,gpt41_label,qwen_label
+gpt41_spoken_correct_to_partial,AT002810,spoken,1,Q3,Where did the animals need to go to get help?,they want to go to the farmers,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000074,spoken,2,Q9,How was the giraffe’s life different after the flood?,he spoke with the other animals,2,1.0,0.0,correct,partial,incorrect
+gpt41_spoken_correct_to_partial,AT003055,spoken,2,Q8,What did the animals do when the sun came out again?,they jumped down from the giraffe's neckq,2,1.0,1.0,correct,partial,partial
+gpt41_spoken_correct_to_partial,AT003056,spoken,2,Q8,What did the animals do when the sun came out again?,they slide on his back and fall on the ground,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000013,spoken,2,Q3,What did the giraffe stop doing over the summer?,he stopped trying to get anyone to speak to him,2,1.0,1.0,correct,partial,partial
+gpt41_spoken_correct_to_partial,AT001565,spoken,2,Q8,What did the animals do when the sun came out again?,they all came down,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000015,spoken,1,Q3,Where did the animals need to go to get help?,the farmer,2,1.0,0.0,correct,partial,incorrect
+gpt41_spoken_correct_to_partial,AT001863,spoken,1,Q3,Where did the animals need to go to get help?,to the farmer,2,1.0,1.0,correct,partial,partial
+gpt41_spoken_correct_to_partial,AT002781,spoken,1,Q4,Why couldn’t Lucy hear the older sheep?,because he had already left to find the right way to the farmers house,2,1.0,0.0,correct,partial,incorrect
+gpt41_spoken_correct_to_partial,RI1000093,spoken,1,Q4,Why couldn’t Lucy hear the older sheep?,because she had already gone to look for the farmer,2,1.0,0.0,correct,partial,incorrect
+gpt41_spoken_correct_to_partial,AT002645,spoken,1,Q5,When did Lucy reach the road?,in the night,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000003,spoken,1,Q5,When did Lucy reach the road?,in the night,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT002810,spoken,1,Q5,When did Lucy reach the road?,night,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT002781,spoken,1,Q9,Why did the shepherd give Lucy a big smile?,because she helped him,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000071,spoken,1,Q9,Why did the shepherd give Lucy a big smile?,cause lucy had helped him,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT001250,spoken,1,Q9,Why did the shepherd give Lucy a big smile?,cause lucy helped the shepherd,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT001073,spoken,1,Q9,Why did the shepherd give Lucy a big smile?,lucy brought the farmer to take him to the hospital and not,2,1.0,1.0,correct,partial,partial
+gpt41_spoken_correct_to_partial,AT002645,spoken,1,Q9,Why did the shepherd give Lucy a big smile?,lucy was able to help him and __.,2,1.0,1.0,correct,partial,partial
+gpt41_spoken_correct_to_partial,RI1000158,spoken,1,Q9,Why did the shepherd give Lucy a big smile?,the shepherd gave lucy a big smile because she went to look for the farmer and brought,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000075,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because he was tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT001281,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because he was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000013,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because he was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000074,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because he was very tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT003056,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because it was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000053,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because the giraffe is too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT000113,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because the giraffe was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT002607,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because the giraffe was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT002865,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because the giraffe was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT002953,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because the giraffe was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000045,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because the giraffe was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT001504,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,that the giraffe was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT002031,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,the giraffe was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000023,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,the giraffe was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000029,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,the giraffe was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT002947,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because the giraffe was too tall,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT002938,spoken,2,Q3,What did the giraffe stop doing over the summer?,he tried to stop speaking to anyone,2,1.0,1.0,correct,partial,partial
+gpt41_spoken_correct_to_partial,AT001992,spoken,2,Q3,What did the giraffe stop doing over the summer?,they didnt talk to anyone - again,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT000190,spoken,2,Q4,Why did the animals huddle together beneath the bushes?,because its rained all day long,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT003056,spoken,2,Q4,Why did the animals huddle together beneath the bushes?,because the rain fall,2,1.0,1.0,correct,partial,partial
+gpt41_spoken_correct_to_partial,AT001181,spoken,2,Q4,Why did the animals huddle together beneath the bushes?,because the rain poured down for three days,2,1.0,1.0,correct,partial,partial
+gpt41_spoken_correct_to_partial,RI1000075,spoken,2,Q6,Why were the animals trying to climb to the treetops?,because it is flood,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT002607,spoken,2,Q6,Why were the animals trying to climb to the treetops?,because of the flood,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT001504,spoken,2,Q6,Why were the animals trying to climb to the treetops?,because the flood was around,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT002953,spoken,2,Q6,Why were the animals trying to climb to the treetops?,because the flooded river was ahead,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT002865,spoken,2,Q6,Why were the animals trying to climb to the treetops?,because the river was flooded,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000074,spoken,2,Q6,Why were the animals trying to climb to the treetops?,because the water was flooded,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000023,spoken,2,Q6,Why were the animals trying to climb to the treetops?,so that the river won't kill them,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000038,spoken,2,Q6,Why were the animals trying to climb to the treetops?,they were trying to climb the treetops because the flood was closer to the jungle,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000013,spoken,2,Q9,How was the giraffe’s life different after the flood?,he was never lonely,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000029,spoken,2,Q9,How was the giraffe’s life different after the flood?,he was never lonely,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000023,spoken,2,Q9,How was the giraffe’s life different after the flood?,not lonely again,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,AT002953,spoken,2,Q9,How was the giraffe’s life different after the flood?,the giraffe was never lonely,2,1.0,2.0,correct,partial,correct
+gpt41_spoken_correct_to_partial,RI1000038,spoken,2,Q9,How was the giraffe’s life different after the flood?,"the giraffe's life was different because from that day on he had someone, all the animals talked to him often",2,1.0,2.0,correct,partial,correct
+gpt41_spoken_partial_to_incorrect,AT002177,spoken,1,Q5,When did Lucy reach the road?,in the evening,1,0.0,0.0,partial,incorrect,incorrect
+gpt41_spoken_partial_to_incorrect,RI1000027,spoken,1,Q9,Why did the shepherd give Lucy a big smile?,"she went, lucy went to the shepherds in the house",1,0.0,0.0,partial,incorrect,incorrect
+gpt41_spoken_partial_to_incorrect,AT002865,spoken,2,Q3,What did the giraffe stop doing over the summer?,he stopped trying and leave,1,0.0,1.0,partial,incorrect,partial
+gpt41_spoken_partial_to_incorrect,AT002031,spoken,2,Q6,Why were the animals trying to climb to the treetops?,too late to run away,1,0.0,0.0,partial,incorrect,incorrect
+gpt41_spoken_partial_to_incorrect,RI1000052,spoken,1,Q4,Why couldn’t Lucy hear the older sheep?,because he had life to feel the right way,1,0.0,0.0,partial,incorrect,incorrect
+gpt41_spoken_partial_to_incorrect,AT003055,spoken,2,Q4,Why did the animals huddle together beneath the bushes?,because the rain had poured for days so there were fresh leaves,1,0.0,0.0,partial,incorrect,incorrect
+gpt41_spoken_partial_to_incorrect,RI1000105,spoken,1,Q1,What did Jack try to do with Lucy?,Lucky tried to take under control but she was scared of him.,1,0.0,0.0,partial,incorrect,incorrect
+gpt41_spoken_partial_to_incorrect,RI1000052,spoken,1,Q5,When did Lucy reach the road?,because it was the middle of the night,1,0.0,2.0,partial,incorrect,correct
+qwen_written_partial_to_correct,AT001258,written,2,Q6,Why were the animals trying to climb to the treetops?,Because of the rive flooding,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT003078,written,2,Q6,Why were the animals trying to climb to the treetops?,because the wall of the water is racing down.,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT001073,written,2,Q6,Why were the animals trying to climb to the treetops?,Because the water flooded the jungle,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,RI1000093,written,2,Q6,Why were the animals trying to climb to the treetops?,"Because, the place was flooded",1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT001991,written,2,Q6,Why were the animals trying to climb to the treetops?,The animals try to climb to the treetops because the river or water has reach them on the ground,1,2.0,2.0,partial,correct,correct
+qwen_written_partial_to_correct,RI1000035,written,2,Q6,Why were the animals trying to climb to the treetops?,They were trying because the place has flooded,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,RI1000027,written,2,Q8,What did the animals do when the sun came out again?,They get down to the grass,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002525,written,2,Q1,Why didn’t anyone listen to the giraffe?,Anyone didn't listen to the giraffe because it was just too tall.,1,2.0,2.0,partial,correct,correct
+qwen_written_partial_to_correct,AT002645,written,2,Q1,Why didn’t anyone listen to the giraffe?,Be the giraffe as just too tall,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002177,written,2,Q1,Why didn’t anyone listen to the giraffe?,Becaus the giraffe was just too tall,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002625,written,2,Q1,Why didn’t anyone listen to the giraffe?,Because giraffe was just too tall,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,RI1000030,written,2,Q1,Why didn’t anyone listen to the giraffe?,Because giraffe was too tall.,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002794,written,2,Q1,Why didn’t anyone listen to the giraffe?,Because the giraffe is too tall,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002797,written,2,Q1,Why didn’t anyone listen to the giraffe?,Because the giraffe is too tall,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002067,written,2,Q1,Why didn’t anyone listen to the giraffe?,because the giraffe was just too tall,1,2.0,2.0,partial,correct,correct
+qwen_written_partial_to_correct,AT002129,written,2,Q1,Why didn’t anyone listen to the giraffe?,Because the giraffe was just too tall,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT001166,written,2,Q1,Why didn’t anyone listen to the giraffe?,Because the giraffe was just too tall.,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002791,written,2,Q1,Why didn’t anyone listen to the giraffe?,Because the giraffe was just too tall.,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,RI1000105,written,2,Q1,Why didn’t anyone listen to the giraffe?,because the giraffe was to tall,1,2.0,2.0,partial,correct,correct
+qwen_written_partial_to_correct,AT003099,written,2,Q1,Why didn’t anyone listen to the giraffe?,because the giraffe was too tall,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002664,written,2,Q1,Why didn’t anyone listen to the giraffe?,Because the giraffe was too tall.,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002810,written,2,Q1,Why didn’t anyone listen to the giraffe?,Because the giraffe was too tall.,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002921,written,2,Q1,Why didn’t anyone listen to the giraffe?,Because the giraffe was too tall.,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,RI1000093,written,2,Q1,Why didn’t anyone listen to the giraffe?,"Because, he was just too tall.",1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,RI1000003,written,2,Q1,Why didn’t anyone listen to the giraffe?,Is because the giraffe was too tall.,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,RI1000100,written,2,Q1,Why didn’t anyone listen to the giraffe?,No one do not listen to the giraffe because He was too tail.,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,RI1000158,written,2,Q1,Why didn’t anyone listen to the giraffe?,No one listen to the giraffe because he was too tall,1,2.0,2.0,partial,correct,correct
+qwen_written_partial_to_correct,AT001991,written,2,Q1,Why didn’t anyone listen to the giraffe?,No one listen to the giraffe because the giraffe was just too tall,1,2.0,2.0,partial,correct,correct
+qwen_written_partial_to_correct,RI1000035,written,2,Q1,Why didn’t anyone listen to the giraffe?,No one listened to giraffe because he was too tall,1,2.0,2.0,partial,correct,correct
+qwen_written_partial_to_correct,RI1000027,written,2,Q1,Why didn’t anyone listen to the giraffe?,The giraffe was just too tall,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002816,written,2,Q1,Why didn’t anyone listen to the giraffe?,The giraffe was just too tall.,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,RI1000015,written,2,Q1,Why didn’t anyone listen to the giraffe?,The giraffe was just too tall.,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002348,written,2,Q1,Why didn’t anyone listen to the giraffe?,The giraffe was too tall,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002766,written,2,Q1,Why didn’t anyone listen to the giraffe?,They giraffe was just too tall.,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002798,written,2,Q1,Why didn’t anyone listen to the giraffe?,They were not listen the giraffe because the giraffe was just too tall.,1,2.0,2.0,partial,correct,correct
+qwen_written_partial_to_correct,AT002734,written,2,Q1,Why didn’t anyone listen to the giraffe?,"They were not listen to he because, the giraffe was just too tall.",1,2.0,2.0,partial,correct,correct
+qwen_written_partial_to_correct,AT003055,written,1,Q9,Why did the shepherd give Lucy a big smile?,"Because Lucy is the one who went to the farmer's house and ask for help, when the shepherd was lying in the grass",1,2.0,2.0,partial,correct,correct
+qwen_written_partial_to_correct,AT002924,written,2,Q3,What did the giraffe stop doing over the summer?,"They were scared being stepped. Afte a wile, the lonely giraffe stopped trying for speak to anyone.",1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,AT002974,written,2,Q6,Why were the animals trying to climb to the treetops?,"Because ""The river was flooding""",1,2.0,2.0,partial,correct,correct
+qwen_written_partial_to_correct,AT002645,written,2,Q6,Why were the animals trying to climb to the treetops?,because the river is flooding,1,1.0,2.0,partial,partial,correct
+qwen_written_partial_to_correct,RI1000015,written,2,Q6,Why were the animals trying to climb to the treetops?,Because the river was flooding.,1,1.0,2.0,partial,partial,correct
+qwen_spoken_partial_to_correct,RI1000038,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,no one listened to the giraffe because anytime the giraffe tries to bring the head down to speak all the other animals have lost interest,1,2.0,2.0,partial,correct,correct
+qwen_spoken_partial_to_correct,AT001504,spoken,2,Q8,What did the animals do when the sun came out again?,the animals came out of the tree,1,1.0,2.0,partial,partial,correct
+qwen_spoken_partial_to_correct,AT001181,spoken,2,Q1,Why didn’t anyone listen to the giraffe?,because it was taller than them,1,1.0,2.0,partial,partial,correct
+qwen_spoken_partial_to_correct,RI1000015,spoken,1,Q4,Why couldn’t Lucy hear the older sheep?,because she was looking for the right way to the valley,1,1.0,2.0,partial,partial,correct
+qwen_spoken_partial_to_correct,AT002810,spoken,1,Q1,What did Jack try to do with Lucy?,Jack tried to take under control,1,1.0,2.0,partial,partial,correct
+qwen_spoken_partial_to_correct,RI1000052,spoken,1,Q5,When did Lucy reach the road?,because it was the middle of the night,1,0.0,2.0,partial,incorrect,correct
+qwen_spoken_partial_to_correct,RI1000035,spoken,1,Q5,When did Lucy reach the road?,she went in the middle of the night,1,2.0,2.0,partial,correct,correct
+qwen_spoken_partial_to_correct,AT000738,spoken,2,Q4,Why did the animals huddle together beneath the bushes?,because the rainy season came,1,1.0,2.0,partial,partial,correct
+qwen_spoken_partial_to_correct,AT001281,spoken,2,Q6,Why were the animals trying to climb to the treetops?,because the flood was coming to here..the place,1,2.0,2.0,partial,correct,correct
+qwen_spoken_partial_to_correct,AT001565,spoken,2,Q6,Why were the animals trying to climb to the treetops?,the river was almost there,1,1.0,2.0,partial,partial,correct
+qwen_spoken_partial_to_correct,AT000738,spoken,2,Q8,What did the animals do when the sun came out again?,his head up into the high branches and the animals slide down his back to the ground,1,2.0,2.0,partial,correct,correct
+qwen_spoken_partial_to_correct,AT001992,spoken,2,Q8,What did the animals do when the sun came out again?,they slip off the giraffe when the sun came,1,1.0,2.0,partial,partial,correct
+qwen_spoken_partial_to_correct,AT000113,spoken,2,Q4,Why did the animals huddle together beneath the bushes?,the rain poured down for days,1,2.0,2.0,partial,correct,correct
+qwen_spoken_correct_to_partial,AT003055,spoken,2,Q8,What did the animals do when the sun came out again?,they jumped down from the giraffe's neckq,2,1.0,1.0,correct,partial,partial
+qwen_spoken_correct_to_partial,RI1000013,spoken,2,Q3,What did the giraffe stop doing over the summer?,he stopped trying to get anyone to speak to him,2,1.0,1.0,correct,partial,partial
+qwen_spoken_correct_to_partial,AT001863,spoken,1,Q3,Where did the animals need to go to get help?,to the farmer,2,1.0,1.0,correct,partial,partial
+qwen_spoken_correct_to_partial,AT002129,spoken,1,Q4,Why couldn’t Lucy hear the older sheep?,because she was far away,2,2.0,1.0,correct,correct,partial
+qwen_spoken_correct_to_partial,AT001073,spoken,1,Q9,Why did the shepherd give Lucy a big smile?,lucy brought the farmer to take him to the hospital and not,2,1.0,1.0,correct,partial,partial
+qwen_spoken_correct_to_partial,AT002645,spoken,1,Q9,Why did the shepherd give Lucy a big smile?,lucy was able to help him and __.,2,1.0,1.0,correct,partial,partial
+qwen_spoken_correct_to_partial,RI1000045,spoken,2,Q3,What did the giraffe stop doing over the summer?,he said that he would stop talking to the animals,2,2.0,1.0,correct,correct,partial
+qwen_spoken_correct_to_partial,AT002938,spoken,2,Q3,What did the giraffe stop doing over the summer?,he tried to stop speaking to anyone,2,1.0,1.0,correct,partial,partial
+qwen_spoken_correct_to_partial,RI1000074,spoken,2,Q3,What did the giraffe stop doing over the summer?,he tried to stop talking to the other animals,2,2.0,1.0,correct,correct,partial
+qwen_spoken_correct_to_partial,AT003056,spoken,2,Q4,Why did the animals huddle together beneath the bushes?,because the rain fall,2,1.0,1.0,correct,partial,partial
+qwen_spoken_correct_to_partial,AT001181,spoken,2,Q4,Why did the animals huddle together beneath the bushes?,because the rain poured down for three days,2,1.0,1.0,correct,partial,partial
