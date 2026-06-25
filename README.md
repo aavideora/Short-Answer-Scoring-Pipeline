@@ -83,6 +83,102 @@ Local cache files, one-off debugging exports, ASR repair artifacts, and machine
 specific files are ignored. If they need to be retained locally, keep them under
 `archive/`; that folder is intentionally not part of the pushed repository.
 
+## Data flow
+
+The pipeline has four stages: source data, model scoring, metric generation, and
+shareable result exports.
+
+```text
+ROARS.csv
+  -> llm_judge_scoring.py
+  -> ROARS_llm_judged.csv
+  -> evaluate_llm_judge*.py
+  -> eval/ROARS_llm_judge_metrics*.csv
+  -> export_roars_workbook.py
+  -> ROARS_master_results.xlsx
+  -> export_google_sheets_payload.py
+  -> outputs/google_sheets/roars_google_sheets_payload.json
+```
+
+### 1. Source data
+
+`ROARS.csv` is the source dataset. The scorer requires these columns:
+
+- `story_text`: full story text
+- `passage_text`: question-specific passage text
+- `question_text`: reading-comprehension question
+- `student_answer`: student response to score
+- `2class_human_groundtruth`: human binary label
+- `3class_human_groundtruth`: human three-class label
+
+The human labels are not sent as the answer to score. They are used to select
+few-shot examples and later to evaluate model predictions.
+
+### 2. Model scoring
+
+`llm_judge_scoring.py` is the only script that calls an LLM endpoint. It reads
+from `ROARS.csv` on a fresh run. If `ROARS_llm_judged.csv` already exists, it
+resumes from that file by default so previous model columns are preserved.
+
+For each nonblank `student_answer`, the model receives:
+
+- the scoring system prompt for either the 2-class or 3-class task
+- few-shot examples when `--prompt-mode few_shot` is used
+- either `passage_text` or `story_text`, controlled by `--context-mode`
+- `question_text`
+- `student_answer`
+
+The model is expected to return only a label:
+
+- 2-class task: `0` incorrect or `1` correct
+- 3-class task: `0` incorrect, `1` partial, or `2` correct
+
+The scorer writes two prediction columns to `ROARS_llm_judged.csv` for each
+run:
+
+```text
+llm_judge_2class_<run_name>
+llm_judge_3class_<run_name>
+```
+
+Blank student answers are retained in the dataset but skipped during API
+scoring. Metric scripts also filter them out.
+
+### 3. Metric generation
+
+Metric scripts read `ROARS_llm_judged.csv` and compare model prediction columns
+against the human ground-truth columns.
+
+| Script | Reads | Writes | Purpose |
+| --- | --- | --- | --- |
+| `evaluate_llm_judge.py` | `ROARS_llm_judged.csv` | `eval/ROARS_llm_judge_metrics.csv` | Overall precision, recall, F1, and weighted kappa by run/task |
+| `evaluate_llm_judge_detailed.py` | `ROARS_llm_judged.csv` | `eval/ROARS_llm_judge_metrics_detailed.csv` | Overall detailed metrics, including confusion matrices and per-class F1 |
+| `evaluate_llm_judge_detailed_by_modality.py` | `ROARS_llm_judged.csv` | `eval/ROARS_llm_judge_metrics_detailed_written.csv`, `eval/ROARS_llm_judge_metrics_detailed_spoken.csv` | Written/spoken metrics with both summary columns and per-class metrics |
+
+The written/spoken non-detailed CSVs are intentionally not kept. The detailed
+written/spoken files already contain the summary columns plus the per-class
+breakdown.
+
+### 4. Result exports
+
+`export_roars_workbook.py` reads the detailed written/spoken metric files in
+`eval/` and writes `ROARS_master_results.xlsx`. The workbook is the clean local
+result artifact and contains:
+
+- `summary_results`
+- `per_class_results`
+- `key_results`
+
+`export_google_sheets_payload.py` reads the same workbook-building logic and
+writes `outputs/google_sheets/roars_google_sheets_payload.json`. This JSON is
+formatted for the shared Google Sheet tabs:
+
+- `Results`
+- `ROARS_per_class_results`
+
+The Google Sheets payload is not uploaded automatically. It is a prepared
+upsert payload keyed by `run_id`, so rows can be replaced instead of duplicated.
+
 ## Environment setup
 
 The scripts require Python 3.10+.
