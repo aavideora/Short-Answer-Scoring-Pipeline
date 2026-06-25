@@ -219,7 +219,7 @@ Do not commit tokens. See `.env.example` for the supported variables.
 
 ## Run scoring
 
-The scorer writes two columns per run to `ROARS_llm_judged.csv`:
+The scorer writes two prediction columns per run to `ROARS_llm_judged.csv`:
 
 ```text
 llm_judge_2class_<run_name>
@@ -230,121 +230,33 @@ Use a stable, unique `--run-name` for each model/prompt/context combination.
 Existing committed columns include GPT-3.5, GPT-4, GPT-4.1, GPT-4o-mini, and
 Qwen3.6 runs.
 
-First validate the data and configuration without making API calls. For the
-current Qwen run:
+Validate configuration without making API calls:
 
 ```bash
 python llm_judge_scoring.py \
-  --run-name qwen36_27b_fewshot_passage_v1 \
+  --model <model-or-deployment-name> \
+  --run-name <stable_run_name> \
   --prompt-mode few_shot \
   --context-mode passage \
-  --disable-thinking \
   --dry-run
 ```
 
-Run a ten-row smoke test:
+Then run or resume scoring:
 
 ```bash
 python llm_judge_scoring.py \
-  --run-name qwen36_27b_fewshot_passage_v1 \
-  --prompt-mode few_shot \
-  --context-mode passage \
-  --disable-thinking \
-  --limit 10
-```
-
-Run or resume the full Qwen evaluation:
-
-```bash
-python llm_judge_scoring.py \
-  --run-name qwen36_27b_fewshot_passage_v1 \
-  --prompt-mode few_shot \
-  --context-mode passage \
-  --disable-thinking
-```
-
-The runner checkpoints progress in `ROARS_llm_judged.csv` and skips valid labels
-already present for the same run name.
-
-### OpenAI GPT runs
-
-For OpenAI-hosted GPT models, omit `--base-url` and do not use
-`--disable-thinking`. These examples reproduce the committed GPT run names.
-
-GPT-3.5 zero-shot, passage context:
-
-```bash
-python llm_judge_scoring.py \
-  --model gpt-3.5-turbo \
-  --run-name gpt35_zeroshot_passage_v1 \
-  --prompt-mode zero_shot \
-  --context-mode passage
-```
-
-GPT-3.5 few-shot, passage context:
-
-```bash
-python llm_judge_scoring.py \
-  --model gpt-3.5-turbo \
-  --run-name gpt35_fewshot_passage_v1 \
+  --model <model-or-deployment-name> \
+  --run-name <stable_run_name> \
   --prompt-mode few_shot \
   --context-mode passage
 ```
 
-GPT-4 zero-shot, passage context:
+For Qwen endpoints that support disabling thinking, add `--disable-thinking`.
+For OpenAI-hosted GPT models, omit `--base-url` and set `OPENAI_API_KEY`.
 
-```bash
-python llm_judge_scoring.py \
-  --model gpt-4 \
-  --run-name gpt4_zeroshot_passage_v1 \
-  --prompt-mode zero_shot \
-  --context-mode passage
-```
-
-GPT-4.1 zero-shot, passage context:
-
-```bash
-python llm_judge_scoring.py \
-  --model gpt-4.1 \
-  --run-name gpt41_zeroshot_passage_v1 \
-  --prompt-mode zero_shot \
-  --context-mode passage
-```
-
-GPT-4.1 few-shot, passage context:
-
-```bash
-python llm_judge_scoring.py \
-  --model gpt-4.1 \
-  --run-name gpt41_fewshot_passage_v1 \
-  --prompt-mode few_shot \
-  --context-mode passage
-```
-
-GPT-4.1 zero-shot, full-story context:
-
-```bash
-python llm_judge_scoring.py \
-  --model gpt-4.1 \
-  --run-name gpt41_zeroshot_fullstory_v1 \
-  --prompt-mode zero_shot \
-  --context-mode full_story
-```
-
-GPT-4.1 few-shot, full-story context:
-
-```bash
-python llm_judge_scoring.py \
-  --model gpt-4.1 \
-  --run-name gpt41_fewshot_fullstory_v1 \
-  --prompt-mode few_shot \
-  --context-mode full_story
-```
-
-Model availability can vary by OpenAI account and over time. If a legacy model
-identifier is unavailable, replace `--model` with the accessible deployment name
-while keeping the same `--run-name` only if you intentionally want to overwrite
-or resume that exact historical run.
+The runner checkpoints progress in `ROARS_llm_judged.csv`, resumes from that
+file by default, and skips rows that already have valid labels for the same run
+name.
 
 ## Generate metrics
 
