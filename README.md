@@ -120,6 +120,30 @@ for the same run name. Otherwise, the scorer resumes from
 `outputs/predictions/ROARS_llm_judged.csv` and skips rows already labeled for
 that run.
 
+### Qwen or other OpenAI-compatible endpoints
+
+The scorer works against Hugging Face or any endpoint exposing
+`/v1/chat/completions`. After setting `HF_BASE_URL` / `HF_MODEL` / `HF_API_TOKEN`
+(see Setup), validate the config without spending API calls using `--dry-run`:
+
+```bash
+./run.sh score \
+  --run-name qwen36_27b_fewshot_passage_v1 \
+  --prompt-mode few_shot \
+  --context-mode passage \
+  --disable-thinking \
+  --dry-run
+```
+
+Drop `--dry-run` to run or resume scoring. If the endpoint rejects
+`chat_template_kwargs`, rerun without `--disable-thinking`. Then regenerate
+metrics and exports:
+
+```bash
+RUN_NAME=qwen36_27b_fewshot_passage_v1 ./run.sh evaluate
+RUN_NAME=qwen36_27b_fewshot_passage_v1 ./run.sh export
+```
+
 ## Inputs And Outputs
 
 Main inputs:
