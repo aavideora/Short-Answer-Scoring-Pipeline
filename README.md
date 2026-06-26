@@ -144,6 +144,30 @@ RUN_NAME=qwen36_27b_fewshot_passage_v1 ./run.sh evaluate
 RUN_NAME=qwen36_27b_fewshot_passage_v1 ./run.sh export
 ```
 
+## Reproducing The Evaluation
+
+The model predictions for every run are committed in
+`outputs/predictions/ROARS_llm_judged.csv`. The `evaluate` and `export` stages
+recompute all metric tables directly from that file, so the published results
+can be reproduced without re-running any model:
+
+```bash
+conda activate roars-judge   # see Setup
+./run.sh evaluate            # regenerate outputs/eval/*.csv for every run
+./run.sh export              # rebuild the workbook and Google Sheets payload
+```
+
+These two stages make no API calls and require no keys. They are deterministic:
+the regenerated `outputs/eval/*.csv` files are byte-identical to the committed
+ones. The workbook and Google Sheets payload embed the current date, so they may
+show as modified in `git status` even when the metrics are unchanged; discard
+that noise with `git checkout -- outputs/`.
+
+Do not run `./run.sh score` or `./run.sh all` to reproduce results. The `score`
+stage calls the LLMs to regenerate predictions; it requires API endpoints, costs
+money, and is not bit-for-bit reproducible. Re-score only when intentionally
+producing a new run.
+
 ## Inputs And Outputs
 
 Main inputs:
