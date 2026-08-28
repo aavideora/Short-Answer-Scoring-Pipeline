@@ -14,4 +14,4 @@
 cd /scratch/bhsw/sjhunjhunwala/ROARS-dataset
 mkdir -p logs
 
-./run_roars_all_exps.sh
+./combined_data_experiment.sh
