@@ -8,11 +8,16 @@ import pandas as pd
 
 
 def read_table(input_path: Path) -> pd.DataFrame:
+    # dtype=str + keep_default_na=False: read every cell as literal text, blank as "".
+    # Without this, pandas infers numeric dtype for any column that mixes blanks with
+    # digit-looking values (e.g. a label column with some rows scored and others not),
+    # silently turning "0"/"1" into 0.0/1.0/NaN on read and breaking exact string
+    # comparisons (label matching, few-shot lookups) throughout the pipeline.
     suffix = input_path.suffix.lower()
     if suffix == ".csv":
-        return pd.read_csv(input_path, encoding="utf-8-sig")
+        return pd.read_csv(input_path, encoding="utf-8-sig", dtype=str, keep_default_na=False)
     if suffix in {".xlsx", ".xls"}:
-        return pd.read_excel(input_path)
+        return pd.read_excel(input_path, dtype=str, keep_default_na=False)
     raise ValueError(f"Unsupported input format: {input_path.suffix}")
 
 
