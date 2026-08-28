@@ -1,9 +1,7 @@
-# ROARS Dataset and LLM-as-Judge Evaluation
+# LLM-as-Judge Evaluation
 
-This repository contains the ROARS reading-comprehension dataset and a pipeline for scoring student answers with an LLM judge, evaluating those labels against human annotations across multiple modalities, transcriptions, prompt styles, and exporting master result tables.
+This repository contains the ROARS+student interview reading-comprehension dataset and a pipeline for scoring student answers with an LLM judge, evaluating those labels against human annotations across multiple modalities, transcriptions, prompt styles, and exporting master result tables.
 
-The dataset is available for non-commercial use with attribution under
-CC BY-NC 4.0.
 
 ## Setup
 
@@ -117,13 +115,7 @@ Source recordings, per-run transcripts, and human scoring files, linked by colle
 
 | Item | Description | Link |
 | --- | --- | --- |
-| Raw audio (round 1) | Original student-response recordings, round 1 collection | `[ADD G DRIVE LINK]` |
-| Raw audio (round 2, +60 files) | Additional student-response recordings, round 2 collection | `[ADD G DRIVE LINK]` |
-| Timestamped transcripts — manual | Human-transcribed reference text, per item, with timestamps | `[ADD G DRIVE LINK]` |
-| Timestamped transcripts — ASR (all engines) | Per-run ASR output (Whisper, Parakeet, Parakeet fine-tuned, Qwen3 fine-tuned, GPT-4o transcribe variants), timestamped and named by run | `[ADD G DRIVE LINK]` |
-| Human annotation file — Lisa | Annotator 1 scores + rationale, manual-transcript answers | `[ADD G DRIVE LINK]` |
-| Human annotation file — Heather | Annotator 2 scores + rationale, manual-transcript answers | `[ADD G DRIVE LINK]` |
-| CelerAI raw scoring sheet | Source scoring sheet prior to ROARS-format conversion | `[ADD G DRIVE LINK]` |
+| Timestamped Manual transcripts and Human annotation file | Human-transcribed reference text, per item, with timestamps | `https://docs.google.com/spreadsheets/d/17MGGtB75tUHM_vNhrAqO-cDw2IlryANK/edit?gid=1993319496#gid=1993319496` |
 
 > Note: `unformatted_celerai_data.xlsx` in this repo is the local copy used as pipeline input; the Drive link above is the canonical/versioned source.
 
@@ -131,9 +123,8 @@ Source recordings, per-run transcripts, and human scoring files, linked by colle
 
 Compares transcription quality (corpus-level WER/CER) across ASR engines and GPT-4o transcription prompt/context variants, using the corrected UCLA-matched evaluation methodology (Whisper `EnglishTextNormalizer`, corpus-level rather than macro-averaged WER).
 
-- **Notebook:** `[ADD IPYNB LINK]`
-- **Input (audio + reference transcripts):** `[ADD G DRIVE LINK]`
-- **Results (`WER_all_rounds_results.xlsx`):** `[ADD G DRIVE LINK]`
+- **Notebook:** `https://colab.research.google.com/drive/1u-31vLqg3xTwQFBJM1l6S7GJ17j5to2P?authuser=1`
+- **Input (audio + reference transcripts) & Results of the experiment:** `https://docs.google.com/spreadsheets/d/1vwGiZGsVoB0iBISF1kPSSKmCUTLlRlNJPRMXm9Pcj2E/edit?gid=1309358468#gid=1309358468`
 
 Pipelines compared: `whisper_large_v3`, `parakeet` (original + fine-tuned), `qwen3` (fine-tuned), and GPT-4o Transcribe under context, strict, low-story-impact, short-prompt (v1/v2), no-prompt, wrong-question (same/cross-story), story-only, and empty-audio probe conditions.
 
@@ -143,10 +134,4 @@ The shared master results workbook is generated at `outputs/reports/ROARS_master
 
 | Item | Link |
 | --- | --- |
-| Master results workbook (`ROARS_master_results.xlsx`) | `[ADD G DRIVE LINK]` |
-| Predictions (`combined_llm_judged.csv`) | `[ADD G DRIVE LINK]` |
-| Per-condition eval CSVs (`outputs/eval_combined/`) | `[ADD G DRIVE LINK]` |
-| Data-conversion / QC report (`celerai_conversion_report.xlsx`) | `[ADD G DRIVE LINK]` |
-
-The shared live results table is maintained in
-[Global_Evaluation_Results](https://docs.google.com/spreadsheets/d/1jpwJNx-R6Gaa0J-FBx3fQzuDVzZM8moaB8Poj0CihIY/edit).
+| Master results workbook (`ROARS_master_results.xlsx`) | `https://docs.google.com/spreadsheets/d/1QtEYo8kpGBg0WhzC67FvxryxvyEvv1rj/edit?usp=drive_web&ouid=115638508464086091147&rtpof=true` |
