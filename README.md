@@ -1,8 +1,6 @@
 # ROARS Dataset and LLM-as-Judge Evaluation
 
-This repository contains the ROARS reading-comprehension dataset and a small
-pipeline for scoring student answers with an LLM judge, evaluating those labels
-against human annotations, and exporting result tables.
+This repository contains the ROARS reading-comprehension dataset and a pipeline for scoring student answers with an LLM judge, evaluating those labels against human annotations across multiple modalities, transcriptions, prompt styles, and exporting master result tables.
 
 The dataset is available for non-commercial use with attribution under
 CC BY-NC 4.0.
@@ -35,59 +33,50 @@ Do not commit tokens. See `.env.example` for supported variables.
 
 ```text
 .
-├── ROARS.csv                         # source dataset
-├── ROARS_datadictionary.csv          # dataset column definitions
-├── ROARS_RC_assessment.pdf           # assessment material
-├── handwritten_answers.zip           # original handwritten-answer artifact
-├── run.sh                            # root pipeline runner
-├── src/roars_pipeline/               # pipeline code
-│   ├── config.py                     # paths, defaults, columns, sheet settings
-│   ├── prompts.py                    # judge prompts
-│   ├── scoring.py                    # model scoring stage
-│   ├── evaluate*.py                  # metric stages
-│   └── export*.py                    # workbook and Google Sheets payload exports
+├── ROARS.csv                       # source dataset
+├── ROARS_datadictionary.csv        # dataset column definitions
+├── ROARS_RC_assessment.pdf         # assessment material
+├── unformatted_celerai_data.xlsx   # CelerAI integration data source
+├── handwritten_answers.zip         # original handwritten-answer artifact
+├── run.sh                          # root pipeline runner
+├── combined_data_experiment.sh     # batch multi-model/modality experiment script
+├── src/roars_pipeline/             # pipeline code
+│   ├── config.py                   # paths, defaults, columns, sheet settings
+│   ├── prompts.py                  # judge prompts
+│   ├── scoring.py                  # model scoring stage
+│   ├── evaluate*.py                # metric stages
+│   └── export*.py                  # workbook and Google Sheets payload exports
 └── outputs/
-    ├── predictions/                  # model prediction CSVs
-    ├── eval/                         # metric and analysis CSVs
-    ├── reports/                      # workbook reports
-    └── google_sheets/                # prepared Google Sheets payloads
+    ├── predictions/                # model prediction CSVs (e.g., combined_llm_judged.csv)
+    ├── eval/                       # default metric and analysis CSVs
+    ├── eval_combined/              # multi-condition and robustness experiment metrics
+    ├── reports/                    # workbook reports (ROARS_master_results.xlsx)
+    └── google_sheets/              # prepared Google Sheets payloads
 ```
 
 ## Data Flow
 
 ```text
-ROARS.csv
+ROARS.csv / CelerAI data
   -> src/roars_pipeline/scoring.py
-  -> outputs/predictions/ROARS_llm_judged.csv
+  -> outputs/predictions/combined_llm_judged.csv
   -> src/roars_pipeline/evaluate*.py
-  -> outputs/eval/ROARS_llm_judge_metrics*.csv
-  -> src/roars_pipeline/export_workbook.py
+  -> outputs/eval_combined/combined_llm_judge_metrics*.csv
+  -> src/roars_pipeline/export_workbook.py (via --input-dir outputs/eval_combined)
   -> outputs/reports/ROARS_master_results.xlsx
-  -> src/roars_pipeline/export_google_sheets.py
-  -> outputs/google_sheets/roars_google_sheets_payload.json
 ```
 
-`scoring.py` is the only stage that calls an LLM. For each nonblank
-`student_answer`, the model receives the scoring prompt, optional few-shot
-examples, either `passage_text` or `story_text`, `question_text`, and
-`student_answer`. It writes two prediction columns per run:
+`scoring.py` is the only stage that calls an LLM. For each nonblank `student_answer`, the model receives the scoring prompt, optional few-shot examples, passage/story context, question text, and student answer.
 
-```text
-llm_judge_2class_<run_name>
-llm_judge_3class_<run_name>
-```
+Evaluation scripts compare prediction columns against human ground-truth labels (`2class_human_groundtruth` and `3class_human_groundtruth`).
 
-Evaluation scripts compare those prediction columns against
-`2class_human_groundtruth` and `3class_human_groundtruth`. Blank student answers
-are retained in the dataset but skipped during scoring and evaluation.
+Evaluation files under `outputs/eval_combined/`:
 
-Evaluation files:
-
-| File | Purpose |
-| --- | --- |
-| `evaluate.py` | Overall summary metrics: precision, recall, F1, and kappa. |
-| `evaluate_detailed.py` | Overall confusion matrix and per-class F1. |
-| `evaluate_by_modality.py` | Written vs. spoken summary and per-class metrics. |
+| File Pattern / Script     | Purpose                                                               |
+| ------------------------- | --------------------------------------------------------------------- |
+| `evaluate.py`             | Overall summary metrics: precision, recall, F1, and kappa.            |
+| `evaluate_detailed.py`    | Overall confusion matrix and per-class F1 (including partial credit). |
+| `evaluate_by_modality.py` | Written vs. spoken summary and per-class metrics.                     |
 
 ## Commands
 
@@ -96,113 +85,68 @@ Use `run.sh` from the repository root:
 ```bash
 ./run.sh smoke      # dry-run scoring config, then regenerate metrics/exports
 ./run.sh score      # call the configured LLM and update predictions
-./run.sh evaluate   # regenerate metrics under outputs/eval
+./run.sh evaluate   # regenerate metrics under outputs/eval (or custom path)
 ./run.sh export     # regenerate workbook and Google Sheets payload
 ./run.sh all        # score, evaluate, and export
 ```
 
-Defaults live in `src/roars_pipeline/config.py`. Override the scoring model and
-run name with environment variables or CLI flags:
+### Evaluating Combined Experiments & Custom Directories
+
+To evaluate a custom predictions file (such as combined multi-modality or ASR transcription test outputs) into a separate evaluation directory:
 
 ```bash
-RUN_NAME=qwen36_27b_fewshot_passage_v1 ./run.sh export
-
-./run.sh score \
-  --model gpt-4.1 \
-  --run-name gpt41_fewshot_passage_v1 \
-  --prompt-mode few_shot \
-  --context-mode passage
+./run.sh evaluate \
+  --input outputs/predictions/combined_llm_judged.csv \
+  --output-dir outputs/eval_combined
 ```
 
-For Qwen endpoints that support disabling thinking, pass `--disable-thinking`.
-Use `--rescore` only when you intentionally want to overwrite existing labels
-for the same run name. Otherwise, the scorer resumes from
-`outputs/predictions/ROARS_llm_judged.csv` and skips rows already labeled for
-that run.
+### Rebuilding the Master Results Workbook
 
-### Qwen or other OpenAI-compatible endpoints
-
-The scorer works against Hugging Face or any endpoint exposing
-`/v1/chat/completions`. After setting `HF_BASE_URL` / `HF_MODEL` / `HF_API_TOKEN`
-(see Setup), validate the config without spending API calls using `--dry-run`:
+To compile all experimental configurations from `outputs/eval_combined/` into your master Excel report:
 
 ```bash
-./run.sh score \
-  --run-name qwen36_27b_fewshot_passage_v1 \
-  --prompt-mode few_shot \
-  --context-mode passage \
-  --disable-thinking \
-  --dry-run
+export PYTHONPATH=$PYTHONPATH:$(pwd)/src
+python -m roars_pipeline.export_workbook \
+  --input-dir outputs/eval_combined \
+  --output outputs/reports/ROARS_master_results.xlsx
 ```
 
-Drop `--dry-run` to run or resume scoring. If the endpoint rejects
-`chat_template_kwargs`, rerun without `--disable-thinking`. Then regenerate
-metrics and exports:
+## Raw Data & Annotations
 
-```bash
-RUN_NAME=qwen36_27b_fewshot_passage_v1 ./run.sh evaluate
-RUN_NAME=qwen36_27b_fewshot_passage_v1 ./run.sh export
-```
+Source recordings, per-run transcripts, and human scoring files, linked by collection date. These are the inputs everything downstream (`combined_llm_judged.csv`, the eval CSVs, the master workbook) is built from.
 
-## Reproducing The Evaluation
+| Item | Description | Link |
+| --- | --- | --- |
+| Raw audio (round 1) | Original student-response recordings, round 1 collection | `[ADD G DRIVE LINK]` |
+| Raw audio (round 2, +60 files) | Additional student-response recordings, round 2 collection | `[ADD G DRIVE LINK]` |
+| Timestamped transcripts — manual | Human-transcribed reference text, per item, with timestamps | `[ADD G DRIVE LINK]` |
+| Timestamped transcripts — ASR (all engines) | Per-run ASR output (Whisper, Parakeet, Parakeet fine-tuned, Qwen3 fine-tuned, GPT-4o transcribe variants), timestamped and named by run | `[ADD G DRIVE LINK]` |
+| Human annotation file — Lisa | Annotator 1 scores + rationale, manual-transcript answers | `[ADD G DRIVE LINK]` |
+| Human annotation file — Heather | Annotator 2 scores + rationale, manual-transcript answers | `[ADD G DRIVE LINK]` |
+| CelerAI raw scoring sheet | Source scoring sheet prior to ROARS-format conversion | `[ADD G DRIVE LINK]` |
 
-The model predictions for every run are committed in
-`outputs/predictions/ROARS_llm_judged.csv`. The `evaluate` and `export` stages
-recompute all metric tables directly from that file, so the published results
-can be reproduced without re-running any model:
+> Note: `unformatted_celerai_data.xlsx` in this repo is the local copy used as pipeline input; the Drive link above is the canonical/versioned source.
 
-```bash
-conda activate roars-judge   # see Setup
-./run.sh evaluate            # regenerate outputs/eval/*.csv for every run
-./run.sh export              # rebuild the workbook and Google Sheets payload
-```
+## ASR Pipeline
 
-These two stages make no API calls and require no keys. They are deterministic:
-the regenerated `outputs/eval/*.csv` files are byte-identical to the committed
-ones. The workbook and Google Sheets payload embed the current date, so they may
-show as modified in `git status` even when the metrics are unchanged; discard
-that noise with `git checkout -- outputs/`.
+Compares transcription quality (corpus-level WER/CER) across ASR engines and GPT-4o transcription prompt/context variants, using the corrected UCLA-matched evaluation methodology (Whisper `EnglishTextNormalizer`, corpus-level rather than macro-averaged WER).
 
-Do not run `./run.sh score` or `./run.sh all` to reproduce results. The `score`
-stage calls the LLMs to regenerate predictions; it requires API endpoints, costs
-money, and is not bit-for-bit reproducible. Re-score only when intentionally
-producing a new run.
+- **Notebook:** `[ADD IPYNB LINK]`
+- **Input (audio + reference transcripts):** `[ADD G DRIVE LINK]`
+- **Results (`WER_all_rounds_results.xlsx`):** `[ADD G DRIVE LINK]`
 
-## Inputs And Outputs
-
-Main inputs:
-
-- `ROARS.csv`
-- endpoint/model settings from CLI flags or environment variables
-- optional existing predictions in `outputs/predictions/ROARS_llm_judged.csv`
-
-Main outputs:
-
-- `outputs/predictions/ROARS_llm_judged.csv`
-- `outputs/eval/ROARS_llm_judge_metrics.csv`
-- `outputs/eval/ROARS_llm_judge_metrics_detailed.csv`
-- `outputs/eval/ROARS_llm_judge_metrics_detailed_written.csv`
-- `outputs/eval/ROARS_llm_judge_metrics_detailed_spoken.csv`
-- `outputs/reports/ROARS_master_results.xlsx`
-- `outputs/google_sheets/roars_google_sheets_payload.json`
-
-The Google Sheets payload is prepared for upsert by `run_id`; it is not uploaded
-automatically.
+Pipelines compared: `whisper_large_v3`, `parakeet` (original + fine-tuned), `qwen3` (fine-tuned), and GPT-4o Transcribe under context, strict, low-story-impact, short-prompt (v1/v2), no-prompt, wrong-question (same/cross-story), story-only, and empty-audio probe conditions.
 
 ## Current Results
 
-The current recommended setup is `Qwen/Qwen3.6-27B`, few-shot prompting, and
-question-specific passage context. Evaluation uses the 981 rows with nonblank
-student answers: 698 written responses and 283 spoken responses.
+The shared master results workbook is generated at `outputs/reports/ROARS_master_results.xlsx`, capturing extensive benchmarking across manual inputs, ASR transcription engines (`whisper_large_v3`, `parakeet`, `qwen3`), prompt variations, and robustness/hallucination probes.
 
-| Condition | Task | Qwen3.6-27B QWK/LWK | Macro F1 | Partial F1 |
-| --- | --- | ---: | ---: | ---: |
-| Overall | 2-class | 0.933 | 0.967 | - |
-| Overall | 3-class | 0.901 | 0.699 | 0.241 |
-| Written | 2-class | 0.959 | 0.980 | - |
-| Written | 3-class | 0.916 | 0.693 | 0.200 |
-| Spoken | 2-class | 0.863 | 0.932 | - |
-| Spoken | 3-class | 0.858 | 0.696 | 0.302 |
+| Item | Link |
+| --- | --- |
+| Master results workbook (`ROARS_master_results.xlsx`) | `[ADD G DRIVE LINK]` |
+| Predictions (`combined_llm_judged.csv`) | `[ADD G DRIVE LINK]` |
+| Per-condition eval CSVs (`outputs/eval_combined/`) | `[ADD G DRIVE LINK]` |
+| Data-conversion / QC report (`celerai_conversion_report.xlsx`) | `[ADD G DRIVE LINK]` |
 
-The shared results table is maintained in
+The shared live results table is maintained in
 [Global_Evaluation_Results](https://docs.google.com/spreadsheets/d/1jpwJNx-R6Gaa0J-FBx3fQzuDVzZM8moaB8Poj0CihIY/edit).
