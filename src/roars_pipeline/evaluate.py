@@ -8,6 +8,9 @@ Dependencies:
 
 from __future__ import annotations
 
+import argparse
+from pathlib import Path
+
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score, f1_score, precision_score, recall_score
 
@@ -118,9 +121,30 @@ def compute_task_metrics(
     }
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Summarize LLM-judge metrics.")
+    parser.add_argument("--input", type=Path, default=config.PREDICTIONS_PATH)
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help=f"Defaults to {config.SUMMARY_METRICS_PATH} only when --input is left at its default; "
+        "required otherwise, to avoid silently overwriting the checked-in ROARS metrics.",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
-    input_path = config.PREDICTIONS_PATH
-    output_path = config.SUMMARY_METRICS_PATH
+    args = parse_args()
+    input_path = args.input
+    output_path = args.output
+    if output_path is None:
+        if input_path != config.PREDICTIONS_PATH:
+            raise ValueError(
+                "--output must be specified explicitly when --input is not the default "
+                f"ROARS predictions path ({config.PREDICTIONS_PATH})."
+            )
+        output_path = config.SUMMARY_METRICS_PATH
 
     if not input_path.exists():
         raise FileNotFoundError(f"Input file not found: {input_path}")

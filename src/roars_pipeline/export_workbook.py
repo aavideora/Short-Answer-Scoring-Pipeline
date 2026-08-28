@@ -10,6 +10,7 @@ Outputs a single .xlsx with three tabs:
 
 from __future__ import annotations
 
+import argparse
 import csv
 import re
 from dataclasses import dataclass
@@ -131,9 +132,9 @@ def parse_run_name(run_name: str) -> tuple[str, str, str, str]:
     return model, setup, prompt_style, context
 
 
-def discover_metric_files(pattern: re.Pattern[str]) -> list[tuple[str, str, Path]]:
+def discover_metric_files(pattern: re.Pattern[str], metrics_dir: Path = METRICS_DIR) -> list[tuple[str, str, Path]]:
     matches: list[tuple[str, str, Path]] = []
-    for path in sorted(METRICS_DIR.glob("*.csv")):
+    for path in sorted(metrics_dir.glob("*.csv")):
         matched = pattern.match(path.name)
         if not matched:
             continue
@@ -141,9 +142,9 @@ def discover_metric_files(pattern: re.Pattern[str]) -> list[tuple[str, str, Path
     return matches
 
 
-def build_partial_f1_lookup() -> dict[tuple[str, str, str, str], float]:
+def build_partial_f1_lookup(metrics_dir: Path = METRICS_DIR) -> dict[tuple[str, str, str, str], float]:
     lookup: dict[tuple[str, str, str, str], float] = {}
-    for dataset, condition, path in discover_metric_files(DETAILED_FILE_PATTERN):
+    for dataset, condition, path in discover_metric_files(DETAILED_FILE_PATTERN, metrics_dir):
         for row in load_csv_rows(path):
             if row["task"] != "3-class":
                 continue
@@ -158,12 +159,12 @@ def normalize_dataset_name(dataset: str) -> str:
     return dataset
 
 
-def build_summary_rows() -> list[SummaryRow]:
-    partial_lookup = build_partial_f1_lookup()
+def build_summary_rows(metrics_dir: Path = METRICS_DIR) -> list[SummaryRow]:
+    partial_lookup = build_partial_f1_lookup(metrics_dir)
     today = str(date.today())
     summary_rows: list[SummaryRow] = []
 
-    for dataset, condition, path in discover_metric_files(DETAILED_FILE_PATTERN):
+    for dataset, condition, path in discover_metric_files(DETAILED_FILE_PATTERN, metrics_dir):
         for row in load_csv_rows(path):
             model, setup, prompt_style, context = parse_run_name(row["run_name"])
             task = row["task"]
@@ -198,12 +199,12 @@ def build_summary_rows() -> list[SummaryRow]:
     )
 
 
-def build_per_class_rows() -> list[PerClassRow]:
+def build_per_class_rows(metrics_dir: Path = METRICS_DIR) -> list[PerClassRow]:
     rows: list[PerClassRow] = []
     two_class_names = {"0": "incorrect", "1": "correct"}
     three_class_names = {"0": "incorrect", "1": "partial", "2": "correct"}
 
-    for dataset, condition, path in discover_metric_files(DETAILED_FILE_PATTERN):
+    for dataset, condition, path in discover_metric_files(DETAILED_FILE_PATTERN, metrics_dir):
         for row in load_csv_rows(path):
             labels = ["0", "1"] if row["task"] == "2-class" else ["0", "1", "2"]
             class_names = two_class_names if row["task"] == "2-class" else three_class_names
@@ -476,9 +477,9 @@ def core_xml() -> str:
     )
 
 
-def build_workbook() -> None:
-    summary_rows = build_summary_rows()
-    per_class_rows = build_per_class_rows()
+def build_workbook(metrics_dir: Path = METRICS_DIR, output_path: Path = OUTPUT_PATH) -> None:
+    summary_rows = build_summary_rows(metrics_dir)
+    per_class_rows = build_per_class_rows(metrics_dir)
     key_results_rows = build_key_results_rows(summary_rows)
 
     summary_sheet = [
@@ -563,8 +564,8 @@ def build_workbook() -> None:
         ("key_results", key_results_sheet, 2),
     ]
 
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with ZipFile(OUTPUT_PATH, "w", compression=ZIP_DEFLATED) as archive:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(output_path, "w", compression=ZIP_DEFLATED) as archive:
         archive.writestr("[Content_Types].xml", content_types_xml(len(sheets)))
         archive.writestr("_rels/.rels", package_rels_xml())
         archive.writestr("xl/workbook.xml", workbook_xml([sheet[0] for sheet in sheets]))
@@ -578,14 +579,35 @@ def build_workbook() -> None:
         archive.writestr("docProps/app.xml", app_xml([sheet[0] for sheet in sheets]))
         archive.writestr("docProps/core.xml", core_xml())
 
-    print(f"Wrote workbook to {OUTPUT_PATH}")
+    print(f"Wrote workbook to {output_path}")
     print(f"summary_results rows: {len(summary_sheet) - 1}")
     print(f"per_class_results rows: {len(per_class_sheet) - 1}")
     print(f"key_results rows: {len(key_results_sheet) - 1}")
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build a results workbook from modality metric CSVs.")
+    parser.add_argument("--input-dir", type=Path, default=METRICS_DIR)
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help=f"Defaults to {OUTPUT_PATH} only when --input-dir is left at its default; "
+        "required otherwise, to avoid silently overwriting the checked-in ROARS workbook.",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
-    build_workbook()
+    args = parse_args()
+    output_path = args.output
+    if output_path is None:
+        if args.input_dir != METRICS_DIR:
+            raise ValueError(
+                f"--output must be specified explicitly when --input-dir is not the default ({METRICS_DIR})."
+            )
+        output_path = OUTPUT_PATH
+    build_workbook(metrics_dir=args.input_dir, output_path=output_path)
 
 
 if __name__ == "__main__":

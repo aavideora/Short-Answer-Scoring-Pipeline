@@ -2,24 +2,53 @@
 """
 Evaluate LLM-as-a-judge outputs after filtering by modality with per-class metrics.
 
-Outputs:
+Modalities are discovered from the data rather than assumed -- by default
+(the ROARS dataset) that's `written`/`spoken`, written to their canonical
+paths:
 - outputs/eval/ROARS_llm_judge_metrics_detailed_written.csv
 - outputs/eval/ROARS_llm_judge_metrics_detailed_spoken.csv
+
+Any other modality value present in --input (e.g. the celerai dataset's
+ASR/transcript-source names) gets its own CSV in --output-dir, named after
+the modality. A modality/run/task combination with no scoreable rows (e.g.
+celerai's blank 2class_human_groundtruth) is skipped with a note instead of
+raising.
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
+import re
 from collections import Counter
-from typing import Iterable
+from pathlib import Path
+from typing import Iterable, Optional
 
 from roars_pipeline import config
 
 
-OUTPUT_FILES = {
+CANONICAL_OUTPUT_FILES = {
     "written": config.DETAILED_WRITTEN_METRICS_PATH,
     "spoken": config.DETAILED_SPOKEN_METRICS_PATH,
 }
+
+NON_SLUG_RE = re.compile(r"[^a-z0-9]+")
+
+
+def slugify(modality: str) -> str:
+    slug = NON_SLUG_RE.sub("_", modality.lower()).strip("_")
+    return slug or "unknown"
+
+
+def output_path_for_modality(modality: str, output_dir: Path, use_canonical: bool, dataset_name: str) -> Path:
+    # Canonical ROARS paths are only reused for the default (unmodified) input/output
+    # -- otherwise a custom run (e.g. the celerai-merged dataset) would silently
+    # overwrite the checked-in ROARS reproducibility files for `written`/`spoken`.
+    if use_canonical and modality in CANONICAL_OUTPUT_FILES:
+        return CANONICAL_OUTPUT_FILES[modality]
+    # The `<dataset>_llm_judge_metrics_detailed_<condition>.csv` naming (dataset prefix
+    # included) matches what export_workbook.py's discover_metric_files() regex expects.
+    return output_dir / f"{dataset_name}_llm_judge_metrics_detailed_{slugify(modality)}.csv"
 
 
 def normalize_label(value: str | None) -> str:
@@ -151,10 +180,10 @@ def compute_task_metrics(
     pred_column: str,
     labels: list[str],
     kappa_weights: str,
-) -> dict[str, object]:
+) -> Optional[dict[str, object]]:
     pairs = filter_eval_rows(rows, modality, gold_column, pred_column, labels)
     if not pairs:
-        raise ValueError(f"No valid rows available for modality={modality}, run={run_name}, task={task_name}.")
+        return None
 
     numeric_labels = [int(label) for label in labels]
     per_label = {label: precision_recall_f1_for_label(pairs, label) for label in numeric_labels}
@@ -204,8 +233,27 @@ def write_results(output_path, results: list[dict[str, object]]) -> None:
         writer.writerows(results)
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Per-modality LLM-judge metrics.")
+    parser.add_argument("--input", type=Path, default=config.PREDICTIONS_PATH)
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=config.EVAL_DIR,
+        help="Directory for any modality without a canonical ROARS path (i.e. not written/spoken).",
+    )
+    parser.add_argument(
+        "--dataset-name",
+        default="combined",
+        help="Prefix for generic (non-canonical) output filenames, matching export_workbook.py's "
+        "<dataset>_llm_judge_metrics_detailed_<condition>.csv naming.",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
-    input_path = config.PREDICTIONS_PATH
+    args = parse_args()
+    input_path = args.input
     if not input_path.exists():
         raise FileNotFoundError(f"Input file not found: {input_path}")
 
@@ -218,39 +266,59 @@ def main() -> None:
         raise ValueError("No matching llm_judge 2-class / 3-class run columns were found.")
 
     modality_counts = Counter(normalize_label(row.get(config.MODALITY_COLUMN, "")).lower() for row in rows)
+    modality_counts.pop("", None)
     print(f"Loaded {len(rows)} rows from {input_path}")
     print(f"Modalities found: {dict(modality_counts)}")
 
-    for modality, output_path in OUTPUT_FILES.items():
+    use_canonical = input_path == config.PREDICTIONS_PATH
+    skipped: list[str] = []
+
+    for modality in sorted(modality_counts):
+        output_path = output_path_for_modality(modality, args.output_dir, use_canonical, args.dataset_name)
         results: list[dict[str, object]] = []
         for run_name, two_class_pred_column, three_class_pred_column in run_pairs:
-            results.append(
-                compute_task_metrics(
+            for task_name, gold_column, pred_column, labels, kappa_weights in (
+                (
+                    "2-class",
+                    config.TWO_CLASS_GOLD_COLUMN,
+                    two_class_pred_column,
+                    ["0", "1"],
+                    "linear",
+                ),
+                (
+                    "3-class",
+                    config.THREE_CLASS_GOLD_COLUMN,
+                    three_class_pred_column,
+                    ["0", "1", "2"],
+                    "quadratic",
+                ),
+            ):
+                metrics = compute_task_metrics(
                     rows=rows,
                     modality=modality,
                     run_name=run_name,
-                    task_name="2-class",
-                    gold_column=config.TWO_CLASS_GOLD_COLUMN,
-                    pred_column=two_class_pred_column,
-                    labels=["0", "1"],
-                    kappa_weights="linear",
+                    task_name=task_name,
+                    gold_column=gold_column,
+                    pred_column=pred_column,
+                    labels=labels,
+                    kappa_weights=kappa_weights,
                 )
-            )
-            results.append(
-                compute_task_metrics(
-                    rows=rows,
-                    modality=modality,
-                    run_name=run_name,
-                    task_name="3-class",
-                    gold_column=config.THREE_CLASS_GOLD_COLUMN,
-                    pred_column=three_class_pred_column,
-                    labels=["0", "1", "2"],
-                    kappa_weights="quadratic",
-                )
-            )
+                if metrics is None:
+                    skipped.append(f"modality={modality}, run={run_name}, task={task_name}")
+                    continue
+                results.append(metrics)
+
+        if not results:
+            print(f"Skipped modality={modality!r}: no scoreable rows for any run/task.")
+            continue
 
         write_results(output_path, results)
-        print(f"Saved detailed metrics to: {output_path}")
+        print(f"Saved detailed metrics for modality={modality!r} to: {output_path}")
+
+    if skipped:
+        print(f"\nSkipped {len(skipped)} modality/run/task combination(s) with no scoreable rows:")
+        for entry in skipped:
+            print(f"  {entry}")
 
 
 if __name__ == "__main__":

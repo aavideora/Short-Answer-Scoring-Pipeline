@@ -40,6 +40,7 @@ SAVE_EVERY_ROWS = config.SAVE_EVERY_ROWS
 REQUEST_TIMEOUT_SECONDS = config.REQUEST_TIMEOUT_SECONDS
 RESUME_INCOMPLETE_ROWS_ONLY = True
 RESUME_FROM_OUTPUT_FILE_IF_AVAILABLE = True
+SKIP_EMPTY_STUDENT_ANSWER = config.SKIP_EMPTY_STUDENT_ANSWER
 
 
 def build_messages(
@@ -220,7 +221,7 @@ def score_row(
     question_text = normalize_text(row["question_text"])
     student_answer = normalize_text(row["student_answer"])
 
-    if config.SKIP_EMPTY_STUDENT_ANSWER and not student_answer:
+    if SKIP_EMPTY_STUDENT_ANSWER and not student_answer:
         print(f"  Skipping API call for row {index + 1}: empty student_answer")
         return index, student_id, question_num, config.INVALID_LABEL_VALUE, config.INVALID_LABEL_VALUE
 
@@ -330,6 +331,13 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Reprocess rows that already have valid labels for this run name.",
     )
+    parser.add_argument(
+        "--skip-empty-answers",
+        action="store_true",
+        default=config.SKIP_EMPTY_STUDENT_ANSWER,
+        help="Skip the API call for rows with a blank student_answer instead of scoring them "
+        f"(default: {config.SKIP_EMPTY_STUDENT_ANSWER}).",
+    )
     return parser.parse_args()
 
 
@@ -346,6 +354,7 @@ def main() -> None:
     global PROMPT_MODE, CONTEXT_MODE, RUN_NAME
     global MAX_WORKERS, SAVE_EVERY_ROWS, REQUEST_TIMEOUT_SECONDS
     global RESUME_INCOMPLETE_ROWS_ONLY, RESUME_FROM_OUTPUT_FILE_IF_AVAILABLE
+    global SKIP_EMPTY_STUDENT_ANSWER
 
     args = parse_args()
     PROMPT_MODE = args.prompt_mode
@@ -356,6 +365,7 @@ def main() -> None:
     REQUEST_TIMEOUT_SECONDS = args.timeout
     RESUME_INCOMPLETE_ROWS_ONLY = not args.rescore
     RESUME_FROM_OUTPUT_FILE_IF_AVAILABLE = not args.no_resume
+    SKIP_EMPTY_STUDENT_ANSWER = args.skip_empty_answers
 
     if MAX_WORKERS < 1:
         raise ValueError("--max-workers must be at least 1.")
@@ -399,6 +409,7 @@ def main() -> None:
     print(f"Context mode: {CONTEXT_MODE} -> {context_column}")
     print(f"Run name: {RUN_NAME}")
     print(f"Qwen thinking disabled: {args.disable_thinking}")
+    print(f"Skip empty answers: {SKIP_EMPTY_STUDENT_ANSWER}")
     print(f"Writing results to: {output_path}")
     print(f"Using parallel workers: {MAX_WORKERS}")
     print(f"Output columns: {output_2class_column}, {output_3class_column}")
