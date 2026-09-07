@@ -12,7 +12,7 @@ def read_table(input_path: Path) -> pd.DataFrame:
     # Without this, pandas infers numeric dtype for any column that mixes blanks with
     # digit-looking values (e.g. a label column with some rows scored and others not),
     # silently turning "0"/"1" into 0.0/1.0/NaN on read and breaking exact string
-    # comparisons (label matching, few-shot lookups) throughout the pipeline.
+    # label comparisons throughout the pipeline.
     suffix = input_path.suffix.lower()
     if suffix == ".csv":
         return pd.read_csv(input_path, encoding="utf-8-sig", dtype=str, keep_default_na=False)
@@ -37,4 +37,3 @@ def normalize_text(value: object) -> str:
     if pd.isna(value):
         return ""
     return str(value).strip()
-

@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PYTHON_BIN="${PYTHON:-python}"
 export PYTHONPATH="${ROOT_DIR}/src${PYTHONPATH:+:${PYTHONPATH}}"
 
-RUN_NAME="${RUN_NAME:-qwen36_27b_fewshot_passage_v1}"
+RUN_NAME="${RUN_NAME:-qwen36_27b_fewshot_passage_author_prompts_v1}"
 export LLM_RUN_NAME="${LLM_RUN_NAME:-${RUN_NAME}}"
 
 usage() {
@@ -24,8 +24,8 @@ Usage:
   ./run.sh all [scoring args...]             Run score, evaluate, and export
 
 Examples:
-  ./run.sh smoke --model gpt-4.1 --run-name gpt41_fewshot_passage_v1
-  RUN_NAME=qwen36_27b_fewshot_passage_v1 ./run.sh export
+  ./run.sh smoke --model gpt-4.1 --run-name gpt41_fewshot_passage_author_prompts_v1
+  RUN_NAME=qwen36_27b_fewshot_passage_author_prompts_v1 ./run.sh export
   ./run.sh evaluate --input outputs/predictions/combined_llm_judged.csv --output-dir outputs/eval_combined
 USAGE
 }

@@ -66,6 +66,8 @@ ROARS.csv / CelerAI data
 
 `scoring.py` is the only stage that calls an LLM. For each nonblank `student_answer`, the model receives the scoring prompt, optional few-shot examples, passage/story context, question text, and student answer.
 
+The zero-shot and few-shot templates are the author-provided ROARS prompts. Few-shot examples are fixed inside those templates; they are not sampled from the evaluation dataset. Batch run names end in `_author_prompts` so these results remain separate from earlier prompt reconstructions.
+
 Evaluation scripts compare prediction columns against human ground-truth labels (`2class_human_groundtruth` and `3class_human_groundtruth`).
 
 Evaluation files under `outputs/eval_combined/`:

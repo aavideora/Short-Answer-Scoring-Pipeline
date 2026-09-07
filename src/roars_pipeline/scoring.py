@@ -26,9 +26,8 @@ from openai import APIError, APITimeoutError, OpenAI, RateLimitError
 from roars_pipeline import config
 from roars_pipeline.io import normalize_text, read_table, write_table
 from roars_pipeline.prompts import (
-    THREE_CLASS_SYSTEM_PROMPT,
-    TWO_CLASS_SYSTEM_PROMPT,
     build_user_prompt,
+    get_system_prompts,
 )
 
 
@@ -45,15 +44,12 @@ SKIP_EMPTY_STUDENT_ANSWER = config.SKIP_EMPTY_STUDENT_ANSWER
 
 def build_messages(
     system_prompt: str,
-    few_shot_examples: list[dict[str, str]],
     user_prompt: str,
 ) -> list[dict[str, str]]:
-    messages: list[dict[str, str]] = [{"role": "system", "content": system_prompt}]
-    for example in few_shot_examples:
-        messages.append({"role": "user", "content": example["user"]})
-        messages.append({"role": "assistant", "content": example["assistant"]})
-    messages.append({"role": "user", "content": user_prompt})
-    return messages
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt},
+    ]
 
 
 def get_output_column_names() -> tuple[str, str]:
@@ -84,13 +80,13 @@ def extract_first_valid_label(raw_text: str, allowed_labels: set[str]) -> Option
         parsed = None
 
     if isinstance(parsed, dict):
-        for key in ("label", "score", "answer"):
+        for key in ("label", "score", "answer", "output"):
             value = str(parsed.get(key, "")).strip()
             if value in allowed_labels:
                 return value
 
     final_match = re.fullmatch(
-        r"(?:final(?:\s+answer)?|answer|label|score)\s*[:=]\s*([0-2])[.!]?",
+        r"(?:final(?:\s+answer)?|answer|label|score|output|ouput)\s*[:=]\s*([0-2])[.!]?",
         cleaned,
         flags=re.IGNORECASE,
     )
@@ -113,58 +109,16 @@ def get_context_column_name() -> str:
     raise ValueError(f"Unsupported CONTEXT_MODE: {CONTEXT_MODE}")
 
 
-def build_few_shot_examples(df: pd.DataFrame, label_column: str, labels: list[str]) -> list[dict[str, str]]:
-    context_column = get_context_column_name()
-    examples: list[dict[str, str]] = []
-
-    for label in labels:
-        example_row = df[
-            df[label_column].map(normalize_text).eq(label)
-            & df["student_answer"].map(normalize_text).ne("")
-            & df[context_column].map(normalize_text).ne("")
-            & df["question_text"].map(normalize_text).ne("")
-        ].head(1)
-
-        if example_row.empty:
-            raise ValueError(f"Could not find few-shot example for label {label} in {label_column}")
-
-        row = example_row.iloc[0]
-        examples.append(
-            {
-                "user": build_user_prompt(
-                    normalize_text(row[context_column]),
-                    normalize_text(row["question_text"]),
-                    normalize_text(row["student_answer"]),
-                ),
-                "assistant": label,
-            }
-        )
-
-    return examples
-
-
-def get_few_shot_examples(df: pd.DataFrame) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
-    if PROMPT_MODE == "zero_shot":
-        return [], []
-    if PROMPT_MODE != "few_shot":
-        raise ValueError(f"Unsupported PROMPT_MODE: {PROMPT_MODE}")
-
-    two_class_examples = build_few_shot_examples(df, "2class_human_groundtruth", ["0", "1"])
-    three_class_examples = build_few_shot_examples(df, "3class_human_groundtruth", ["0", "1", "2"])
-    return two_class_examples, three_class_examples
-
-
 def call_judge(
     client: OpenAI,
     model_name: str,
     system_prompt: str,
-    few_shot_examples: list[dict[str, str]],
     user_prompt: str,
     allowed_labels: set[str],
     disable_thinking: bool,
 ) -> str:
     last_error: Optional[Exception] = None
-    messages = build_messages(system_prompt, few_shot_examples, user_prompt)
+    messages = build_messages(system_prompt, user_prompt)
 
     for attempt in range(1, config.MAX_RETRIES + 1):
         try:
@@ -178,7 +132,6 @@ def call_judge(
                 request_kwargs["extra_body"] = {
                     "chat_template_kwargs": {"enable_thinking": False}
                 }
-
             response = client.chat.completions.create(
                 **request_kwargs,
             )
@@ -211,8 +164,6 @@ def score_row(
     index: int,
     row: pd.Series,
     context_column: str,
-    two_class_examples: list[dict[str, str]],
-    three_class_examples: list[dict[str, str]],
     disable_thinking: bool,
 ) -> tuple[int, str, str, str, str]:
     student_id = normalize_text(row.get("student", ""))
@@ -230,12 +181,12 @@ def score_row(
         client_kwargs["base_url"] = base_url
     client = OpenAI(**client_kwargs)
     user_prompt = build_user_prompt(story_text, question_text, student_answer)
+    two_class_system_prompt, three_class_system_prompt = get_system_prompts(PROMPT_MODE)
 
     two_class_label = call_judge(
         client=client,
         model_name=model_name,
-        system_prompt=TWO_CLASS_SYSTEM_PROMPT,
-        few_shot_examples=two_class_examples,
+        system_prompt=two_class_system_prompt,
         user_prompt=user_prompt,
         allowed_labels={"0", "1"},
         disable_thinking=disable_thinking,
@@ -243,8 +194,7 @@ def score_row(
     three_class_label = call_judge(
         client=client,
         model_name=model_name,
-        system_prompt=THREE_CLASS_SYSTEM_PROMPT,
-        few_shot_examples=three_class_examples,
+        system_prompt=three_class_system_prompt,
         user_prompt=user_prompt,
         allowed_labels={"0", "1", "2"},
         disable_thinking=disable_thinking,
@@ -373,7 +323,6 @@ def main() -> None:
         raise ValueError("--save-every must be at least 1.")
     if args.limit is not None and args.limit < 1:
         raise ValueError("--limit must be at least 1.")
-
     input_path = Path(args.input)
     output_path = Path(args.output)
     api_key = args.api_key.strip()
@@ -398,8 +347,6 @@ def main() -> None:
     if output_3class_column not in df.columns:
         df[output_3class_column] = ""
 
-    two_class_examples, three_class_examples = get_few_shot_examples(df)
-
     total_rows = len(df)
     print(f"Loaded {total_rows} rows from {source_path}")
     print(f"Using model: {args.model}")
@@ -413,8 +360,7 @@ def main() -> None:
     print(f"Writing results to: {output_path}")
     print(f"Using parallel workers: {MAX_WORKERS}")
     print(f"Output columns: {output_2class_column}, {output_3class_column}")
-    print(f"2-class few-shot examples: {len(two_class_examples)}")
-    print(f"3-class few-shot examples: {len(three_class_examples)}")
+    print(f"Prompt source: author-provided {PROMPT_MODE} template")
 
     all_pending_indices = [
         index
@@ -448,8 +394,6 @@ def main() -> None:
                 index,
                 df.iloc[index],
                 context_column,
-                two_class_examples,
-                three_class_examples,
                 args.disable_thinking,
             )
             for index in pending_indices

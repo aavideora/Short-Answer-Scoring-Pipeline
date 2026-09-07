@@ -28,7 +28,7 @@ GOOGLE_SHEETS_PAYLOAD_PATH = GOOGLE_SHEETS_DIR / "roars_google_sheets_payload.js
 DEFAULT_MODEL = "Qwen/Qwen3.6-27B"
 DEFAULT_PROMPT_MODE = "few_shot"
 DEFAULT_CONTEXT_MODE = "passage"
-DEFAULT_RUN_NAME = "qwen36_27b_fewshot_passage_v1"
+DEFAULT_RUN_NAME = "qwen36_27b_fewshot_passage_author_prompts_v1"
 
 TEMPERATURE = 0
 MAX_RETRIES = 5

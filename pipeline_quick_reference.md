@@ -24,7 +24,7 @@ Short, actionable summary of the pipeline steps, inputs, outputs, and verificati
   - Eval outputs: `outputs/eval/ROARS_llm_judge_metrics*.csv`
   - Report workbook: `outputs/reports/ROARS_master_results.xlsx`
   - Google Sheets payload: `outputs/google_sheets/roars_google_sheets_payload.json`
-- Default run name: `qwen36_27b_fewshot_passage_v1` (override via `RUN_NAME=...` or `--run-name`)
+- Default run name: `qwen36_27b_fewshot_passage_author_prompts_v1` (override via `RUN_NAME=...` or `--run-name`)
 
 ---
 
@@ -41,7 +41,8 @@ Short, actionable summary of the pipeline steps, inputs, outputs, and verificati
   - model config + credentials from env
   - `RUN_NAME` determines output column suffix
 - Process:
-  - For each example build prompt(s) (2-class and 3-class) and call configured LLM endpoint
+  - Select the author-provided zero-shot or fixed few-shot templates
+  - For each dataset row, build 2-class and 3-class requests and call the configured LLM endpoint
   - Parse LLM responses into labels
 - Outputs (written into same CSV):
   - New columns: `llm_judge_2class_<RUN_NAME>`, `llm_judge_3class_<RUN_NAME>`

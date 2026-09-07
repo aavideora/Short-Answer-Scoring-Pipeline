@@ -78,7 +78,7 @@ for MODEL in "${MODELS[@]}"; do
   for P_MODE in "${PROMPT_MODES[@]}"; do
     for C_MODE in "${CONTEXT_MODES[@]}"; do
 
-      RUN_NAME="${MODEL_TAG}_${P_MODE}_${C_MODE}"
+      RUN_NAME="${MODEL_TAG}_${P_MODE}_${C_MODE}_author_prompts"
       export RUN_NAME="$RUN_NAME"
 
       echo "----------------------------------------------------------------------"
