@@ -1,0 +1,36 @@
+{
+  "best_candidate_index": 12,
+  "num_candidates": 13,
+  "gepa_validation_score": 0.9210526315789473,
+  "gepa_total_metric_calls": 2087,
+  "gepa_full_validation_evaluations": 13,
+  "seed_validation": {
+    "n_rows": 152,
+    "n_valid": 152,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.8766447368421053,
+    "accuracy": 0.6644736842105263,
+    "qwk": 0.6535375638220278
+  },
+  "optimized_validation": {
+    "n_rows": 152,
+    "n_valid": 152,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.9161184210526315,
+    "accuracy": 0.8421052631578947,
+    "qwk": 0.809738857255056
+  },
+  "task_lm_usage": {
+    "calls_retained_in_history": 2392,
+    "input_tokens": 4266982,
+    "output_tokens": 38260,
+    "provider_reported_cost_usd": 0.6677750299999985
+  },
+  "reflection_lm_usage": {
+    "calls_retained_in_history": 12,
+    "input_tokens": 38707,
+    "output_tokens": 14869,
+    "provider_reported_cost_usd": 0.490879
+  },
+  "output_dir": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_qwen3tts_parakeet"
+}

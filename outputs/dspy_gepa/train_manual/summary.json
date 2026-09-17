@@ -1,0 +1,36 @@
+{
+  "best_candidate_index": 4,
+  "num_candidates": 11,
+  "gepa_validation_score": 0.9652777777777778,
+  "gepa_total_metric_calls": 2070,
+  "gepa_full_validation_evaluations": 11,
+  "seed_validation": {
+    "n_rows": 180,
+    "n_valid": 180,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.9527777777777777,
+    "accuracy": 0.8277777777777777,
+    "qwk": 0.8875496104659709
+  },
+  "optimized_validation": {
+    "n_rows": 180,
+    "n_valid": 180,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.9597222222222223,
+    "accuracy": 0.8722222222222222,
+    "qwk": 0.9094504579517069
+  },
+  "task_lm_usage": {
+    "calls_retained_in_history": 2488,
+    "input_tokens": 3964144,
+    "output_tokens": 39125,
+    "provider_reported_cost_usd": 0.545619400000001
+  },
+  "reflection_lm_usage": {
+    "calls_retained_in_history": 11,
+    "input_tokens": 39225,
+    "output_tokens": 12008,
+    "provider_reported_cost_usd": 0.43625200000000003
+  },
+  "output_dir": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_manual"
+}

@@ -12,6 +12,10 @@ outputs/.DS_Store
 outputs/**/.DS_Store
 outputs/**/*.log
 outputs/tmp/
+outputs/dspy_cache/
+outputs/**/gepa_run/
+outputs/**/*predictions.jsonl
+tmp/dspy_cache/
 scripts/fill_asr_outputs.mjs
 
 # Ad-hoc analysis exports

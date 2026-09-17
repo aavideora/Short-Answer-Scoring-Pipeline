@@ -1,0 +1,391 @@
+{
+  "created_at_utc": "20260917T124537Z",
+  "implementation": "compiled dspy.GEPA programs",
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "none",
+  "datasets": {
+    "manual_original": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars/eval_original.jsonl",
+      "sha256": "71b4320844cd0620a72f9e59b5662199e41a696f6e3688fca9a842a9244a01a0",
+      "rows": 354
+    },
+    "gpt4o_context": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars/eval_gpt4o_context.jsonl",
+      "sha256": "328ac72b6abeccd114c94569f6504368335d5adf6334be3f311039ed34771c13",
+      "rows": 341
+    },
+    "gpt4o_no_prompt": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars/eval_gpt4o_no_prompt.jsonl",
+      "sha256": "d5712186529c577fb8c2d4a6f29c8bea89e275b8ad8589c1b325ab41dd53f8ad",
+      "rows": 341
+    },
+    "qwen3tts_parakeet": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars/eval_qwen3tts_parakeet.jsonl",
+      "sha256": "77a9599d15ffe7dd216adf5b5ac3ea3ffe6d9cd7957a466a7c392d5792f82321",
+      "rows": 341
+    },
+    "qwen3tts_qwen3asr": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars/eval_qwen3tts_qwen3asr.jsonl",
+      "sha256": "c73bf85e46cfb6e541bcd68dd4567fb826324b306909159da9ddd74074dc8ca8",
+      "rows": 341
+    }
+  },
+  "programs": {
+    "dspy_basic_seed": {
+      "path": null,
+      "source": "built-in basic instruction"
+    },
+    "dspy_gepa_manual": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_manual/optimized_program.json",
+      "sha256": "683e19c28c6e846c71d35c23ef4178c0182f9f61b92ca9a555b577e369cbd5e9"
+    },
+    "dspy_gepa_gpt4o_context": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_gpt4o_context/optimized_program.json",
+      "sha256": "c57c8b21040da7342dc893ec69dfe1a69bb4edf16af701f857c66281720456bf"
+    },
+    "dspy_gepa_gpt4o_no_prompt": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_gpt4o_no_prompt/optimized_program.json",
+      "sha256": "45b475e813f26ffdc2c3c071351ab82b5b86d92c731ac7bd91e9a4395634fad4"
+    },
+    "dspy_gepa_qwen3tts_parakeet": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_qwen3tts_parakeet/optimized_program.json",
+      "sha256": "0ae34f034f91b81247eb2e8067b0d5f110e833b5360b41bce5702b0d07113d9c"
+    },
+    "dspy_gepa_qwen3tts_qwen3asr": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_qwen3tts_qwen3asr/optimized_program.json",
+      "sha256": "778d76de2d33c035eec293b349a1f903490dffbaae857387d8829bf8ca153ad4"
+    }
+  },
+  "results": [
+    {
+      "dataset": "gpt4o_context",
+      "program": "dspy_basic_seed",
+      "qwk": 0.6800775569558895,
+      "accuracy": 0.7624633431085044,
+      "mean_ordinal_utility": 0.9120234604105572,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/gpt4o_context/dspy_basic_seed_predictions.jsonl"
+    },
+    {
+      "dataset": "gpt4o_context",
+      "program": "dspy_gepa_gpt4o_context",
+      "qwk": 0.732811856731165,
+      "accuracy": 0.7947214076246334,
+      "mean_ordinal_utility": 0.9134897360703812,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/gpt4o_context/dspy_gepa_gpt4o_context_predictions.jsonl"
+    },
+    {
+      "dataset": "gpt4o_context",
+      "program": "dspy_gepa_gpt4o_no_prompt",
+      "qwk": 0.7252885624344176,
+      "accuracy": 0.7917888563049853,
+      "mean_ordinal_utility": 0.9127565982404692,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/gpt4o_context/dspy_gepa_gpt4o_no_prompt_predictions.jsonl"
+    },
+    {
+      "dataset": "gpt4o_context",
+      "program": "dspy_gepa_manual",
+      "qwk": 0.7199178644763862,
+      "accuracy": 0.7771260997067448,
+      "mean_ordinal_utility": 0.9090909090909091,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/gpt4o_context/dspy_gepa_manual_predictions.jsonl"
+    },
+    {
+      "dataset": "gpt4o_context",
+      "program": "dspy_gepa_qwen3tts_parakeet",
+      "qwk": 0.745816733067729,
+      "accuracy": 0.8005865102639296,
+      "mean_ordinal_utility": 0.9149560117302052,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/gpt4o_context/dspy_gepa_qwen3tts_parakeet_predictions.jsonl"
+    },
+    {
+      "dataset": "gpt4o_context",
+      "program": "dspy_gepa_qwen3tts_qwen3asr",
+      "qwk": 0.7186761229314421,
+      "accuracy": 0.7741935483870968,
+      "mean_ordinal_utility": 0.9127565982404692,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/gpt4o_context/dspy_gepa_qwen3tts_qwen3asr_predictions.jsonl"
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "program": "dspy_basic_seed",
+      "qwk": 0.6804123711340206,
+      "accuracy": 0.7683284457478006,
+      "mean_ordinal_utility": 0.9090909090909091,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/gpt4o_no_prompt/dspy_basic_seed_predictions.jsonl"
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "program": "dspy_gepa_gpt4o_context",
+      "qwk": 0.7285031847133758,
+      "accuracy": 0.7859237536656891,
+      "mean_ordinal_utility": 0.9090909090909091,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/gpt4o_no_prompt/dspy_gepa_gpt4o_context_predictions.jsonl"
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "program": "dspy_gepa_gpt4o_no_prompt",
+      "qwk": 0.7119700748129676,
+      "accuracy": 0.7888563049853372,
+      "mean_ordinal_utility": 0.907624633431085,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/gpt4o_no_prompt/dspy_gepa_gpt4o_no_prompt_predictions.jsonl"
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "program": "dspy_gepa_manual",
+      "qwk": 0.6967309964552972,
+      "accuracy": 0.782991202346041,
+      "mean_ordinal_utility": 0.8973607038123167,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/gpt4o_no_prompt/dspy_gepa_manual_predictions.jsonl"
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "program": "dspy_gepa_qwen3tts_parakeet",
+      "qwk": 0.6899047619047619,
+      "accuracy": 0.7771260997067448,
+      "mean_ordinal_utility": 0.8914956011730205,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/gpt4o_no_prompt/dspy_gepa_qwen3tts_parakeet_predictions.jsonl"
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "program": "dspy_gepa_qwen3tts_qwen3asr",
+      "qwk": 0.6862265688671556,
+      "accuracy": 0.7653958944281525,
+      "mean_ordinal_utility": 0.8973607038123167,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/gpt4o_no_prompt/dspy_gepa_qwen3tts_qwen3asr_predictions.jsonl"
+    },
+    {
+      "dataset": "manual_original",
+      "program": "dspy_basic_seed",
+      "qwk": 0.8332466217641352,
+      "accuracy": 0.8192090395480226,
+      "mean_ordinal_utility": 0.952683615819209,
+      "n_input_rows": 354,
+      "n_scored_rows": 354,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/manual_original/dspy_basic_seed_predictions.jsonl"
+    },
+    {
+      "dataset": "manual_original",
+      "program": "dspy_gepa_gpt4o_context",
+      "qwk": 0.8709800966135828,
+      "accuracy": 0.8587570621468926,
+      "mean_ordinal_utility": 0.9583333333333334,
+      "n_input_rows": 354,
+      "n_scored_rows": 354,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/manual_original/dspy_gepa_gpt4o_context_predictions.jsonl"
+    },
+    {
+      "dataset": "manual_original",
+      "program": "dspy_gepa_gpt4o_no_prompt",
+      "qwk": 0.8776102890333287,
+      "accuracy": 0.8615819209039548,
+      "mean_ordinal_utility": 0.9611581920903954,
+      "n_input_rows": 354,
+      "n_scored_rows": 354,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/manual_original/dspy_gepa_gpt4o_no_prompt_predictions.jsonl"
+    },
+    {
+      "dataset": "manual_original",
+      "program": "dspy_gepa_manual",
+      "qwk": 0.8527691906588699,
+      "accuracy": 0.844632768361582,
+      "mean_ordinal_utility": 0.952683615819209,
+      "n_input_rows": 354,
+      "n_scored_rows": 354,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/manual_original/dspy_gepa_manual_predictions.jsonl"
+    },
+    {
+      "dataset": "manual_original",
+      "program": "dspy_gepa_qwen3tts_parakeet",
+      "qwk": 0.8645510743366853,
+      "accuracy": 0.8361581920903954,
+      "mean_ordinal_utility": 0.9548022598870056,
+      "n_input_rows": 354,
+      "n_scored_rows": 354,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/manual_original/dspy_gepa_qwen3tts_parakeet_predictions.jsonl"
+    },
+    {
+      "dataset": "manual_original",
+      "program": "dspy_gepa_qwen3tts_qwen3asr",
+      "qwk": 0.8421475073575314,
+      "accuracy": 0.827683615819209,
+      "mean_ordinal_utility": 0.9505649717514124,
+      "n_input_rows": 354,
+      "n_scored_rows": 354,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/manual_original/dspy_gepa_qwen3tts_qwen3asr_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "program": "dspy_basic_seed",
+      "qwk": 0.62809167233946,
+      "accuracy": 0.7390029325513197,
+      "mean_ordinal_utility": 0.8907624633431085,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/qwen3tts_parakeet/dspy_basic_seed_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "program": "dspy_gepa_gpt4o_context",
+      "qwk": 0.7195467422096318,
+      "accuracy": 0.8064516129032258,
+      "mean_ordinal_utility": 0.907624633431085,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/qwen3tts_parakeet/dspy_gepa_gpt4o_context_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "program": "dspy_gepa_gpt4o_no_prompt",
+      "qwk": 0.7102880658436214,
+      "accuracy": 0.8005865102639296,
+      "mean_ordinal_utility": 0.906158357771261,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/qwen3tts_parakeet/dspy_gepa_gpt4o_no_prompt_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "program": "dspy_gepa_manual",
+      "qwk": 0.7131196496117858,
+      "accuracy": 0.8005865102639296,
+      "mean_ordinal_utility": 0.9039589442815249,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/qwen3tts_parakeet/dspy_gepa_manual_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "program": "dspy_gepa_qwen3tts_parakeet",
+      "qwk": 0.7087922705314009,
+      "accuracy": 0.7917888563049853,
+      "mean_ordinal_utility": 0.8995601173020528,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/qwen3tts_parakeet/dspy_gepa_qwen3tts_parakeet_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "program": "dspy_gepa_qwen3tts_qwen3asr",
+      "qwk": 0.708923076923077,
+      "accuracy": 0.8064516129032258,
+      "mean_ordinal_utility": 0.905425219941349,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/qwen3tts_parakeet/dspy_gepa_qwen3tts_qwen3asr_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "program": "dspy_basic_seed",
+      "qwk": 0.6373068941664746,
+      "accuracy": 0.7390029325513197,
+      "mean_ordinal_utility": 0.8951612903225806,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/qwen3tts_qwen3asr/dspy_basic_seed_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "program": "dspy_gepa_gpt4o_context",
+      "qwk": 0.6956343513014962,
+      "accuracy": 0.7888563049853372,
+      "mean_ordinal_utility": 0.9010263929618768,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/qwen3tts_qwen3asr/dspy_gepa_gpt4o_context_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "program": "dspy_gepa_gpt4o_no_prompt",
+      "qwk": 0.6849315068493151,
+      "accuracy": 0.7712609970674487,
+      "mean_ordinal_utility": 0.8988269794721407,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/qwen3tts_qwen3asr/dspy_gepa_gpt4o_no_prompt_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "program": "dspy_gepa_manual",
+      "qwk": 0.653892698668818,
+      "accuracy": 0.7624633431085044,
+      "mean_ordinal_utility": 0.8856304985337243,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/qwen3tts_qwen3asr/dspy_gepa_manual_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "program": "dspy_gepa_qwen3tts_parakeet",
+      "qwk": 0.6708390377469198,
+      "accuracy": 0.7712609970674487,
+      "mean_ordinal_utility": 0.8878299120234604,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/qwen3tts_qwen3asr/dspy_gepa_qwen3tts_parakeet_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "program": "dspy_gepa_qwen3tts_qwen3asr",
+      "qwk": 0.6719499478623566,
+      "accuracy": 0.7565982404692082,
+      "mean_ordinal_utility": 0.8951612903225806,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260917T124537Z/qwen3tts_qwen3asr/dspy_gepa_qwen3tts_qwen3asr_predictions.jsonl"
+    }
+  ]
+}

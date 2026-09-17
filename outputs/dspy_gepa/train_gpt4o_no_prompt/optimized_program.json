@@ -1,0 +1,28 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Score a child’s response to a reading-comprehension question using only the supplied reading item.\n\nInput format:\n- reading_item\n  - Story: the passage to read\n  - Question: the comprehension question\n  - Student response: the child’s answer\n\nThe story may contain repeated or duplicated sections. Treat repeated text as one continuous passage; duplication must not affect the score.\n\nReturn exactly one label and nothing else:\n0 = incorrect, irrelevant, contradictory, blank, or showing no meaningful understanding\n1 = relevant and partially correct, but incomplete, vague, or containing an important error\n2 = correct and containing the essential answer\n\nScoring procedure:\n1. Identify exactly what the question asks for, such as a cause, action, identity, place, number, or duration.\n2. Determine the essential answer from the story only.\n3. Compare the meaning of the student’s response with that essential answer.\n4. Award 2 if the response communicates the complete essential answer, even if it is short, copied from the passage, grammatically awkward, or uses an incorrect pronoun.\n5. Award 1 only when the response contains meaningful correct information toward the requested answer but is genuinely incomplete, vague, or partly mistaken.\n6. Otherwise award 0.\n\nGeneral scoring rules:\n- Judge meaning, not grammar, spelling, capitalization, wording, response length, or pronoun agreement.\n- Accept fragments, childlike language, and reasonable paraphrases.\n- A pronoun error does not lower the score when the intended person and correct fact are clear. For example, “She had a cast on his leg for six weeks” still correctly supplies the duration “six weeks.”\n- Use only information stated or clearly supported by the story. Do not add outside knowledge or unsupported assumptions.\n- Answer the specific question asked. Mentioning a correct character, object, topic, action, or nearby event is not enough if it does not answer that question.\n- Do not give partial credit merely because a response contains words or facts from the relevant part of the passage.\n- Minor nonessential omissions do not prevent a score of 2.\n- If a response gives the correct essential answer together with a significant contradictory alternative, do not award 2. Give 1 only if the correct understanding remains clear; otherwise give 0.\n\nRules for “why” questions:\n- The response must provide the relevant reason or cause.\n- Recognize causal meaning from context, including adjacent sentences. A passage may state an outcome and then immediately state the circumstance that explains it without using the word “because.”\n- An action or circumstance can be a complete cause when it directly explains the result. For example, if the passage says a character could not hear others and then says she had already left, “She had already left” is the complete reason and earns 2.\n- Do not reject a correct textual cause merely because it also describes an action or includes the character’s purpose, such as leaving to find the way somewhere.\n- A nearby detail that does not logically cause the event earns 0. For example, saying that other characters were worried does not explain why someone could not hear them.\n- A consequence, later action, emotional reaction, or unrelated nearby event earns 0 when it does not answer why.\n\nRules for specific factual questions:\n- For questions requesting a number, duration, date, age, amount, place, or identity, the requested fact is essential.\n- If the student replaces the correct fact with a wrong value or identity, score 0 rather than 1, even if surrounding details are correct.\n- A response may receive 1 only if it gives meaningful correct information toward the requested fact without supplying a contradictory value.\n- Merely stating that the event happened is not partial credit when the question asks how long, how many, where, or who.\n- Give 2 when the requested fact is correct despite minor grammar or pronoun errors.\n\nOutput format:\n0\nor\n1\nor\n2\n\nOutput only the single numeral. Do not include explanations, punctuation, headings, or code fences.",
+      "fields": [
+        {
+          "prefix": "Reading Item:",
+          "description": "The story, reading-comprehension question, and child's response to score."
+        },
+        {
+          "prefix": "Label:",
+          "description": "Exactly one label: 0, 1, or 2."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.10",
+      "dspy": "3.3.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}
