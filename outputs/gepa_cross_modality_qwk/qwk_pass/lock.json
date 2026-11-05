@@ -1,0 +1,89 @@
+{
+  "selected": "median",
+  "fresh_rows_per_source": 112,
+  "selected_before_disagreements": "median",
+  "ranks": {
+    "seed": {
+      "macro": 0.8255410926678874,
+      "minimum": 0.7980344423406366,
+      "by_modality": {
+        "manual": 0.8709439528023599,
+        "gpt4o_context": 0.7980344423406366,
+        "qwen3asr": 0.8076448828606658
+      }
+    },
+    "manual": {
+      "macro": 0.8699933037384091,
+      "minimum": 0.8131736526946108,
+      "by_modality": {
+        "manual": 0.9096620818475123,
+        "gpt4o_context": 0.8871441766731044,
+        "qwen3asr": 0.8131736526946108
+      }
+    },
+    "gpt4o_context": {
+      "macro": 0.8881562989108326,
+      "minimum": 0.8460769615192404,
+      "by_modality": {
+        "manual": 0.9418131439951511,
+        "gpt4o_context": 0.8765787912181063,
+        "qwen3asr": 0.8460769615192404
+      }
+    },
+    "qwen3asr": {
+      "macro": 0.8869021900293833,
+      "minimum": 0.844313395113732,
+      "by_modality": {
+        "manual": 0.9513677811550152,
+        "gpt4o_context": 0.8650253938194026,
+        "qwen3asr": 0.844313395113732
+      }
+    },
+    "median": {
+      "macro": 0.9007170697335578,
+      "minimum": 0.8584070796460177,
+      "by_modality": {
+        "manual": 0.956923076923077,
+        "gpt4o_context": 0.886821052631579,
+        "qwen3asr": 0.8584070796460177
+      }
+    },
+    "adjudicated": {
+      "macro": 0.8951520037079801,
+      "minimum": 0.8338415890546443,
+      "by_modality": {
+        "manual": 0.9436666946097745,
+        "gpt4o_context": 0.9079477274595217,
+        "qwen3asr": 0.8338415890546443
+      }
+    }
+  },
+  "disagreements": {
+    "manual": 17,
+    "gpt4o_context": 15,
+    "qwen3asr": 14
+  },
+  "gate_passed": false,
+  "metric_gate": {
+    "minimum_macro_gain": 0.003,
+    "maximum_per_modality_loss": 0.02
+  },
+  "specs": {
+    "seed": {
+      "sha256": "24d91bea71a0b1bcaadc71109cf03ef6651050e6c75968e20a76318e69001343",
+      "effort": "none"
+    },
+    "manual": {
+      "sha256": "b44492ddbe08581fad8304774beb1fb85bf1437cf65ffcb809eb765c1f645065",
+      "effort": "low"
+    },
+    "gpt4o_context": {
+      "sha256": "e63c5c34eabaff89bd4127d0da946832dcef9d3b9512fecde2fa9dc51b7e4bcd",
+      "effort": "low"
+    },
+    "qwen3asr": {
+      "sha256": "9cc683ed1bf3eb8bc1abd0576803bc72989db6e32e2b0621d18cf418686b65b7",
+      "effort": "low"
+    }
+  }
+}

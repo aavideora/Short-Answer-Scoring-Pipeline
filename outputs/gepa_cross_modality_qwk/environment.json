@@ -1,0 +1,16 @@
+{
+  "python": "3.10.18",
+  "dspy": "3.3.0",
+  "gepa": "0.1.1",
+  "openai": "2.41.0",
+  "litellm": "1.101.0",
+  "numpy": "2.2.6",
+  "base_commit": "5b2a23f",
+  "existing_project_dependency_sha256": {
+    "scripts/optimize_roars_prompt_dspy_gepa.py": "1e4e904c081f36723ed3f1a3c88fd12f48bce3e1c27494d4efbe27ad79e397a7",
+    "src/roars_pipeline/prompts.py": "175c48a50a332e8373520a3c7a1eb8529e3928a131354cea656fdad5ea112492",
+    "src/roars_pipeline/evaluate_by_modality.py": "c3b63ca10a004a3fd7771bc6c5aaa90eaae16d512798fe4ee6266c8ef7d2e007",
+    "experiments/gepa_cross_modality_qwk/seed.txt": "24d91bea71a0b1bcaadc71109cf03ef6651050e6c75968e20a76318e69001343",
+    "experiments/gepa_cross_modality_qwk/reflection.txt": "d0398d761bd357872aa5186824fc21df4453d1df10da3e7d5eef56fb8aa262b1"
+  }
+}

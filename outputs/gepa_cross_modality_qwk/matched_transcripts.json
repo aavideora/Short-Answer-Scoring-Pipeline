@@ -1,0 +1,42 @@
+{
+  "gpt4o_context": {
+    "matched_rows": 341,
+    "matched_same_label": 341,
+    "manual_exact_asr_under": 27,
+    "manual_exact_asr_over": 0,
+    "asr_exact_manual_wrong": 9,
+    "same_prediction": 301
+  },
+  "gpt4o_no_prompt": {
+    "matched_rows": 341,
+    "matched_same_label": 341,
+    "manual_exact_asr_under": 26,
+    "manual_exact_asr_over": 0,
+    "asr_exact_manual_wrong": 8,
+    "same_prediction": 302
+  },
+  "parakeet": {
+    "matched_rows": 341,
+    "matched_same_label": 341,
+    "manual_exact_asr_under": 24,
+    "manual_exact_asr_over": 4,
+    "asr_exact_manual_wrong": 12,
+    "same_prediction": 298
+  },
+  "qwen3asr": {
+    "matched_rows": 341,
+    "matched_same_label": 341,
+    "manual_exact_asr_under": 28,
+    "manual_exact_asr_over": 1,
+    "asr_exact_manual_wrong": 5,
+    "same_prediction": 303
+  },
+  "whisper": {
+    "matched_rows": 340,
+    "matched_same_label": 340,
+    "manual_exact_asr_under": 25,
+    "manual_exact_asr_over": 1,
+    "asr_exact_manual_wrong": 9,
+    "same_prediction": 299
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "selected": "manual",
+  "dev_macro_qwk": {
+    "manual": 0.8407614106862228,
+    "gpt4o_context": 0.8407614106862228,
+    "qwen3asr": 0.8407614106862228,
+    "median": 0.8407614106862228,
+    "adjudicated": 0.8407614106862228
+  },
+  "specs": {
+    "manual": {
+      "effort": "none",
+      "prompt_sha256": "7fe18d4022653b6db15eec2421331acccdd6f0c7aefc30624114b75c7953397b"
+    },
+    "gpt4o_context": {
+      "effort": "none",
+      "prompt_sha256": "7fe18d4022653b6db15eec2421331acccdd6f0c7aefc30624114b75c7953397b"
+    },
+    "qwen3asr": {
+      "effort": "none",
+      "prompt_sha256": "7fe18d4022653b6db15eec2421331acccdd6f0c7aefc30624114b75c7953397b"
+    }
+  }
+}

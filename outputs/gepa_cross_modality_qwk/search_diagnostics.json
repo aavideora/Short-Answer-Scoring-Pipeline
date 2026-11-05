@@ -1,0 +1,42 @@
+{
+  "ordinal": {
+    "manual": {
+      "logged_iterations": 14,
+      "proposals_with_batch_scores": 14,
+      "accepted_revisions": 10,
+      "candidates_including_initial": 11
+    },
+    "gpt4o_context": {
+      "logged_iterations": 16,
+      "proposals_with_batch_scores": 15,
+      "accepted_revisions": 8,
+      "candidates_including_initial": 9
+    },
+    "qwen3asr": {
+      "logged_iterations": 16,
+      "proposals_with_batch_scores": 16,
+      "accepted_revisions": 8,
+      "candidates_including_initial": 9
+    }
+  },
+  "qwk_target": {
+    "manual": {
+      "logged_iterations": 14,
+      "proposals_with_batch_scores": 14,
+      "accepted_revisions": 3,
+      "candidates_including_initial": 4
+    },
+    "gpt4o_context": {
+      "logged_iterations": 11,
+      "proposals_with_batch_scores": 11,
+      "accepted_revisions": 4,
+      "candidates_including_initial": 5
+    },
+    "qwen3asr": {
+      "logged_iterations": 10,
+      "proposals_with_batch_scores": 10,
+      "accepted_revisions": 4,
+      "candidates_including_initial": 5
+    }
+  }
+}

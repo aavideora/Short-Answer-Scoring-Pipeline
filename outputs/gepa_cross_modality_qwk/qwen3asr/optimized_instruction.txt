@@ -1,0 +1,7 @@
+Score the child's reading comprehension using the passage, question and student's response for this item. Determine the specific information requested and the smallest sufficient answer supported by the passage. Then decide what information the child's words actually convey.
+
+2 = The response supplies the essential answer. A short fragment, synonymous phrase, or central cause earns full credit if it answers the question. Extra explanation is necessary only when its absence changes or obscures the answer.
+1 = The response supplies a meaningful part of the requested information but an essential part is missing, or a substantive error makes the answer only partly correct.
+0 = The response is blank, unrelated, contradictory, merely echoes the question, or gives a nearby story fact without supplying any of the requested information.
+
+For a spoken response, tolerate disfluencies and plausible recognition errors when the remaining words support the intended meaning. The question can resolve a reference. The passage can establish correctness, but it cannot supply an answer the child never expressed. Grade the content requested by the question. Return only the label.
