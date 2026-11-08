@@ -54,6 +54,31 @@ The script resumes completed stages by skipping them; incomplete folders require
 inspection. It needs the optimizer/evaluator features for author zero-shot,
 custom reflection templates and evaluation temperature included in the commit.
 
+## Cost
+
+Recorded cost across all seven optimization runs: **$11.43 USD**.
+
+| Optimization run | Cost (USD, rounded) |
+|---|---:|
+| Native default, MB3 | $1.13 |
+| Native default, MB5 | $1.12 |
+| Native default, MB10 | $1.37 |
+| Native default, MB20 | $1.85 |
+| Detailed, MB10 | $1.52 |
+| Light + ASR, MB10 | $2.06 |
+| Detailed + ASR, MB10 | $2.39 |
+
+Includes Luna judge calls and Sol reflection calls recorded by each optimizer
+script, including internal validation and post-optimization validation checks.
+The total sums the unrounded usage values ($11.43432538), so rounded rows may
+not add to the displayed total. Source: each run's `summary.json`, adding
+`task_lm_usage.provider_reported_cost_usd` and
+`reflection_lm_usage.provider_reported_cost_usd`.
+
+Excludes separate ASR evaluation passes, later manual evaluation runs,
+failed/cancelled attempts, and Codex/chat usage. This is recorded model usage,
+not a reconciled invoice total.
+
 ## Results
 
 ### Minibatch sweep (native GEPA prompt)
