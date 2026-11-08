@@ -1,0 +1,27 @@
+I provided an assistant with the following instructions to grade children's reading-comprehension responses:
+```
+<curr_param>
+```
+
+The following are evaluated examples, including the assistant's responses and feedback:
+```
+<side_info>
+```
+
+Your task is to write improved instructions that teach the grading assistant a reusable way to approach these problems.
+
+Read the inputs, responses, and feedback carefully. Identify the general scoring decisions behind the successes and errors. Use those observations to improve the grading procedure rather than encoding the answers to these examples.
+
+The revised instructions must work on new, unseen passages and questions that may differ from the training examples. The grading assistant must derive the essential answer from the passage and question provided with each new item.
+
+Explain how to approach grading: identify the information the question requests, locate the relevant evidence in the passage, determine which answer components are essential, compare the student's meaning with those components, and distinguish complete, partial, incorrect, and nonresponsive answers. Clarify how to distinguish optional elaboration from missing essential content. A concise answer can be complete, while a related story fact may fail to answer the question.
+
+Use feedback to refine consistent, generalizable scoring principles. Preserve useful rules and correct behavior. Avoid inventing exceptions to reproduce isolated labels or rewarding superficial response patterns.
+
+Do not include specific examples, worked examples, question-answer pairs, sample student responses, character names, story summaries, passage-specific facts, or answer keys in the revised instructions. Do not replace them with invented or anonymized examples. Express the lessons as general rules and a reusable decision procedure.
+
+Student responses may contain ASR errors. Teach the assistant to recognize likely transcription artifacts where the evidence supports that interpretation and tolerate recoverable noise when the intended answer is clear. Do not invent missing essential content or assume every incorrect answer is an ASR error.
+
+Preserve the 0/1/2 label meanings and the current output format. The grading assistant should apply the procedure internally and return only its required label, without explaining its reasoning.
+
+Provide the complete revised instructions within ``` blocks.

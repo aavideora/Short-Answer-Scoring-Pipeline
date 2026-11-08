@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate both compiled DSPy-GEPA judges on the three standard ROARS eval sets."""
+"""Evaluate compiled DSPy-GEPA judges on the standard ROARS evaluation sets."""
 
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ from optimize_roars_prompt_dspy_gepa import (
     sha256,
 )
 from roars_pipeline.evaluate_by_modality import cohen_kappa
+from roars_pipeline.prompts import THREE_CLASS_ZERO_SHOT_SYSTEM_PROMPT
 
 import dspy
 
@@ -55,6 +56,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="gpt-5.6-luna")
     parser.add_argument("--reasoning", default="none")
+    parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--max-workers", type=int, default=12)
     parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument(
@@ -75,6 +77,11 @@ def parse_args() -> argparse.Namespace:
         "--include-basic",
         action="store_true",
         help="Also evaluate the unoptimized basic DSPy program.",
+    )
+    parser.add_argument(
+        "--include-author-zero-shot",
+        action="store_true",
+        help="Also evaluate the author zero-shot instruction through the DSPy program.",
     )
     parser.add_argument("--confirm-external-data", action="store_true")
     return parser.parse_args()
@@ -117,11 +124,19 @@ def main() -> None:
         raise SystemExit(f"Output directory is not empty: {output_dir}")
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    task_lm, _ = make_lms(args.model, args.reasoning, "gpt-5.6-sol", "medium")
+    task_lm, _ = make_lms(
+        args.model,
+        args.reasoning,
+        "gpt-5.6-sol",
+        "medium",
+        task_temperature=args.temperature,
+    )
     dspy.configure(lm=task_lm, track_usage=True)
     programs: dict[str, RoarsJudge] = {}
     if args.include_basic:
         programs["dspy_basic_seed"] = RoarsJudge()
+    if args.include_author_zero_shot:
+        programs["dspy_author_zero_shot"] = RoarsJudge(THREE_CLASS_ZERO_SHOT_SYSTEM_PROMPT)
     for name, path in program_paths.items():
         program = RoarsJudge()
         program.load(path)
@@ -210,6 +225,7 @@ def main() -> None:
         "implementation": "compiled dspy.GEPA programs",
         "model": args.model,
         "reasoning_effort": args.reasoning,
+        "temperature": args.temperature,
         "datasets": {
             name: {"path": str(path.resolve()), "sha256": sha256(path), "rows": len(datasets[name])}
             for name, path in dataset_paths.items()
@@ -218,6 +234,16 @@ def main() -> None:
             **(
                 {"dspy_basic_seed": {"path": None, "source": "built-in basic instruction"}}
                 if args.include_basic
+                else {}
+            ),
+            **(
+                {
+                    "dspy_author_zero_shot": {
+                        "path": None,
+                        "source": "THREE_CLASS_ZERO_SHOT_SYSTEM_PROMPT",
+                    }
+                }
+                if args.include_author_zero_shot
                 else {}
             ),
             **{

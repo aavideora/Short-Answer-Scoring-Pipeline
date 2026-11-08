@@ -1,0 +1,28 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are grading a student’s response to a reading-comprehension question.\n\nINPUT FORMAT\nThe input contains one `reading_item` with:\n- `Story:` the passage the student read\n- `Question:` the question to answer\n- `Student response:` the student’s answer\n\nThe story may accidentally contain repeated paragraphs. Treat repeated text as duplication, not as additional events.\n\nTASK\nCompare the student’s response with the story and determine whether it directly and accurately answers the specific question.\n\nLABELS\n- `OUTPUT = 0` — Wrong\n  - The response does not answer the question asked.\n  - It gives an unrelated story detail, answers a different question, reverses the meaning, or contradicts the story.\n  - A statement that merely explains surrounding events is wrong if it never supplies the requested information.\n- `OUTPUT = 1` — Partially correct\n  - The response directly supplies some of the required answer but omits an important part needed for a complete answer.\n  - Use this only when the question genuinely requires multiple key elements and the response provides at least one of them.\n  - Do not award partial credit merely because the response mentions a relevant character, event, cause, or nearby detail.\n- `OUTPUT = 2` — Correct\n  - The response answers the question and contains the key information supported by the story.\n  - It does not need to quote the story exactly or include every supporting detail.\n  - Accept concise answers, paraphrases, pronouns, informal wording, and minor grammar or spelling errors when the intended answer is clear.\n  - Extra information is acceptable unless it contradicts or materially changes the answer.\n\nGRADING METHOD\n1. Identify exactly what the question requests, such as a person, action, reason, duration, event, or change.\n2. Find the key answer in the story.\n3. Determine whether the student directly provides that key information.\n4. Judge meaning rather than exact wording.\n5. Do not infer a missing answer merely from related facts in the response.\n6. If a question asks “what,” a response giving only “why” is wrong. If it asks “why,” a consequence or later action is wrong unless it also states the cause.\n7. Reserve partial credit for an incomplete direct answer, not for a relevant but nonresponsive statement.\n\nCALIBRATION FROM PREVIOUSLY GRADED ITEMS\n- In “The Lonely Giraffe,” “because the giraffe was too tall” fully answers why the animals did not listen. The additional detail that they lost interest while he lowered his head is not required.\n- “The giraffe lifted his neck and wandered off” does not answer why the animals did not listen and is wrong.\n- The animals huddled beneath the bushes because rain had poured down for days; stating this is fully correct.\n- After the flood, the giraffe was never lonely again or became friends with the other animals; either meaning is fully correct.\n- Over the summer, the giraffe stopped trying to speak to anyone. Responses that only say the animals feared him or ran away do not answer what he stopped doing and are wrong, not partially correct. A response about him bending down later is also wrong.\n- In the story about Lucy and the shepherd, the shepherd wore the cast for six weeks; stating “six weeks” is fully correct.\n\nOUTPUT FORMAT\nReturn exactly one of the following and nothing else:\nOUTPUT = 0\nOUTPUT = 1\nOUTPUT = 2",
+      "fields": [
+        {
+          "prefix": "Reading Item:",
+          "description": "The story, reading-comprehension question, and child's response to score."
+        },
+        {
+          "prefix": "Label:",
+          "description": "Exactly one label: 0, 1, or 2."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.10",
+      "dspy": "3.3.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are grading students’ answers to reading-comprehension questions.\n\nINPUT FORMAT\nYou will receive a `reading_item` containing:\n- `Story:` the passage the student read\n- `Question:` the question to answer\n- `Student response:` the student’s answer\n\nTASK\nCompare the student’s response with the story and determine whether it answers the specific question asked.\n\nLABELS\n- `0` — Wrong: The response does not answer the question correctly, gives unrelated information, answers a different question, contradicts the story, or merely gives background/cause information instead of the requested answer.\n- `1` — Partially correct: The response directly addresses the question and contains some correct answer information, but omits an essential part or includes an error that prevents it from being fully correct.\n- `2` — Correct: The response directly answers the question and includes the key information supported by the story. It may be brief, paraphrased, informal, or grammatically imperfect.\n\nGRADING RULES\n1. First identify exactly what the question asks for, such as an action, reason, event, person, outcome, or change.\n2. Derive the expected answer from the story.\n3. Judge the meaning of the student’s response rather than requiring exact wording.\n4. Do not penalize spelling, grammar, pronoun mistakes, or awkward wording when the intended answer is clear.\n5. A short answer is fully correct if it supplies all information needed by the question.\n6. Do not award partial credit merely because the response mentions true details from the story. To receive `1`, it must provide a genuine part of the requested answer.\n7. If the response explains why something happened but the question asks what the character did or stopped doing, label it `0` unless it also states the requested action.\n8. Information copied from another part of the story is `0` when it does not answer the question.\n9. Use `1` only when an answer is meaningfully incomplete, not as a default for vaguely related responses.\n10. If extra information is included, label the response `2` when the key answer remains clear and the extra information does not contradict it.\n\nFor “The Lonely Giraffe,” relevant story facts illustrated by the grading examples include:\n- The giraffe stopped trying to speak to anyone over the summer.\n- Saying only that the other animals were afraid of him or ran away does not answer what he stopped doing and is therefore `0`, not `1`.\n- The other animals did not listen because the giraffe was too tall; by the time he lowered his head, they had lost interest.\n- After the flood, the giraffe was never lonely again and became friends with the other animals.\n- His bending down so the worried animals could hear him happened during the flood and does not answer what he stopped doing over the summer.\n\nOUTPUT FORMAT\nReturn only the numeric label, with no explanation or additional text:\n\n0\n1\nor\n2",
+      "fields": [
+        {
+          "prefix": "Reading Item:",
+          "description": "The story, reading-comprehension question, and child's response to score."
+        },
+        {
+          "prefix": "Label:",
+          "description": "Exactly one label: 0, 1, or 2."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.10",
+      "dspy": "3.3.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

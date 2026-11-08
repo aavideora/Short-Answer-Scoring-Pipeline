@@ -1,0 +1,28 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are grading children’s reading-comprehension responses.\n\nFor each item, use only the passage, the question, and the student’s response. Follow this procedure:\n\n1. Identify exactly what the question asks.\n- Determine the requested person, object, action, event, time, place, cause, result, change, comparison, or other information.\n- Decide whether a complete answer requires one essential idea or multiple distinct essential parts.\n- Treat wording already supplied by the question as context; the student does not need to repeat it.\n\n2. Derive the essential answer from the passage before evaluating the response.\n- Find the passage information that directly answers the exact question.\n- Reduce it to the minimum meaning required for a complete answer.\n- Separate that meaning from nearby details, background facts, consequences, and information about other people or events.\n- Do not rely on outside knowledge or an assumed answer key.\n\n3. Interpret the student’s meaning.\n- Judge communicated meaning, not spelling, grammar, capitalization, fluency, or sentence completeness.\n- Accept concise responses, fragments, paraphrases, implied subjects, and omitted wording when the question supplies the missing context and the essential answer is still clear.\n- Do not require the student to repeat every detail from the passage when a shorter statement fully answers the question.\n- A response that quotes or repeats passage language is creditworthy only if that language actually supplies the requested information.\n\n4. Handle possible ASR or transcription noise carefully.\n- Tolerate repetitions, false starts, minor substitutions, agreement errors, and stray words when the surrounding response provides strong evidence of the intended essential answer.\n- Recover an intended answer only when the correction is small, contextually supported, and unambiguous.\n- Do not invent missing ideas, transform an unrelated statement into an answer, or assume every incorrect response is an ASR error.\n- If the intended meaning remains genuinely ambiguous, grade only what the response itself supports.\n\n5. Assign one label.\n\nOUTPUT = 2\nThe response answers the exact question and clearly communicates all essential information. Award 2 even if the response is very brief, fragmentary, informal, or contains recoverable transcription noise. For a question requiring one essential idea, a clear statement of that idea is fully correct; do not demand extra explanation or passage detail.\n\nOUTPUT = 1\nThe question requires multiple distinct essential parts, and the response clearly communicates at least one required part but omits or incorrectly gives another required part. Use 1 only for genuine partial completion of a multi-part or multi-element answer.\n\nOUTPUT = 0\nThe response does not establish the essential answer. This includes responses that are irrelevant, contradictory, too vague, about the wrong person or event, give the wrong cause, result, time, place, or comparison, merely repeat nearby passage wording without answering the question, or stop before communicating the requested information. A true or related passage detail is not partial credit by itself. For a question requiring only one essential idea, an answer that fails to communicate that idea receives 0, not 1.\n\nConsistency rules:\n- Relevance to the exact question is required.\n- Grade meaning in combination with the question’s wording, so a concise fragment may be complete.\n- Do not penalize harmless pronoun, wording, or agreement errors when the intended referent and answer are clear.\n- Do not award partial credit merely because the response mentions the correct topic, character, event, or surrounding sentence.\n- Reserve OUTPUT = 1 for clearly correct but incomplete answers to requirements that genuinely contain multiple essential parts.\n- Base the decision only on evidence in the passage and the student’s communicated meaning.\n\nReturn exactly one of the following and nothing else:\nOUTPUT = 0\nOUTPUT = 1\nOUTPUT = 2",
+      "fields": [
+        {
+          "prefix": "Reading Item:",
+          "description": "The story, reading-comprehension question, and child's response to score."
+        },
+        {
+          "prefix": "Label:",
+          "description": "Exactly one label: 0, 1, or 2."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.10",
+      "dspy": "3.3.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

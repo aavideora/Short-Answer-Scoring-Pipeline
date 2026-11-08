@@ -24,8 +24,10 @@ sys.path.insert(0, str(SRC_ROOT))
 os.environ.setdefault("DSPY_CACHEDIR", str(PROJECT_ROOT / "tmp" / "dspy_cache"))
 
 import dspy  # noqa: E402
+from gepa.strategies.instruction_proposal import InstructionProposalSignature  # noqa: E402
 
 from roars_pipeline.evaluate_by_modality import cohen_kappa  # noqa: E402
+from roars_pipeline.prompts import THREE_CLASS_ZERO_SHOT_SYSTEM_PROMPT  # noqa: E402
 
 
 LABELS = {0, 1, 2}
@@ -56,6 +58,37 @@ class RoarsJudge(dspy.Module):
 
     def forward(self, reading_item: str) -> dspy.Prediction:
         return self.judge(reading_item=reading_item)
+
+
+class TemplateInstructionProposer:
+    """Use a replacement reflection template through DSPy's proposer hook."""
+
+    def __init__(self, template: str) -> None:
+        InstructionProposalSignature.validate_prompt_template(template)
+        self.template = template
+
+    def __call__(
+        self,
+        candidate: dict[str, str],
+        reflective_dataset: dict[str, list[dict[str, Any]]],
+        components_to_update: list[str],
+    ) -> dict[str, str]:
+        # DSPy runs custom proposers in the reflection LM's context.
+        def reflect(prompt: str) -> str:
+            output = dspy.settings.lm(prompt)[0]
+            return output["text"] if isinstance(output, dict) else output
+
+        return {
+            name: InstructionProposalSignature.run(
+                lm=reflect,
+                input_dict={
+                    "current_instruction_doc": candidate[name],
+                    "dataset_with_feedback": reflective_dataset[name],
+                    "prompt_template": self.template,
+                },
+            )["new_instruction"]
+            for name in components_to_update
+        }
 
 
 def load_env(path: Path) -> None:
@@ -155,6 +188,9 @@ def to_examples(rows: list[dict[str, Any]]) -> list[dspy.Example]:
 
 def parse_label(value: Any) -> int | None:
     cleaned = str(value or "").strip()
+    cleaned = re.sub(
+        r"\n?\[\[\s*##\s*completed\s*##\s*\]\s*\]\s*$", "", cleaned
+    ).strip()
     if cleaned in {"0", "1", "2"}:
         return int(cleaned)
     match = re.fullmatch(
@@ -201,11 +237,17 @@ def gepa_metric(
     return dspy.Prediction(score=score, feedback=feedback)
 
 
-def make_lms(task_model: str, task_reasoning: str, reflection_model: str, reflection_reasoning: str):
+def make_lms(
+    task_model: str,
+    task_reasoning: str,
+    reflection_model: str,
+    reflection_reasoning: str,
+    task_temperature: float | None = None,
+):
     task_lm = dspy.LM(
         f"openai/{task_model}",
         model_type="responses",
-        temperature=None,
+        temperature=task_temperature,
         max_tokens=16000,
         reasoning_effort=task_reasoning,
         cache=False,
@@ -299,7 +341,7 @@ def write_jsonl(path: Path, records: list[dict[str, Any]]) -> None:
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -307,18 +349,45 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--task-reasoning", default="none")
     parser.add_argument("--reflection-model", default="gpt-5.6-sol")
     parser.add_argument("--reflection-reasoning", default="medium")
+    parser.add_argument(
+        "--reflection-prompt-template-file",
+        type=Path,
+        help="UTF-8 replacement for the entire GEPA reflection template; must contain "
+        "<curr_param> and <side_info>. Read once at startup.",
+    )
     parser.add_argument("--validation-groups", type=int, default=2)
     parser.add_argument("--reflection-minibatch-size", type=int, default=3)
     parser.add_argument("--max-metric-calls", type=int, default=2000)
     parser.add_argument("--max-workers", type=int, default=6)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument(
+        "--seed-prompt",
+        choices=("generic", "author_zero_shot"),
+        default="generic",
+        help="Instruction used to initialize the DSPy judge before GEPA optimization.",
+    )
     parser.add_argument("--smoke-test", action="store_true")
     parser.add_argument("--confirm-external-data", action="store_true")
-    return parser.parse_args()
+    args = parser.parse_args(argv)
+    args.reflection_prompt_template = None
+    if args.reflection_prompt_template_file is not None:
+        try:
+            args.reflection_prompt_template = args.reflection_prompt_template_file.read_text(
+                encoding="utf-8"
+            )
+            InstructionProposalSignature.validate_prompt_template(args.reflection_prompt_template)
+        except (OSError, UnicodeError, ValueError) as exc:
+            parser.error(f"Invalid --reflection-prompt-template-file: {exc}")
+    return args
 
 
 def main() -> None:
     args = parse_args()
+    reflection_template = (
+        args.reflection_prompt_template
+        if args.reflection_prompt_template is not None
+        else InstructionProposalSignature.default_prompt_template
+    )
     if not args.confirm_external_data:
         raise SystemExit("Refusing to transmit student data without --confirm-external-data")
     load_env(PROJECT_ROOT / ".env")
@@ -340,7 +409,12 @@ def main() -> None:
         args.reflection_reasoning,
     )
     dspy.configure(lm=task_lm, track_usage=True)
-    student = RoarsJudge()
+    seed_instruction = (
+        THREE_CLASS_ZERO_SHOT_SYSTEM_PROMPT
+        if args.seed_prompt == "author_zero_shot"
+        else DEFAULT_SEED_INSTRUCTION
+    )
+    student = RoarsJudge(seed_instruction)
 
     if args.smoke_test:
         prediction = student(reading_item=str(rows[0]["user"]))
@@ -363,7 +437,7 @@ def main() -> None:
         "dspy_version": getattr(dspy, "__version__", "unknown"),
         "input": str(args.input.resolve()),
         "input_sha256": sha256(args.input),
-        "seed_instruction": "built-in generic data-independent 0/1/2 rubric",
+        "seed_instruction": args.seed_prompt,
         "split": {
             "method": "whole-question-group holdout",
             "validation_groups": val_groups,
@@ -378,6 +452,15 @@ def main() -> None:
         "task_reasoning": args.task_reasoning,
         "reflection_model": args.reflection_model,
         "reflection_reasoning": args.reflection_reasoning,
+        "reflection_prompt_template": {
+            "source": (
+                str(args.reflection_prompt_template_file.resolve())
+                if args.reflection_prompt_template_file is not None
+                else "GEPA default"
+            ),
+            "artifact": "reflection_prompt_template.txt",
+            "sha256": hashlib.sha256(reflection_template.encode("utf-8")).hexdigest(),
+        },
         "max_metric_calls": args.max_metric_calls,
         "reflection_minibatch_size": args.reflection_minibatch_size,
         "seed": args.seed,
@@ -387,15 +470,24 @@ def main() -> None:
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
     (args.output_dir / "seed_instruction.txt").write_text(
-        DEFAULT_SEED_INSTRUCTION + "\n", encoding="utf-8"
+        seed_instruction.rstrip() + "\n", encoding="utf-8"
     )
     print(json.dumps(manifest, indent=2), flush=True)
+
+    (args.output_dir / "reflection_prompt_template.txt").write_text(
+        reflection_template, encoding="utf-8"
+    )
 
     optimizer = dspy.GEPA(
         metric=gepa_metric,
         max_metric_calls=args.max_metric_calls,
         reflection_minibatch_size=args.reflection_minibatch_size,
         reflection_lm=reflection_lm,
+        instruction_proposer=(
+            TemplateInstructionProposer(args.reflection_prompt_template)
+            if args.reflection_prompt_template is not None
+            else None
+        ),
         num_threads=args.max_workers,
         use_merge=False,
         log_dir=str(args.output_dir / "gepa_run"),

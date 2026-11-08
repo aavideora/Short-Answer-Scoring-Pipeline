@@ -1,0 +1,93 @@
+{
+  "created_at_utc": "20261105T230801Z",
+  "implementation": "compiled dspy.GEPA programs",
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "none",
+  "temperature": 0.0,
+  "datasets": {
+    "qwen3asr_mm": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars_v2/eval_qwen3tts_qwen3asr_mm.jsonl",
+      "sha256": "55aa20877d02977f61d2a09c9fda648a2627e7bc57148e68fd11e13c3dd8bf7a",
+      "rows": 341
+    }
+  },
+  "programs": {
+    "dspy_author_zero_shot": {
+      "path": null,
+      "source": "THREE_CLASS_ZERO_SHOT_SYSTEM_PROMPT"
+    },
+    "default": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/qwen3asr_mm_gepa_test/default_mb10/optimized_program.json",
+      "sha256": "914ae2aaa00ca7b2e02411e96143dd671819d5e4676aa8a8743e258832cd9319"
+    },
+    "detailed": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/qwen3asr_mm_gepa_test/detailed_mb10/optimized_program.json",
+      "sha256": "59ce32ef1a25b8ccc98d3e216c16a77ba71b6d8cb3729162c32ed102ba8e0989"
+    },
+    "light_asr": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/qwen3asr_mm_gepa_test/light_asr_mb10/optimized_program.json",
+      "sha256": "35ca0ade0692190e4c12809e782ecf6891ee503e4f25ebd7f7f35d5d94e45f46"
+    },
+    "detailed_asr": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/qwen3asr_mm_gepa_test/detailed_asr_mb10/optimized_program.json",
+      "sha256": "89b92eb70a09ff4ca4ece02e51eb3f759f2d460170d16f415cd3b394d0a078fe"
+    }
+  },
+  "results": [
+    {
+      "dataset": "qwen3asr_mm",
+      "program": "default",
+      "qwk": 0.8169240024062563,
+      "accuracy": 0.844574780058651,
+      "mean_ordinal_utility": 0.9391495601173021,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/qwen3asr_mm_gepa_test/reflection_prompt/qwen3asr_mm/default_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3asr_mm",
+      "program": "detailed",
+      "qwk": 0.8104721414186619,
+      "accuracy": 0.8269794721407625,
+      "mean_ordinal_utility": 0.9435483870967742,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/qwen3asr_mm_gepa_test/reflection_prompt/qwen3asr_mm/detailed_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3asr_mm",
+      "program": "detailed_asr",
+      "qwk": 0.8123476848090982,
+      "accuracy": 0.841642228739003,
+      "mean_ordinal_utility": 0.9384164222873901,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/qwen3asr_mm_gepa_test/reflection_prompt/qwen3asr_mm/detailed_asr_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3asr_mm",
+      "program": "dspy_author_zero_shot",
+      "qwk": 0.8116079923882017,
+      "accuracy": 0.8064516129032258,
+      "mean_ordinal_utility": 0.9472140762463344,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/qwen3asr_mm_gepa_test/reflection_prompt/qwen3asr_mm/dspy_author_zero_shot_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3asr_mm",
+      "program": "light_asr",
+      "qwk": 0.8126834997064004,
+      "accuracy": 0.8680351906158358,
+      "mean_ordinal_utility": 0.9362170087976539,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/qwen3asr_mm_gepa_test/reflection_prompt/qwen3asr_mm/light_asr_predictions.jsonl"
+    }
+  ]
+}

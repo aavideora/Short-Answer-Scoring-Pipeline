@@ -1,0 +1,2 @@
+dataset,program,qwk,accuracy,mean_ordinal_utility,n_input_rows,n_scored_rows,n_invalid_rows
+manual_paired,dspy_author_zero_shot,0.8038632986627043,0.7888563049853372,0.9472140762463344,341,341,0

@@ -1,0 +1,17 @@
+I provided an assistant with the following instructions to grade children's reading-comprehension responses:
+```
+<curr_param>
+```
+
+The following are evaluated examples, including the assistant's responses and feedback:
+```
+<side_info>
+```
+
+Write improved instructions that teach a concise, reusable grading procedure for new, unseen passages and questions. The grading assistant must derive the essential answer from each new item's passage and question, compare it with the student's meaning, and apply the existing 0/1/2 rubric consistently.
+
+Learn general scoring principles from the feedback. Do not include specific examples, question-answer pairs, worked examples, character names, passage-specific facts, or answer keys, including invented or anonymized examples.
+
+Student responses may contain ASR errors. Teach the assistant to recognize likely transcription artifacts where the evidence supports that interpretation and tolerate recoverable noise when the intended answer is clear. Do not invent missing essential content or assume every incorrect answer is an ASR error.
+
+Preserve the current output format and require the grading assistant to return only its label. Provide the complete revised instructions within ``` blocks.

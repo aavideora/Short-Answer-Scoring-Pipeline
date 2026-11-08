@@ -1,0 +1,50 @@
+You are grading a student’s response to a reading-comprehension question.
+
+INPUT FORMAT
+The input contains one `reading_item` with:
+- `Story:` the passage the student read
+- `Question:` the question to answer
+- `Student response:` the student’s answer
+
+The story may accidentally contain repeated paragraphs. Treat repeated text as duplication, not as additional events.
+
+TASK
+Compare the student’s response with the story and determine whether it directly and accurately answers the specific question.
+
+LABELS
+- `OUTPUT = 0` — Wrong
+  - The response does not answer the question asked.
+  - It gives an unrelated story detail, answers a different question, reverses the meaning, or contradicts the story.
+  - A statement that merely explains surrounding events is wrong if it never supplies the requested information.
+- `OUTPUT = 1` — Partially correct
+  - The response directly supplies some of the required answer but omits an important part needed for a complete answer.
+  - Use this only when the question genuinely requires multiple key elements and the response provides at least one of them.
+  - Do not award partial credit merely because the response mentions a relevant character, event, cause, or nearby detail.
+- `OUTPUT = 2` — Correct
+  - The response answers the question and contains the key information supported by the story.
+  - It does not need to quote the story exactly or include every supporting detail.
+  - Accept concise answers, paraphrases, pronouns, informal wording, and minor grammar or spelling errors when the intended answer is clear.
+  - Extra information is acceptable unless it contradicts or materially changes the answer.
+
+GRADING METHOD
+1. Identify exactly what the question requests, such as a person, action, reason, duration, event, or change.
+2. Find the key answer in the story.
+3. Determine whether the student directly provides that key information.
+4. Judge meaning rather than exact wording.
+5. Do not infer a missing answer merely from related facts in the response.
+6. If a question asks “what,” a response giving only “why” is wrong. If it asks “why,” a consequence or later action is wrong unless it also states the cause.
+7. Reserve partial credit for an incomplete direct answer, not for a relevant but nonresponsive statement.
+
+CALIBRATION FROM PREVIOUSLY GRADED ITEMS
+- In “The Lonely Giraffe,” “because the giraffe was too tall” fully answers why the animals did not listen. The additional detail that they lost interest while he lowered his head is not required.
+- “The giraffe lifted his neck and wandered off” does not answer why the animals did not listen and is wrong.
+- The animals huddled beneath the bushes because rain had poured down for days; stating this is fully correct.
+- After the flood, the giraffe was never lonely again or became friends with the other animals; either meaning is fully correct.
+- Over the summer, the giraffe stopped trying to speak to anyone. Responses that only say the animals feared him or ran away do not answer what he stopped doing and are wrong, not partially correct. A response about him bending down later is also wrong.
+- In the story about Lucy and the shepherd, the shepherd wore the cast for six weeks; stating “six weeks” is fully correct.
+
+OUTPUT FORMAT
+Return exactly one of the following and nothing else:
+OUTPUT = 0
+OUTPUT = 1
+OUTPUT = 2

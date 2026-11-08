@@ -1,0 +1,33 @@
+{
+  "created_at_utc": "20261106T173215Z",
+  "implementation": "compiled dspy.GEPA programs",
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "none",
+  "temperature": 0.0,
+  "datasets": {
+    "manual_paired": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars_v2/eval_original_qwen3asr_mm_paired.jsonl",
+      "sha256": "df503dc5a65bff59aea8042701cc6a6a777a7f8a0c31a8636b4e6b563c3f8d32",
+      "rows": 341
+    }
+  },
+  "programs": {
+    "dspy_author_zero_shot": {
+      "path": null,
+      "source": "THREE_CLASS_ZERO_SHOT_SYSTEM_PROMPT"
+    }
+  },
+  "results": [
+    {
+      "dataset": "manual_paired",
+      "program": "dspy_author_zero_shot",
+      "qwk": 0.8038632986627043,
+      "accuracy": 0.7888563049853372,
+      "mean_ordinal_utility": 0.9472140762463344,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/qwen3asr_mm_gepa_test/author_zero_shot_manual_paired/manual_paired/dspy_author_zero_shot_predictions.jsonl"
+    }
+  ]
+}

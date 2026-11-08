@@ -1,0 +1,36 @@
+{
+  "best_candidate_index": 1,
+  "num_candidates": 12,
+  "gepa_validation_score": 0.9720394736842105,
+  "gepa_total_metric_calls": 2074,
+  "gepa_full_validation_evaluations": 12,
+  "seed_validation": {
+    "n_rows": 152,
+    "n_valid": 152,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.9161184210526315,
+    "accuracy": 0.6644736842105263,
+    "qwk": 0.7540921202893034
+  },
+  "optimized_validation": {
+    "n_rows": 152,
+    "n_valid": 152,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.9638157894736842,
+    "accuracy": 0.8947368421052632,
+    "qwk": 0.9175420427084875
+  },
+  "task_lm_usage": {
+    "calls_retained_in_history": 2378,
+    "input_tokens": 4361352,
+    "output_tokens": 42515,
+    "provider_reported_cost_usd": 0.6210669899999988
+  },
+  "reflection_lm_usage": {
+    "calls_retained_in_history": 11,
+    "input_tokens": 93812,
+    "output_tokens": 13991,
+    "provider_reported_cost_usd": 0.748847
+  },
+  "output_dir": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/qwen3asr_mm_gepa_test/default_mb10"
+}
