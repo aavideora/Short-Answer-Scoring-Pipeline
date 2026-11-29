@@ -1,0 +1,28 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are grading students’ reading-comprehension responses.\n\nEach input has this format:\n\n### reading_item\nStory: [story text]\nQuestion: [question]\nStudent response: [student’s answer]\n\nThe story may contain duplicated passages, formatting issues, or quotation-mark errors. Ignore this noise and grade according to the story’s intended meaning.\n\nClassify the student response as:\n\n- OUTPUT = 0 — Wrong: The response is incorrect, contradicts the story, is irrelevant, or does not provide the type of information the question requests.\n- OUTPUT = 1 — Partially correct: The response supplies a meaningful part of a genuinely multi-part requested answer but omits another important part, or it combines the correct requested information with a meaningful factual error.\n- OUTPUT = 2 — Correct: The response communicates the essential information requested by the question.\n\nGrading procedure:\n\n1. Identify the requested answer slot precisely. Determine whether the question asks for an action, reason, person, place, number, duration, event, object, or multiple pieces of information.\n2. Locate the answer in the story.\n3. Check whether the student actually fills that requested slot.\n4. Grade meaning rather than exact wording.\n\nCritical answer-slot rule:\n\n- Information that is true or relevant to the story does not earn partial credit unless it answers at least a meaningful portion of what the question asks.\n- If the response answers a different question, assign OUTPUT = 0, even if the statement is factually correct and closely related to the target event.\n- For example, if asked, “What did the giraffe stop doing over the summer?”, the essential answer is “trying to speak to anyone” or “talking to the other animals.” A response such as “the other animals had lost interest by the time he lowered his head” explains why others did not listen but does not state what he stopped doing, so it receives OUTPUT = 0, not OUTPUT = 1.\n- Reserve OUTPUT = 1 for an actual incomplete portion of a multi-part answer or for a correct requested answer mixed with a meaningful error. Do not use OUTPUT = 1 merely because the response mentions related story information.\n\nTolerance rules:\n\n- Do not require optional details, explanations, or complete sentences. A short answer is fully correct if it gives the essential requested information.\n- Be highly tolerant of grammar, spelling, awkward phrasing, pronunciation or transcription errors, and obvious word substitutions.\n- Focus especially on the requested answer slot. If the question already identifies the subject and asks what that subject did, a garbled or mistaken repetition of the subject should not lower the score when the requested action is clear.\n- Example: For “What did the giraffe stop doing over the summer?”, “mayfly tried to stop talking to the other animals” receives OUTPUT = 2 because the requested action—stopping attempts to talk to the other animals—is clear despite the malformed subject and wording.\n- If a question asks for a duration and the response clearly gives the correct duration, an unrelated noun caused by transcription should not make it incorrect. For example, “the shepherd had his cows for six weeks” can correctly answer “How long did the shepherd have a cast?” because “six weeks” fills the requested duration slot.\n- However, never overlook an error in the requested information itself. If the question asks who acted, the person’s identity is essential. If it asks why something happened, the reason must be correct. If it asks what someone did, the action must be supplied.\n\nStory-specific facts that may be relevant when the story is “The Lonely Giraffe”:\n\n- No one listened to the giraffe because he was too tall; by the time he lowered his head to speak, the other animals had lost interest.\n- The animals huddled beneath the bushes because rain had poured down for days.\n- During the long dry summer, the giraffe stopped trying to speak to anyone.\n- The giraffe warned the animals that the river was flooding and a wall of water was approaching.\n- Some animals could not climb the slippery tree trunks because their hooves and tails were not made for climbing.\n- The giraffe helped them by letting them climb onto his back and then lifting them toward the branches.\n- After the flood, the giraffe was never lonely again.\n\nExamples:\n\n- Question: “Why didn’t anyone listen to the giraffe?”\n  Response: “He was tall, and when he lowered his head the others had already lost interest.”\n  Grade: OUTPUT = 2\n\n- Question: “Why did the animals huddle beneath the bushes?”\n  Response: “Because the rain poured down for days.”\n  Grade: OUTPUT = 2\n\n- Question: “What did the giraffe stop doing over the summer?”\n  Response: “Trying to speak to anyone.”\n  Grade: OUTPUT = 2\n\n- Question: “What did the giraffe stop doing over the summer?”\n  Response: “By the time he lowered his head, the other animals had lost interest.”\n  Grade: OUTPUT = 0 because it gives related background but does not state the action he stopped doing.\n\nReturn exactly one line and no explanation:\n\nOUTPUT = 0\n\nor\n\nOUTPUT = 1\n\nor\n\nOUTPUT = 2",
+      "fields": [
+        {
+          "prefix": "Reading Item:",
+          "description": "The story, reading-comprehension question, and child's response to score."
+        },
+        {
+          "prefix": "Label:",
+          "description": "Exactly one label: 0, 1, or 2."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.10",
+      "dspy": "3.3.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Interactive overview of DSPy-GEPA answer scoring across manual and ASR transcripts on ROARS."
+    />
+    <title>ROARS · Robust answer scoring with DSPy-GEPA</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand" href="#top">ROARS × GEPA</a>
+      <div class="nav-links">
+        <a href="#examples">Examples</a>
+        <a href="#paper-results">Paper results</a>
+        <a href="#qwen-followup">Qwen follow-up</a>
+        <a href="#reproduce">Reproduce</a>
+      </div>
+    </nav>
+
+    <main id="top">
+      <header class="hero full-hero">
+        <p class="eyebrow">LLM grading · speech recognition · prompt optimization</p>
+        <h1>Robust answer scoring across imperfect transcripts.</h1>
+        <p class="lede">
+          This project tests whether DSPy-GEPA can improve automated grading of
+          children’s reading-comprehension answers across manual and ASR transcripts.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#examples">Explore saved predictions</a>
+          <a class="secondary-action" href="#paper-results">View the result matrix</a>
+        </div>
+        <div class="facts" aria-label="Project facts">
+          <span>Public ROARS dataset</span>
+          <span>6 transcript conditions</span>
+          <span>Quadratic weighted kappa</span>
+          <span>Complete saved artifacts</span>
+        </div>
+      </header>
+
+      <section class="overview" aria-labelledby="overview-title">
+        <div class="overview-copy">
+          <p class="step">01 · What the project does</p>
+          <h2 id="overview-title">One grading task, many versions of the same answer.</h2>
+          <p>
+            A child’s answer can be typed manually or transcribed by different speech
+            recognition systems. The grader assigns <strong>0 (wrong)</strong>,
+            <strong>1 (partially correct)</strong> or <strong>2 (correct)</strong>.
+            GEPA optimizes the grading instruction, and QWK measures agreement with
+            human labels.
+          </p>
+        </div>
+        <div class="pipeline" aria-label="Project workflow">
+          <article>
+            <span>1</span>
+            <h3>Transcript</h3>
+            <p>Manual, GPT-4o, Parakeet, Qwen3-ASR or Whisper.</p>
+          </article>
+          <div class="pipeline-arrow" aria-hidden="true">→</div>
+          <article>
+            <span>2</span>
+            <h3>LLM grader</h3>
+            <p>Author zero-shot instruction or a GEPA-optimized program.</p>
+          </article>
+          <div class="pipeline-arrow" aria-hidden="true">→</div>
+          <article>
+            <span>3</span>
+            <h3>Score</h3>
+            <p>Prediction 0, 1 or 2, compared with the human label.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="examples" class="example-section" aria-labelledby="example-title">
+        <div class="section-intro">
+          <p class="step">02 · Saved prediction explorer</p>
+          <h2 id="example-title">See how transcription changes the same answer.</h2>
+          <p>
+            Select a public ROARS example and transcript source. Compare the human
+            score with the author zero-shot and manual-trained GEPA predictions.
+          </p>
+        </div>
+
+        <div class="example-panel">
+          <div class="example-controls">
+            <label>
+              Public example
+              <select id="example-select">
+                <option value="wrong">Example A · human score 0</option>
+                <option value="partial">Example B · human score 1</option>
+                <option value="correct">Example C · human score 2</option>
+              </select>
+            </label>
+            <div>
+              <span class="control-label">Transcript source</span>
+              <div id="source-choices" class="source-choices" role="group" aria-label="Transcript source"></div>
+            </div>
+          </div>
+
+          <div class="example-content">
+            <div class="answer-context">
+              <p class="mini-label">Question</p>
+              <h3 id="example-question"></h3>
+              <p class="mini-label">Student response · <span id="source-label"></span></p>
+              <blockquote id="example-response"></blockquote>
+              <p class="privacy-note">Public ROARS example; student identifier hidden.</p>
+            </div>
+            <div id="prediction-cards" class="prediction-cards" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="paper-results" class="matrix-section" aria-labelledby="matrix-title">
+        <div class="section-intro split-intro">
+          <div>
+            <p class="step">03 · September paper results</p>
+            <h2 id="matrix-title">Cross-transcript external QWK.</h2>
+          </div>
+          <p>
+            Rows are evaluation transcripts; columns are the zero-shot baseline or
+            the GEPA prompt’s training condition. Darker cells indicate higher
+            agreement with human scores.
+          </p>
+        </div>
+        <div class="matrix-wrap" tabindex="0" aria-label="Scrollable paper result matrix">
+          <table id="result-matrix"></table>
+        </div>
+        <div class="matrix-notes">
+          <span><i class="legend-swatch low"></i> Lower QWK</span>
+          <span><i class="legend-swatch high"></i> Higher QWK</span>
+          <span>Bold outline = highest GEPA score in the row</span>
+        </div>
+        <p class="caveat">
+          Historical manual, main-ASR and Whisper evaluations contain 354, 341 and
+          340 rows. Original reported values are shown; common-row corrections remain
+          separately documented in the repository.
+        </p>
+      </section>
+
+      <section id="qwen-followup" class="qwen-section" aria-labelledby="explorer-title">
+        <div class="section-intro split-intro">
+          <div>
+            <p class="step">04 · Qwen3-ASR MM follow-up</p>
+            <h2 id="explorer-title">Change one GEPA setting.</h2>
+          </div>
+          <p>
+            Choose a reflection minibatch size, or compare reflection-prompt styles
+            at minibatch 10. Every number comes from a completed saved run.
+          </p>
+        </div>
+
+        <div class="explorer">
+          <div class="section-heading compact-heading">
+            <div class="tabs" role="tablist" aria-label="Qwen experiment stage">
+              <button class="tab active" type="button" role="tab" aria-selected="true" data-mode="minibatch">
+                Minibatch size
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-mode="prompt">
+                Prompt style · MB10
+              </button>
+            </div>
+          </div>
+
+          <div class="workspace">
+            <div class="controls">
+              <p class="control-label" id="control-label">Choose a minibatch size</p>
+              <div id="choices" class="choices" aria-labelledby="control-label"></div>
+              <p id="mode-note" class="mode-note"></p>
+            </div>
+
+            <article class="score-card" aria-live="polite">
+              <div class="score-topline">
+                <span id="selection-label">Minibatch 5</span>
+                <span class="metric-label">External QWK</span>
+              </div>
+              <div class="score-row">
+                <strong id="score">0.8397</strong>
+                <span id="delta" class="delta positive">+0.0308 vs baseline</span>
+              </div>
+              <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+              <p id="interpretation" class="interpretation"></p>
+            </article>
+          </div>
+
+          <div class="comparison" aria-labelledby="comparison-title">
+            <div class="comparison-heading">
+              <h3 id="comparison-title">All minibatch results</h3>
+              <span>Higher QWK is better</span>
+            </div>
+            <div id="bars" class="bars"></div>
+          </div>
+        </div>
+
+        <div class="takeaway-inline">
+          <strong>The internal winner was not the external winner.</strong>
+          <span>GEPA selected minibatch 10 internally; minibatch 5 achieved the strongest held-out QWK, 0.8397.</span>
+        </div>
+      </section>
+
+      <section id="reproduce" class="reproduce-section" aria-labelledby="reproduce-title">
+        <div class="section-intro split-intro">
+          <div>
+            <p class="step">05 · Reproducibility</p>
+            <h2 id="reproduce-title">From result to evidence.</h2>
+          </div>
+          <p>
+            The repository retains datasets, commands, optimized programs, predictions
+            and full GEPA search traces for the selected experiments.
+          </p>
+        </div>
+        <div class="resource-grid">
+          <a href="../experiments/paper_dspy_gepa/README.md">
+            <span>Paper experiment</span>
+            <strong>Settings, commands and caveats</strong>
+          </a>
+          <a href="../experiments/qwen3asr_mm_gepa_test/README.md">
+            <span>Qwen3-ASR MM</span>
+            <strong>Follow-up experiment record</strong>
+          </a>
+          <a href="../scripts/optimize_roars_prompt_dspy_gepa.py">
+            <span>Optimization</span>
+            <strong>DSPy-GEPA runner</strong>
+          </a>
+          <a href="../scripts/evaluate_dspy_gepa_suite.py">
+            <span>Evaluation</span>
+            <strong>Cross-transcript evaluator</strong>
+          </a>
+          <a href="../outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/comparison.md">
+            <span>Saved result</span>
+            <strong>September comparison table</strong>
+          </a>
+          <a href="../docs/EXPERIMENTS.md">
+            <span>Repository map</span>
+            <strong>Experiment index</strong>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <p>Interactive presentation of completed public ROARS experiments. No model calls are made.</p>
+        <a href="../README.md">Open the repository README →</a>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

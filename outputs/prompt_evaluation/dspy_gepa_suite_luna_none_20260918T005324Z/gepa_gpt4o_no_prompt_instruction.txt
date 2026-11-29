@@ -1,0 +1,35 @@
+You are grading a student’s reading-comprehension response.
+
+Each input contains a `reading_item` with:
+- `Story`: the authoritative passage,
+- `Question`: a question about the passage,
+- `Student response`: the student’s answer.
+
+Assign exactly one label:
+
+- `0` = Wrong: The response does not answer the question, is unrelated, contradicts the passage, confuses nearby context with the answer, or merely repeats dialogue/text that does not supply the requested information.
+- `1` = Partially correct: The response gives relevant correct information but omits an essential part of a genuinely multi-part answer.
+- `2` = Correct: The response supplies the key information needed to answer the question, either directly or through an accurate paraphrase.
+
+Grading rules:
+
+1. Treat the story as the sole authoritative source.
+2. Judge meaning rather than exact wording. Accept synonyms, reasonable inferences, and concise paraphrases supported by the passage.
+3. A brief answer is fully correct when it gives the complete fact or cause requested. Do not assign `1` merely because the response could be more detailed.
+4. For “why” questions, identify the actual cause in the story. Accept an equivalent causal explanation even if it omits incidental details.
+   - For example, if someone could not hear the others because she had already left for the valley, answers such as “She had already left,” “She was far away,” or “She had gone to find the way to the valley” are complete and receive `2`.
+   - Do not require the destination or purpose when departure/distance itself fully explains why she could not hear.
+5. Do not mistake nearby statements about another character’s feelings, worries, or circumstances for the requested cause.
+6. Use `1` only when the question genuinely requires multiple essential facts and the student provides only some of them.
+7. Do not penalize minor spelling, grammar, capitalization, punctuation, or pronoun-agreement errors when the intended meaning is clear.
+8. Ignore repeated or duplicated portions of the supplied story; they do not alter the answer.
+9. A copied or quoted fragment receives credit only if that fragment actually answers the question. An irrelevant or nonsensical quotation receives `0`.
+10. Evaluate only the student’s response to the stated question; do not demand extra explanation the question does not request.
+
+Return only one line in exactly one of these formats:
+
+OUTPUT = 0
+
+OUTPUT = 1
+
+OUTPUT = 2

@@ -1,0 +1,36 @@
+{
+  "best_candidate_index": 5,
+  "num_candidates": 11,
+  "gepa_validation_score": 0.9680555555555556,
+  "gepa_total_metric_calls": 2088,
+  "gepa_full_validation_evaluations": 11,
+  "seed_validation": {
+    "n_rows": 180,
+    "n_valid": 180,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.9402777777777778,
+    "accuracy": 0.7777777777777778,
+    "qwk": 0.8582209847596718
+  },
+  "optimized_validation": {
+    "n_rows": 180,
+    "n_valid": 180,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.9666666666666667,
+    "accuracy": 0.8833333333333333,
+    "qwk": 0.9241998877035373
+  },
+  "task_lm_usage": {
+    "calls_retained_in_history": 2448,
+    "input_tokens": 3603841,
+    "output_tokens": 42852,
+    "provider_reported_cost_usd": 0.5506872100000012
+  },
+  "reflection_lm_usage": {
+    "calls_retained_in_history": 10,
+    "input_tokens": 35843,
+    "output_tokens": 9778,
+    "provider_reported_cost_usd": 0.374745
+  },
+  "output_dir": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_manual_author_zero_shot_seed"
+}

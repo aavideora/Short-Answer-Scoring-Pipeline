@@ -1,0 +1,93 @@
+{
+  "created_at_utc": "20260920T164100Z",
+  "implementation": "compiled dspy.GEPA programs",
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "none",
+  "temperature": 0.0,
+  "datasets": {
+    "whisper": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars_v2/eval_whisper.jsonl",
+      "sha256": "8e8d437f88a452afbb3f8485739df49b3fde6e2f8babac2e72702666e2b109cd",
+      "rows": 340
+    }
+  },
+  "programs": {
+    "gepa_gpt4o_context": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_gpt4o_context_author_zero_shot_seed/optimized_program.json",
+      "sha256": "67277dd984f5d27027c8e972277e1ac92b3df54f7b16d85def146c9937ad6cb3"
+    },
+    "gepa_gpt4o_no_prompt": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_gpt4o_no_prompt_author_zero_shot_seed/optimized_program.json",
+      "sha256": "34f7fdb658a09a8e264485ee721e2ad5b68e744780edad68251247a3f213fe0e"
+    },
+    "gepa_qwen3tts_parakeet": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_qwen3tts_parakeet_author_zero_shot_seed/optimized_program.json",
+      "sha256": "4cde0827d53bd3e61aaf2a94f598261b169e7d6f322c0912fea7316789b9b56a"
+    },
+    "gepa_qwen3tts_qwen3asr": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_qwen3tts_qwen3asr_author_zero_shot_seed/optimized_program.json",
+      "sha256": "2a9210f81ccd7c3ef0525fd3335496d64842907f7fec589785dbc0145e76d22e"
+    },
+    "gepa_whisper": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_whisper_author_zero_shot_seed/optimized_program.json",
+      "sha256": "a8f3d1c663c0ab4865cbc5d6d59eb58978265c7bd7ad2994c6fe1e34113f30b9"
+    }
+  },
+  "results": [
+    {
+      "dataset": "whisper",
+      "program": "gepa_gpt4o_context",
+      "qwk": 0.688999273079719,
+      "accuracy": 0.7941176470588235,
+      "mean_ordinal_utility": 0.8889705882352941,
+      "n_input_rows": 340,
+      "n_scored_rows": 340,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_five_prompts_whisper_eval_luna_none_temp0_20260920T164022Z/whisper/gepa_gpt4o_context_predictions.jsonl"
+    },
+    {
+      "dataset": "whisper",
+      "program": "gepa_gpt4o_no_prompt",
+      "qwk": 0.6919359710057384,
+      "accuracy": 0.8058823529411765,
+      "mean_ordinal_utility": 0.8897058823529411,
+      "n_input_rows": 340,
+      "n_scored_rows": 340,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_five_prompts_whisper_eval_luna_none_temp0_20260920T164022Z/whisper/gepa_gpt4o_no_prompt_predictions.jsonl"
+    },
+    {
+      "dataset": "whisper",
+      "program": "gepa_qwen3tts_parakeet",
+      "qwk": 0.6963728668420087,
+      "accuracy": 0.7823529411764706,
+      "mean_ordinal_utility": 0.8926470588235295,
+      "n_input_rows": 340,
+      "n_scored_rows": 340,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_five_prompts_whisper_eval_luna_none_temp0_20260920T164022Z/whisper/gepa_qwen3tts_parakeet_predictions.jsonl"
+    },
+    {
+      "dataset": "whisper",
+      "program": "gepa_qwen3tts_qwen3asr",
+      "qwk": 0.6781609195402298,
+      "accuracy": 0.7852941176470588,
+      "mean_ordinal_utility": 0.8867647058823529,
+      "n_input_rows": 340,
+      "n_scored_rows": 340,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_five_prompts_whisper_eval_luna_none_temp0_20260920T164022Z/whisper/gepa_qwen3tts_qwen3asr_predictions.jsonl"
+    },
+    {
+      "dataset": "whisper",
+      "program": "gepa_whisper",
+      "qwk": 0.7069183324663744,
+      "accuracy": 0.7911764705882353,
+      "mean_ordinal_utility": 0.9147058823529411,
+      "n_input_rows": 340,
+      "n_scored_rows": 340,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_five_prompts_whisper_eval_luna_none_temp0_20260920T164022Z/whisper/gepa_whisper_predictions.jsonl"
+    }
+  ]
+}

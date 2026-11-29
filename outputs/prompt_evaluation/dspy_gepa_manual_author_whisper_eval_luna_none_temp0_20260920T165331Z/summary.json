@@ -1,0 +1,48 @@
+{
+  "created_at_utc": "20260920T165352Z",
+  "implementation": "compiled dspy.GEPA programs",
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "none",
+  "temperature": 0.0,
+  "datasets": {
+    "whisper": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars_v2/eval_whisper.jsonl",
+      "sha256": "8e8d437f88a452afbb3f8485739df49b3fde6e2f8babac2e72702666e2b109cd",
+      "rows": 340
+    }
+  },
+  "programs": {
+    "dspy_author_zero_shot": {
+      "path": null,
+      "source": "THREE_CLASS_ZERO_SHOT_SYSTEM_PROMPT"
+    },
+    "gepa_manual": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_manual_author_zero_shot_seed/optimized_program.json",
+      "sha256": "5478b93442392070cccb0761fcd91785cea84f021a39a16d611aaaf5160c0040"
+    }
+  },
+  "results": [
+    {
+      "dataset": "whisper",
+      "program": "dspy_author_zero_shot",
+      "qwk": 0.6799335502180384,
+      "accuracy": 0.75,
+      "mean_ordinal_utility": 0.9,
+      "n_input_rows": 340,
+      "n_scored_rows": 340,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_manual_author_whisper_eval_luna_none_temp0_20260920T165331Z/whisper/dspy_author_zero_shot_predictions.jsonl"
+    },
+    {
+      "dataset": "whisper",
+      "program": "gepa_manual",
+      "qwk": 0.7027346831448857,
+      "accuracy": 0.7941176470588235,
+      "mean_ordinal_utility": 0.9022058823529412,
+      "n_input_rows": 340,
+      "n_scored_rows": 340,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_manual_author_whisper_eval_luna_none_temp0_20260920T165331Z/whisper/gepa_manual_predictions.jsonl"
+    }
+  ]
+}

@@ -36,18 +36,25 @@ DEFAULT_DATASETS = {
     "qwen3tts_qwen3asr": PROJECT_ROOT / "data/roars/eval_qwen3tts_qwen3asr.jsonl",
 }
 DEFAULT_PROGRAMS = {
-    "dspy_gepa_manual": PROJECT_ROOT / "outputs/dspy_gepa/train_manual/optimized_program.json",
-    "dspy_gepa_gpt4o_context": (
-        PROJECT_ROOT / "outputs/dspy_gepa/train_gpt4o_context/optimized_program.json"
+    "gepa_manual": (
+        PROJECT_ROOT
+        / "outputs/dspy_gepa/train_manual_author_zero_shot_seed/optimized_program.json"
     ),
-    "dspy_gepa_gpt4o_no_prompt": (
-        PROJECT_ROOT / "outputs/dspy_gepa/train_gpt4o_no_prompt/optimized_program.json"
+    "gepa_gpt4o_context": (
+        PROJECT_ROOT
+        / "outputs/dspy_gepa/train_gpt4o_context_author_zero_shot_seed/optimized_program.json"
     ),
-    "dspy_gepa_qwen3tts_parakeet": (
-        PROJECT_ROOT / "outputs/dspy_gepa/train_qwen3tts_parakeet/optimized_program.json"
+    "gepa_gpt4o_no_prompt": (
+        PROJECT_ROOT
+        / "outputs/dspy_gepa/train_gpt4o_no_prompt_author_zero_shot_seed/optimized_program.json"
     ),
-    "dspy_gepa_qwen3tts_qwen3asr": (
-        PROJECT_ROOT / "outputs/dspy_gepa/train_qwen3tts_qwen3asr/optimized_program.json"
+    "gepa_qwen3tts_parakeet": (
+        PROJECT_ROOT
+        / "outputs/dspy_gepa/train_qwen3tts_parakeet_author_zero_shot_seed/optimized_program.json"
+    ),
+    "gepa_qwen3tts_qwen3asr": (
+        PROJECT_ROOT
+        / "outputs/dspy_gepa/train_qwen3tts_qwen3asr_author_zero_shot_seed/optimized_program.json"
     ),
 }
 

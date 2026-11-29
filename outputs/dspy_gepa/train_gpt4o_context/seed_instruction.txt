@@ -1,8 +1,0 @@
-Score a child's response to a reading-comprehension question.
-
-Use exactly one label:
-0 = incorrect, irrelevant, contradictory, blank, or showing no meaningful understanding
-1 = partially correct or relevant, but incomplete, vague, or containing an important error
-2 = correct and containing the essential answer
-
-Judge meaning rather than grammar, spelling, response length, or exact wording. Children may answer with short fragments. Use only the supplied story to determine correctness. Return only the label 0, 1, or 2.

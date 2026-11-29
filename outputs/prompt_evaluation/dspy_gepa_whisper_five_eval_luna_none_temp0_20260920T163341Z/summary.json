@@ -1,0 +1,97 @@
+{
+  "created_at_utc": "20260920T163423Z",
+  "implementation": "compiled dspy.GEPA programs",
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "none",
+  "temperature": 0.0,
+  "datasets": {
+    "manual_original": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars_v2/eval_original.jsonl",
+      "sha256": "71b4320844cd0620a72f9e59b5662199e41a696f6e3688fca9a842a9244a01a0",
+      "rows": 354
+    },
+    "gpt4o_context": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars_v2/eval_gpt4o_context.jsonl",
+      "sha256": "328ac72b6abeccd114c94569f6504368335d5adf6334be3f311039ed34771c13",
+      "rows": 341
+    },
+    "gpt4o_no_prompt": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars_v2/eval_gpt4o_no_prompt.jsonl",
+      "sha256": "d5712186529c577fb8c2d4a6f29c8bea89e275b8ad8589c1b325ab41dd53f8ad",
+      "rows": 341
+    },
+    "qwen3tts_parakeet": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars_v2/eval_qwen3tts_parakeet.jsonl",
+      "sha256": "77a9599d15ffe7dd216adf5b5ac3ea3ffe6d9cd7957a466a7c392d5792f82321",
+      "rows": 341
+    },
+    "qwen3tts_qwen3asr": {
+      "path": "/Users/aavideora/Documents/answerscoring/data/roars_v2/eval_qwen3tts_qwen3asr.jsonl",
+      "sha256": "c73bf85e46cfb6e541bcd68dd4567fb826324b306909159da9ddd74074dc8ca8",
+      "rows": 341
+    }
+  },
+  "programs": {
+    "gepa_whisper": {
+      "path": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_whisper_author_zero_shot_seed/optimized_program.json",
+      "sha256": "a8f3d1c663c0ab4865cbc5d6d59eb58978265c7bd7ad2994c6fe1e34113f30b9"
+    }
+  },
+  "results": [
+    {
+      "dataset": "gpt4o_context",
+      "program": "gepa_whisper",
+      "qwk": 0.7183255399688265,
+      "accuracy": 0.7859237536656891,
+      "mean_ordinal_utility": 0.9156891495601173,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_whisper_five_eval_luna_none_temp0_20260920T163341Z/gpt4o_context/gepa_whisper_predictions.jsonl"
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "program": "gepa_whisper",
+      "qwk": 0.6872151074451921,
+      "accuracy": 0.7653958944281525,
+      "mean_ordinal_utility": 0.9039589442815249,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_whisper_five_eval_luna_none_temp0_20260920T163341Z/gpt4o_no_prompt/gepa_whisper_predictions.jsonl"
+    },
+    {
+      "dataset": "manual_original",
+      "program": "gepa_whisper",
+      "qwk": 0.8322683092368963,
+      "accuracy": 0.8163841807909604,
+      "mean_ordinal_utility": 0.9477401129943502,
+      "n_input_rows": 354,
+      "n_scored_rows": 354,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_whisper_five_eval_luna_none_temp0_20260920T163341Z/manual_original/gepa_whisper_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "program": "gepa_whisper",
+      "qwk": 0.7023285084959093,
+      "accuracy": 0.7888563049853372,
+      "mean_ordinal_utility": 0.905425219941349,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_whisper_five_eval_luna_none_temp0_20260920T163341Z/qwen3tts_parakeet/gepa_whisper_predictions.jsonl"
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "program": "gepa_whisper",
+      "qwk": 0.7016184180533395,
+      "accuracy": 0.782991202346041,
+      "mean_ordinal_utility": 0.9127565982404692,
+      "n_input_rows": 341,
+      "n_scored_rows": 341,
+      "n_invalid_rows": 0,
+      "predictions": "/Users/aavideora/Documents/answerscoring/outputs/prompt_evaluation/dspy_gepa_whisper_five_eval_luna_none_temp0_20260920T163341Z/qwen3tts_qwen3asr/gepa_whisper_predictions.jsonl"
+    }
+  ]
+}

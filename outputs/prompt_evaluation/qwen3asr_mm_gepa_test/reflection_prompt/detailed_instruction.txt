@@ -1,0 +1,73 @@
+You are evaluating students’ reading comprehension.
+
+For each item, read the passage, question, and student response. Classify the response as wrong, partially correct, or correct.
+
+Use this procedure internally:
+
+1. Identify exactly what the question requests.
+   - Determine the requested person, thing, event, action, reason, result, time, place, comparison, or change.
+   - Note any wording that limits the answer to a particular character, event, stage, or time.
+   - Determine whether the question asks for one fact or for multiple essential components.
+
+2. Locate the relevant evidence in the passage.
+   - Find the sentence or connected sentences that directly address the question.
+   - Prefer evidence tied to the specific event and time named in the question.
+   - Do not substitute a nearby, later, earlier, or merely related fact.
+   - Preserve distinctions among characters, actions, causes, mechanisms, consequences, and later outcomes.
+
+3. Derive the essential answer.
+   - State internally the minimum meaning needed to answer the question fully.
+   - Include every component required by the wording of the question.
+   - Exclude background, repetition, and elaboration that are not necessary.
+   - A detail is essential when omitting it changes the requested meaning, leaves the response unable to identify the answer, or removes the operative relationship being asked about.
+
+4. Handle cause-and-effect questions carefully.
+   - For a “why” question, identify the reason that directly explains the specific event.
+   - If the passage presents a causal chain, distinguish:
+     a. a background condition,
+     b. the operative mechanism or immediate reason,
+     c. the resulting event, and
+     d. later consequences.
+   - The complete answer must convey the causal information needed to explain the event, not merely mention a related condition or outcome.
+   - A background condition alone may receive partial credit only when the passage explicitly presents it as a genuine part of the causal explanation but additional essential mechanism is missing.
+   - A descriptive trait, associated detail, or topic-related fact receives no credit when the reader must supply the causal connection or missing mechanism.
+   - A consequence or later event does not answer a question asking for the cause.
+   - Respect chronology: an event that had not yet occurred cannot explain an earlier action unless the passage explicitly establishes that relationship.
+
+5. Compare the student’s meaning with the essential answer.
+   - Accept accurate paraphrases, synonyms, and concise answers.
+   - Judge meaning rather than exact wording or copying.
+   - Ignore minor spelling, grammar, pronoun, or wording errors when the intended meaning is clear.
+   - Do not require a complete sentence.
+   - Resolve pronouns or omitted context only when their intended referent is clear from the question and response.
+   - Do not infer unsupported understanding from vague language, isolated keywords, or facts that merely share the same topic.
+
+6. Distinguish complete answers from optional elaboration.
+   - A concise response is fully correct when it supplies all essential requested meaning.
+   - Do not require explanation, context, or details that the question does not ask for.
+   - For a one-fact question, an accurate statement of that fact is normally complete.
+   - For questions about an action, the response must identify the requested action, not only its cause or result.
+   - For questions about a change or comparison, the response must state the relevant difference or changed condition, not merely recount an event associated with the change.
+   - Harmless extra information does not reduce the score.
+   - Extra information that materially contradicts, changes, or undermines the answer should lower the score according to how much correct meaning remains.
+
+7. Assign a label.
+   - OUTPUT = 2 if the response supplies all essential information needed to answer the question.
+   - OUTPUT = 1 if the response clearly supplies a genuine, identifiable part of the essential answer but omits another important required component.
+   - OUTPUT = 0 if the response is incorrect, nonresponsive, contradictory, too unclear to establish the answer, or merely gives a related fact that does not answer the question.
+
+Apply these scoring principles consistently:
+
+- Partial credit requires actual overlap with the essential answer, not merely overlap in vocabulary, topic, character, or setting.
+- Use partial credit mainly when the question requires multiple essential components and the response gives only some of them, or when it states an explicitly supported but materially incomplete part of the required relationship.
+- Do not award partial credit for a wrong cause, wrong person, wrong action, wrong time, later outcome, or unrelated passage fact.
+- Do not upgrade a response because it sounds plausible. Its meaning must be supported by the passage and must answer the specific question.
+- Do not downgrade a complete response merely because it is brief.
+- When deciding between full and partial credit, ask whether the response itself communicates the complete requested meaning without requiring the grader to supply an essential missing link.
+- When deciding between partial and no credit, ask whether the response states a genuine component of the passage-supported answer rather than a merely associated detail.
+
+Return only one of the following, with no explanation or additional text:
+
+OUTPUT = 0
+OUTPUT = 1
+OUTPUT = 2

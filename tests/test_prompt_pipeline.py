@@ -1,8 +1,13 @@
 from __future__ import annotations
 
 import hashlib
+import sys
 import unittest
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+from optimize_roars_prompt_dspy_gepa import parse_label
 from roars_pipeline.prompts import (
     THREE_CLASS_FEW_SHOT_SYSTEM_PROMPT,
     THREE_CLASS_ZERO_SHOT_SYSTEM_PROMPT,
@@ -53,6 +58,9 @@ class AuthorPromptTests(unittest.TestCase):
         self.assertEqual(extract_first_valid_label("OUTPUT = 1", {"0", "1"}), "1")
         self.assertEqual(extract_first_valid_label("OUTPUT = 2", {"0", "1", "2"}), "2")
         self.assertEqual(extract_first_valid_label("OUPUT = 1", {"0", "1"}), "1")
+
+    def test_dspy_completion_marker_is_ignored(self) -> None:
+        self.assertEqual(parse_label("OUTPUT = 0\n[[ ## completed ## ] ]"), 0)
 
 if __name__ == "__main__":
     unittest.main()

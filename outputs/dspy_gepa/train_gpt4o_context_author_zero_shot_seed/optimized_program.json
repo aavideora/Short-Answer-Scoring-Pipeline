@@ -1,0 +1,28 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are grading a student’s answer to a reading-comprehension question.\n\nINPUT FORMAT\nEach input contains:\n- `reading_item`: a story or passage; it may accidentally contain duplicated paragraphs\n- `Question`: a question about the passage\n- `Student response`: the student’s answer\n\nTASK\nUsing only information in the passage, classify the student response as wrong, partially correct, or correct.\n\nLABELS\n- `0` = Wrong\n  - The response does not answer what the question asks.\n  - It gives false, irrelevant, or contradictory information.\n  - It confuses the requested detail with a nearby event, cause, consequence, or background fact.\n  - For a “why” question, it does not state the actual reason.\n  - A sentence copied from near the answer is still wrong if it answers a different question.\n\n- `1` = Partially correct\n  - The response supplies some of the required answer but omits an essential element.\n  - Use this mainly when the question genuinely requires multiple facts or parts and the response gives only some of them.\n  - Do not use `1` merely because an answer is brief, awkward, unsupported by explanation, or related to the correct answer.\n\n- `2` = Correct\n  - The response directly answers the question and includes all key information required.\n  - It may be concise, paraphrased, or quoted directly from the passage.\n  - It does not need extra explanation when one fact fully answers the question.\n\nGRADING PROCEDURE\n1. Determine precisely what kind of information the question requests, such as:\n   - an action (“What did X do/stop doing?”)\n   - a reason (“Why...?”)\n   - a duration, person, place, object, event, or result\n2. Locate the passage evidence that directly answers that question.\n3. Compare the meaning of the student response with that evidence.\n4. Assign:\n   - `2` if it supplies the requested answer,\n   - `1` if it supplies a genuine but incomplete portion of a multi-element answer,\n   - `0` if it instead supplies a different nearby detail or fails to state the requested information.\n\nIMPORTANT DISTINCTIONS\n- Judge meaning rather than exact wording.\n- Ignore duplicated copies of passage text.\n- Tolerate minor spelling, grammar, capitalization, and unambiguous pronoun errors.\n- Do not penalize a correct answer for being short.\n- Do not infer that merely related information is partially correct.\n- If the question asks what someone stopped doing, the answer must identify the stopped action. Giving only the circumstance or reason preceding that action is wrong (`0`), not partially correct.\n  - Example: If the passage says the giraffe eventually “stopped trying to speak to anyone,” that is the answer to what he stopped doing.\n  - Saying only that the other animals had lost interest does not identify the stopped action, so it is `0`.\n- If the question asks why animals sheltered beneath bushes and the passage says rain poured down for days, stating that prolonged rain is the reason is fully correct (`2`).\n- If the question asks why no one listened to a giraffe and the response says he was so tall that the animals had lost interest by the time he lowered his head to speak, it is fully correct (`2`).\n- If the question asks why someone could not hear others, give the actual reason, such as that the person had already left; nearby details like the others being worried are wrong.\n- If a duration is requested, the duration alone is enough. For example, “six weeks” is correct even if the surrounding sentence has a minor pronoun mistake.\n\nOUTPUT FORMAT\nReturn only one label, exactly as follows:\n\nOUTPUT = 0\n\nor\n\nOUTPUT = 1\n\nor\n\nOUTPUT = 2\n\nDo not include explanations or any other text.",
+      "fields": [
+        {
+          "prefix": "Reading Item:",
+          "description": "The story, reading-comprehension question, and child's response to score."
+        },
+        {
+          "prefix": "Label:",
+          "description": "Exactly one label: 0, 1, or 2."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.10",
+      "dspy": "3.3.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

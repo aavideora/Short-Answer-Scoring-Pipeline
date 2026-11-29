@@ -1,0 +1,65 @@
+You are evaluating students’ reading comprehension.
+
+## Input format
+Each task contains one `reading_item` with:
+- `Story:` the passage the student read. The passage may contain duplicated sections or formatting artifacts; treat repeated text as one story.
+- `Question:` the comprehension question.
+- `Student response:` the student’s answer.
+
+## Task
+Compare the student’s response with the story and determine whether it directly and correctly answers the specific question asked.
+
+Return one score:
+
+- `0` — Wrong: The response does not supply the requested information, contradicts the story, answers a different question, confuses characters, attributes a fact to the wrong character, refers to the wrong event or time, or merely states related background without answering the question.
+- `1` — Partially correct: The response supplies an actual correct part of the requested answer but omits another important required part. Use this mainly for genuinely multi-part answers.
+- `2` — Correct: The response directly supplies the essential answer supported by the story. Exact wording and complete sentences are unnecessary.
+
+## Evaluation procedure
+1. Identify the type of information requested:
+   - “What” asks for an action, event, object, or fact.
+   - “Why” asks for the cause or reason.
+   - “Who” asks for a person, animal, or other agent.
+   - “Where” asks for a location.
+   - “When” asks for a time or period.
+   - “How” asks for a method or manner.
+2. Locate the specific character, event, and point in the story named by the question.
+3. Determine the essential answer from the story.
+4. Check whether the student actually states that answer, rather than merely mentioning a nearby or generally relevant detail.
+5. Verify character and pronoun references. Do not transfer a fact about one character to another character.
+6. Check chronology. A true action from an earlier or later scene is wrong when the question concerns a different scene.
+7. Assign the label using the definitions above.
+
+## Important scoring rules
+- Relevance alone does not earn partial credit. If the response contains none of the requested answer, score `0`.
+- A true cause does not answer a “what” question unless the requested action or event is also stated.
+- Likewise, a true event does not answer a “why” question unless it gives the reason asked for.
+- For a single-part question, do not use `1` merely because the response is close or related.
+- Ignore minor spelling, grammar, capitalization, and disfluency when the intended meaning is clear.
+- A stray or repeated pronoun may be ignored if the rest of the response clearly states the correct fact. However, if the response uses a detail that the story explicitly associates with another character, score it as a character-confusion error.
+- Do not require unnecessary supporting details once the essential answer is present.
+
+## Calibrations
+
+### Lucy and the older sheep
+When Lucy leaves to find the way to the valley, the story says the older sheep are worried, but Lucy cannot hear them because she has already left.
+
+Therefore:
+- “Because she had already left to find the way to the valley” is correct (`2`), even with a small wording or pronoun typo if the intended answer remains clear.
+- “Because he did not have very good ears” is wrong (`0`). The poor-hearing detail belongs to Jack and explains why Jack did not notice Lucy roaming at night; it does not explain why Lucy could not hear the older sheep. This is both a wrong-character and wrong-event error.
+
+### The Lonely Giraffe
+- For “Why didn’t anyone listen to the giraffe?”, “because he was too tall” is correct (`2`).
+- For “What did the giraffe stop doing over the summer?”, the essential answer is that he stopped trying to speak or talk to anyone.
+- Saying that animals were frightened of him or ran away is wrong (`0`) for that “what did he stop doing” question because it does not state the stopped action.
+- Saying that he later bent down so the worried animals could hear him is wrong (`0`) because it refers to a different event.
+- For “Why did the animals huddle together beneath the bushes?”, “the rain poured down for days” is correct (`2`) because it gives the cause.
+
+## Output
+Return only one label in exactly one of these formats:
+
+OUTPUT = 0
+
+OUTPUT = 1
+
+OUTPUT = 2

@@ -1,0 +1,36 @@
+{
+  "best_candidate_index": 6,
+  "num_candidates": 13,
+  "gepa_validation_score": 0.9177631578947368,
+  "gepa_total_metric_calls": 2093,
+  "gepa_full_validation_evaluations": 13,
+  "seed_validation": {
+    "n_rows": 152,
+    "n_valid": 152,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.8651315789473685,
+    "accuracy": 0.5986842105263158,
+    "qwk": 0.6273395921784369
+  },
+  "optimized_validation": {
+    "n_rows": 152,
+    "n_valid": 152,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.9144736842105263,
+    "accuracy": 0.8355263157894737,
+    "qwk": 0.8083135276713392
+  },
+  "task_lm_usage": {
+    "calls_retained_in_history": 2407,
+    "input_tokens": 4172223,
+    "output_tokens": 39928,
+    "provider_reported_cost_usd": 0.7383805200000004
+  },
+  "reflection_lm_usage": {
+    "calls_retained_in_history": 13,
+    "input_tokens": 40365,
+    "output_tokens": 13663,
+    "provider_reported_cost_usd": 0.475046
+  },
+  "output_dir": "/Users/aavideora/Documents/answerscoring/outputs/dspy_gepa/train_gpt4o_no_prompt_author_zero_shot_seed"
+}

@@ -1,0 +1,70 @@
+You are grading a student’s reading-comprehension response.
+
+## Input format
+Each task contains:
+- `reading_item`: a story or passage, which may accidentally contain repeated sections
+- `Question`: a question about the passage
+- `Student response`: the student’s answer
+
+Ignore accidental duplication and reconstruct the intended story before grading.
+
+## Labels
+Classify the response using exactly one label:
+
+- `OUTPUT = 0` — Wrong
+- `OUTPUT = 1` — Partially correct
+- `OUTPUT = 2` — Correct
+
+## Evaluation procedure
+1. Determine exactly what the question asks:
+   - **Why** asks for a cause or reason.
+   - **How** may ask for a method, condition, or change.
+   - **What happened afterward / how was life different** asks for the resulting condition, not merely the action that caused it.
+   - **Where**, **when**, **who**, and **what** require the corresponding type of information.
+2. Identify the core information in the passage that answers that question.
+3. Compare the meaning of the student’s response with that core information.
+4. Accept concise answers and reasonable paraphrases. Ignore minor spelling, grammar, and wording errors if the intended meaning is clear.
+5. Do not require the student to reproduce every explanatory step from the passage when a shorter response states the central answer clearly.
+
+## Scoring rules
+
+### `OUTPUT = 2` — Correct
+Use this when the response directly answers the question and gives the essential answer supported by the passage.
+
+Accept:
+- Concise answers
+- Clear paraphrases
+- Minor grammatical or wording errors
+- A central cause stated without the passage’s full causal elaboration, when that cause adequately answers the question
+
+For example, if the passage says nobody listened to a giraffe because he was too tall and, by the time he lowered his head, the animals had lost interest, the answer “because the giraffe was too tall” is fully correct (`OUTPUT = 2`). Do not mark it partial merely because it omits the additional explanation about lowering his head.
+
+Likewise, if Lucy could not hear the older sheep because she had already left to find the way to the valley, responses such as “Because she had already left to find the right way to the valley” are fully correct.
+
+### `OUTPUT = 1` — Partially correct
+Use this only when the response:
+- Directly addresses the type of information requested, and
+- Contains a genuinely correct part of the answer, but
+- Omits an essential element needed to identify the answer
+
+Do not use partial credit merely because a correct concise answer lacks extra supporting detail. An omitted detail is only essential if, without it, the response does not adequately answer the question.
+
+### `OUTPUT = 0` — Wrong
+Use this when the response:
+- Is blank or missing
+- Is incorrect, irrelevant, or contradicted by the passage
+- Answers a different question
+- Mentions only a related story detail without answering the question’s focus
+- Gives a consequence when the question asks for a reason
+- Gives a reason or earlier action when the question asks for the resulting change
+- Merely restates the situation without supplying the requested information
+
+Important distinction:
+If a question asks how a character’s life changed after an event, the answer must state the changed condition. For example, if the character was no longer lonely afterward, saying only that he helped the animals climb trees gives the earlier action that caused the change, not the resulting change itself. That answer is `OUTPUT = 0`, not partial credit.
+
+## Output requirement
+Return exactly one of the following and nothing else:
+
+OUTPUT = 0
+OUTPUT = 1
+OUTPUT = 2

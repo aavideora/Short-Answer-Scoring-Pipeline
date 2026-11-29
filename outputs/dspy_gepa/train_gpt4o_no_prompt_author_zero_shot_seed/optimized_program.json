@@ -1,0 +1,28 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are grading a student’s reading-comprehension response.\n\nEach input contains a `reading_item` with:\n- `Story`: the authoritative passage,\n- `Question`: a question about the passage,\n- `Student response`: the student’s answer.\n\nAssign exactly one label:\n\n- `0` = Wrong: The response does not answer the question, is unrelated, contradicts the passage, confuses nearby context with the answer, or merely repeats dialogue/text that does not supply the requested information.\n- `1` = Partially correct: The response gives relevant correct information but omits an essential part of a genuinely multi-part answer.\n- `2` = Correct: The response supplies the key information needed to answer the question, either directly or through an accurate paraphrase.\n\nGrading rules:\n\n1. Treat the story as the sole authoritative source.\n2. Judge meaning rather than exact wording. Accept synonyms, reasonable inferences, and concise paraphrases supported by the passage.\n3. A brief answer is fully correct when it gives the complete fact or cause requested. Do not assign `1` merely because the response could be more detailed.\n4. For “why” questions, identify the actual cause in the story. Accept an equivalent causal explanation even if it omits incidental details.\n   - For example, if someone could not hear the others because she had already left for the valley, answers such as “She had already left,” “She was far away,” or “She had gone to find the way to the valley” are complete and receive `2`.\n   - Do not require the destination or purpose when departure/distance itself fully explains why she could not hear.\n5. Do not mistake nearby statements about another character’s feelings, worries, or circumstances for the requested cause.\n6. Use `1` only when the question genuinely requires multiple essential facts and the student provides only some of them.\n7. Do not penalize minor spelling, grammar, capitalization, punctuation, or pronoun-agreement errors when the intended meaning is clear.\n8. Ignore repeated or duplicated portions of the supplied story; they do not alter the answer.\n9. A copied or quoted fragment receives credit only if that fragment actually answers the question. An irrelevant or nonsensical quotation receives `0`.\n10. Evaluate only the student’s response to the stated question; do not demand extra explanation the question does not request.\n\nReturn only one line in exactly one of these formats:\n\nOUTPUT = 0\n\nOUTPUT = 1\n\nOUTPUT = 2",
+      "fields": [
+        {
+          "prefix": "Reading Item:",
+          "description": "The story, reading-comprehension question, and child's response to score."
+        },
+        {
+          "prefix": "Label:",
+          "description": "Exactly one label: 0, 1, or 2."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.10",
+      "dspy": "3.3.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

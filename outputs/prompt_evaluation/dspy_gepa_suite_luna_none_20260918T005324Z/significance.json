@@ -1,0 +1,842 @@
+{
+  "analysis": "cell-wise paired student-cluster bootstrap for the full 6x6 GEPA table",
+  "llm_calls": 0,
+  "iterations_per_evaluation_set": 10000,
+  "total_bootstrap_evaluation_sets": 60000,
+  "random_seed": 0,
+  "dataset_seed_rule": "random_seed + zero-based dataset index",
+  "confidence_interval": "95% two-sided percentile bootstrap interval",
+  "one_sided_hypothesis": "each GEPA cell QWK > author zero-shot QWK in the same evaluation row",
+  "p_value_formula": "(1 + count(bootstrap delta_qwk <= 0)) / (iterations + 1)",
+  "raw_significance_rule": "one-sided p < alpha; matches the paper's cell-wise fine-tuning convention",
+  "multiple_comparison_correction": "Holm correction across all 36 cell-wise tests, reported separately",
+  "alpha": 0.05,
+  "resampling_unit": "student; all responses for a sampled student stay together",
+  "pairing": "within an evaluation set, every iteration uses the same sampled students for zero-shot and all six GEPA programs",
+  "inputs": {
+    "manual_original": {
+      "condition": "Manual/original",
+      "n_rows": 354,
+      "n_students": 131,
+      "prediction_files": {
+        "dspy_author_zero_shot": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/manual_original/dspy_author_zero_shot_predictions.jsonl",
+          "sha256": "65cade15da77de0d35f796bf81d829c32a1475cf123f9bce69ae9faa6376e54a"
+        },
+        "gepa_manual": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/manual_original/gepa_manual_predictions.jsonl",
+          "sha256": "fb60857e96753ba08b7d44be0a4c14fb760de55a8235037d138b998238557c68"
+        },
+        "gepa_gpt4o_context": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/manual_original/gepa_gpt4o_context_predictions.jsonl",
+          "sha256": "3f90989f1a1d2d49bfa538e0d0bc74cd2f47d8c3fac8653835b77dd79692830f"
+        },
+        "gepa_gpt4o_no_prompt": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/manual_original/gepa_gpt4o_no_prompt_predictions.jsonl",
+          "sha256": "02314c5dcffce8520adc40a304986c6226e6e4239d415c40c8f515f1907fc0e7"
+        },
+        "gepa_qwen3tts_parakeet": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/manual_original/gepa_qwen3tts_parakeet_predictions.jsonl",
+          "sha256": "bb1f09ff1ac03e9837783994227f6e178f634c225bd845c14e01dba0d8c7fbca"
+        },
+        "gepa_qwen3tts_qwen3asr": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/manual_original/gepa_qwen3tts_qwen3asr_predictions.jsonl",
+          "sha256": "3b48828c983181d85805ab5443f189ffe49fe4d2608bdc71f7b596f478b572d6"
+        },
+        "gepa_whisper": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_whisper_five_eval_luna_none_temp0_20260920T163341Z/manual_original/gepa_whisper_predictions.jsonl",
+          "sha256": "352f991a7235b50544a10ad68a4b66ca8c0fc84c2cf8cb6c09bdc8fcf17d1322"
+        }
+      }
+    },
+    "gpt4o_context": {
+      "condition": "GPT-4o context",
+      "n_rows": 341,
+      "n_students": 126,
+      "prediction_files": {
+        "dspy_author_zero_shot": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/gpt4o_context/dspy_author_zero_shot_predictions.jsonl",
+          "sha256": "a7bef542e9f5805e15e4ecc76aca23e6fcb766d267c8fdcbebeff533048e612e"
+        },
+        "gepa_manual": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/gpt4o_context/gepa_manual_predictions.jsonl",
+          "sha256": "17ba64ceaf6e6cfc900b912a3daf55346cfea45500402fe7760803d6736d8a8c"
+        },
+        "gepa_gpt4o_context": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/gpt4o_context/gepa_gpt4o_context_predictions.jsonl",
+          "sha256": "c8ddb6b63e8745c750a9a320251bdca3615606f664cb5a91f9f39789213446c4"
+        },
+        "gepa_gpt4o_no_prompt": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/gpt4o_context/gepa_gpt4o_no_prompt_predictions.jsonl",
+          "sha256": "d0a690c7c79971787644faebbf8da2c773a2afbabf6989d153e2bc97439518b7"
+        },
+        "gepa_qwen3tts_parakeet": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/gpt4o_context/gepa_qwen3tts_parakeet_predictions.jsonl",
+          "sha256": "3c76996efd18ff970c3be41389c58fdb633a3cc6b0e528fac202d24813063225"
+        },
+        "gepa_qwen3tts_qwen3asr": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/gpt4o_context/gepa_qwen3tts_qwen3asr_predictions.jsonl",
+          "sha256": "afc5d4fbaadca1dca43bf328a8e7491a3b8f8ff5f6324881e0974234f7b80b77"
+        },
+        "gepa_whisper": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_whisper_five_eval_luna_none_temp0_20260920T163341Z/gpt4o_context/gepa_whisper_predictions.jsonl",
+          "sha256": "28b23df03907dd0518e38105132eea2d0bf63ca8d8656147b47b26c8ffa22965"
+        }
+      }
+    },
+    "gpt4o_no_prompt": {
+      "condition": "GPT-4o no prompt",
+      "n_rows": 341,
+      "n_students": 126,
+      "prediction_files": {
+        "dspy_author_zero_shot": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/gpt4o_no_prompt/dspy_author_zero_shot_predictions.jsonl",
+          "sha256": "c8e3b957fe779dff7d946fc86166a915c90f7b64e56b12751ed3b6c165973226"
+        },
+        "gepa_manual": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/gpt4o_no_prompt/gepa_manual_predictions.jsonl",
+          "sha256": "b9f05bb87b7dca6d2513ee628135f3a5e7d69595c861ec943ea89cafcfe181a7"
+        },
+        "gepa_gpt4o_context": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/gpt4o_no_prompt/gepa_gpt4o_context_predictions.jsonl",
+          "sha256": "25965e21259ab073b2b05fe4a2071217c2ff8a6d218e9b5750aa102c086bd1a7"
+        },
+        "gepa_gpt4o_no_prompt": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/gpt4o_no_prompt/gepa_gpt4o_no_prompt_predictions.jsonl",
+          "sha256": "0a0c60d165516a5a470204849ba592e8c1551c42f5292f724f0db3db7b65a0be"
+        },
+        "gepa_qwen3tts_parakeet": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/gpt4o_no_prompt/gepa_qwen3tts_parakeet_predictions.jsonl",
+          "sha256": "533f05dfd43fcb118655468e121d3beb84cedf8489a778cdebb0bdb90a2ebcba"
+        },
+        "gepa_qwen3tts_qwen3asr": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/gpt4o_no_prompt/gepa_qwen3tts_qwen3asr_predictions.jsonl",
+          "sha256": "6c49b23e7d7eedcd4e628fd0eb45e1c3d7bad9e09330ebd5ba8538065426ae96"
+        },
+        "gepa_whisper": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_whisper_five_eval_luna_none_temp0_20260920T163341Z/gpt4o_no_prompt/gepa_whisper_predictions.jsonl",
+          "sha256": "37aa862fab5e242ab12d3c76c6c92cc7af91a5d0fd78080058fb4d72d3f47804"
+        }
+      }
+    },
+    "qwen3tts_parakeet": {
+      "condition": "Qwen3TTS to Parakeet",
+      "n_rows": 341,
+      "n_students": 126,
+      "prediction_files": {
+        "dspy_author_zero_shot": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/qwen3tts_parakeet/dspy_author_zero_shot_predictions.jsonl",
+          "sha256": "e53e806d207ab8026d1264cebd68ecdead5d2b071f8966d018aa614e21ea41fc"
+        },
+        "gepa_manual": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/qwen3tts_parakeet/gepa_manual_predictions.jsonl",
+          "sha256": "00498f75106bc8684bcc6b16d6bb147a36aff98cdb28625691e3de1b10a7fead"
+        },
+        "gepa_gpt4o_context": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/qwen3tts_parakeet/gepa_gpt4o_context_predictions.jsonl",
+          "sha256": "f5960998ef6136cb84c9c5cc3abc2d3be78e6c0214af8a3e426a519742663215"
+        },
+        "gepa_gpt4o_no_prompt": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/qwen3tts_parakeet/gepa_gpt4o_no_prompt_predictions.jsonl",
+          "sha256": "0e8a78091c43699180101e26f39443515bfc230b9cf9ae31f3f20f397671205c"
+        },
+        "gepa_qwen3tts_parakeet": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/qwen3tts_parakeet/gepa_qwen3tts_parakeet_predictions.jsonl",
+          "sha256": "a39b21343a49a33fddb4e04a921e5a0d187296542a57fcf30ff8fc6e9b8c4e59"
+        },
+        "gepa_qwen3tts_qwen3asr": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/qwen3tts_parakeet/gepa_qwen3tts_qwen3asr_predictions.jsonl",
+          "sha256": "6ac2ceeb4caf0f788baf0ea917fe5b9a6cef1f85631217a87d1dd49aeec98d6b"
+        },
+        "gepa_whisper": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_whisper_five_eval_luna_none_temp0_20260920T163341Z/qwen3tts_parakeet/gepa_whisper_predictions.jsonl",
+          "sha256": "bb6ccf10d5554a3369fc0f5b76c9812bda66ec0b967a3dcdc1835a9dcd7b0c32"
+        }
+      }
+    },
+    "qwen3tts_qwen3asr": {
+      "condition": "Qwen3TTS to Qwen3ASR",
+      "n_rows": 341,
+      "n_students": 126,
+      "prediction_files": {
+        "dspy_author_zero_shot": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/qwen3tts_qwen3asr/dspy_author_zero_shot_predictions.jsonl",
+          "sha256": "ef0dd6bc40245a64b38b1a7e3084130a01816d8e4d788ec9cb58c18ec2b633bd"
+        },
+        "gepa_manual": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/qwen3tts_qwen3asr/gepa_manual_predictions.jsonl",
+          "sha256": "602b85798a59b523ec0f607ead0b1503b00b67e5b493e671f10431c9b4810ff7"
+        },
+        "gepa_gpt4o_context": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/qwen3tts_qwen3asr/gepa_gpt4o_context_predictions.jsonl",
+          "sha256": "ebe20864ab30c8f8ee43f3be205d2b7b72e228d81a63cd832f477884addeeb14"
+        },
+        "gepa_gpt4o_no_prompt": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/qwen3tts_qwen3asr/gepa_gpt4o_no_prompt_predictions.jsonl",
+          "sha256": "d0db9f2dd66cc0f969e77dae1496f0aa7bbfd9fc4c02e71edcb6bd710e78543c"
+        },
+        "gepa_qwen3tts_parakeet": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/qwen3tts_qwen3asr/gepa_qwen3tts_parakeet_predictions.jsonl",
+          "sha256": "7e794222607960507503273f65694695fb286081786e7a013fdeac25a451d5db"
+        },
+        "gepa_qwen3tts_qwen3asr": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/qwen3tts_qwen3asr/gepa_qwen3tts_qwen3asr_predictions.jsonl",
+          "sha256": "c1ec22d48af29ea4e50bdd4ee46758848e7edaf087e0785fba1d534772d786b4"
+        },
+        "gepa_whisper": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_whisper_five_eval_luna_none_temp0_20260920T163341Z/qwen3tts_qwen3asr/gepa_whisper_predictions.jsonl",
+          "sha256": "016bd5f8ae3712d9bc86b54c17401ebe69b9fde25e722bc2d2c6baa061c0127a"
+        }
+      }
+    },
+    "whisper": {
+      "condition": "Whisper large-v3",
+      "n_rows": 340,
+      "n_students": 126,
+      "prediction_files": {
+        "dspy_author_zero_shot": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_manual_author_whisper_eval_luna_none_temp0_20260920T165331Z/whisper/dspy_author_zero_shot_predictions.jsonl",
+          "sha256": "9a8cf7b29cc921cd8c9217fb32b430e94fe3f01b803ba03962397b9049326e8c"
+        },
+        "gepa_manual": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_manual_author_whisper_eval_luna_none_temp0_20260920T165331Z/whisper/gepa_manual_predictions.jsonl",
+          "sha256": "321f074cd7ca4d3961ad2e5fc86f4ababd7ee6a07be79c5c2afeeb48be450860"
+        },
+        "gepa_gpt4o_context": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_five_prompts_whisper_eval_luna_none_temp0_20260920T164022Z/whisper/gepa_gpt4o_context_predictions.jsonl",
+          "sha256": "b4e010f9bfc5913e04c91b0a3ceb27143f95d7777373d8c0eb117fa011c5066d"
+        },
+        "gepa_gpt4o_no_prompt": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_five_prompts_whisper_eval_luna_none_temp0_20260920T164022Z/whisper/gepa_gpt4o_no_prompt_predictions.jsonl",
+          "sha256": "c4f11ad514b8abcf89f63d8c89107f5d77da038b332df752d0b947cc8ce60655"
+        },
+        "gepa_qwen3tts_parakeet": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_five_prompts_whisper_eval_luna_none_temp0_20260920T164022Z/whisper/gepa_qwen3tts_parakeet_predictions.jsonl",
+          "sha256": "7090cf879094f46d2574b615e5ddf05c7df22979e5640e28e2eec9ba926e1f5e"
+        },
+        "gepa_qwen3tts_qwen3asr": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_five_prompts_whisper_eval_luna_none_temp0_20260920T164022Z/whisper/gepa_qwen3tts_qwen3asr_predictions.jsonl",
+          "sha256": "19bea1b7f3ad3fdc8b06f316fb6bb347b09abffff42b05f79bdb0bf31293becb"
+        },
+        "gepa_whisper": {
+          "path": "outputs/prompt_evaluation/dspy_gepa_five_prompts_whisper_eval_luna_none_temp0_20260920T164022Z/whisper/gepa_whisper_predictions.jsonl",
+          "sha256": "dd55d68461115c2a70a76111cf53bf857ded85aab1db73fcc0c96f35c345cffc"
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "dataset": "manual_original",
+      "condition": "Manual/original",
+      "program": "gepa_manual",
+      "program_label": "Manual",
+      "n_rows": 354,
+      "n_students": 131,
+      "zero_shot_qwk": 0.841475139940731,
+      "gepa_qwk": 0.8697896534955923,
+      "delta_qwk": 0.028314513554861365,
+      "ci_95_low": 0.000913116672188874,
+      "ci_95_high": 0.05798936138625224,
+      "p_value_one_sided": 0.022097790220977902,
+      "significant_raw": true,
+      "p_value_holm_36": 0.7292270772922708,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "manual_original",
+      "condition": "Manual/original",
+      "program": "gepa_gpt4o_context",
+      "program_label": "GPT-4o context",
+      "n_rows": 354,
+      "n_students": 131,
+      "zero_shot_qwk": 0.841475139940731,
+      "gepa_qwk": 0.8813357530082184,
+      "delta_qwk": 0.03986061306748745,
+      "ci_95_low": 0.00345069230125363,
+      "ci_95_high": 0.07930647852333154,
+      "p_value_one_sided": 0.015498450154984501,
+      "significant_raw": true,
+      "p_value_holm_36": 0.5424457554244575,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "manual_original",
+      "condition": "Manual/original",
+      "program": "gepa_gpt4o_no_prompt",
+      "program_label": "GPT-4o no prompt",
+      "n_rows": 354,
+      "n_students": 131,
+      "zero_shot_qwk": 0.841475139940731,
+      "gepa_qwk": 0.8515878838696154,
+      "delta_qwk": 0.010112743928884393,
+      "ci_95_low": -0.04052892266674147,
+      "ci_95_high": 0.0601643736870771,
+      "p_value_one_sided": 0.3321667833216678,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "manual_original",
+      "condition": "Manual/original",
+      "program": "gepa_qwen3tts_parakeet",
+      "program_label": "Parakeet",
+      "n_rows": 354,
+      "n_students": 131,
+      "zero_shot_qwk": 0.841475139940731,
+      "gepa_qwk": 0.833592478756102,
+      "delta_qwk": -0.007882661184628992,
+      "ci_95_low": -0.05247136517599252,
+      "ci_95_high": 0.03358248895335766,
+      "p_value_one_sided": 0.6312368763123688,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "manual_original",
+      "condition": "Manual/original",
+      "program": "gepa_qwen3tts_qwen3asr",
+      "program_label": "Qwen3ASR",
+      "n_rows": 354,
+      "n_students": 131,
+      "zero_shot_qwk": 0.841475139940731,
+      "gepa_qwk": 0.8342133917176944,
+      "delta_qwk": -0.0072617482230366015,
+      "ci_95_low": -0.05483758833817673,
+      "ci_95_high": 0.03776115053174972,
+      "p_value_one_sided": 0.6057394260573943,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "manual_original",
+      "condition": "Manual/original",
+      "program": "gepa_whisper",
+      "program_label": "Whisper",
+      "n_rows": 354,
+      "n_students": 131,
+      "zero_shot_qwk": 0.841475139940731,
+      "gepa_qwk": 0.8322683092368963,
+      "delta_qwk": -0.009206830703834656,
+      "ci_95_low": -0.041851353933686386,
+      "ci_95_high": 0.021313961971515676,
+      "p_value_one_sided": 0.7153284671532847,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "gpt4o_context",
+      "condition": "GPT-4o context",
+      "program": "gepa_manual",
+      "program_label": "Manual",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6957089958614682,
+      "gepa_qwk": 0.7338339591155612,
+      "delta_qwk": 0.03812496325409298,
+      "ci_95_low": 0.002786320923042083,
+      "ci_95_high": 0.07435168577705867,
+      "p_value_one_sided": 0.0184981501849815,
+      "significant_raw": true,
+      "p_value_holm_36": 0.628937106289371,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "gpt4o_context",
+      "condition": "GPT-4o context",
+      "program": "gepa_gpt4o_context",
+      "program_label": "GPT-4o context",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6957089958614682,
+      "gepa_qwk": 0.7028142589118198,
+      "delta_qwk": 0.00710526305035164,
+      "ci_95_low": -0.04189372217140582,
+      "ci_95_high": 0.056414398940220906,
+      "p_value_one_sided": 0.36696330366963303,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "gpt4o_context",
+      "condition": "GPT-4o context",
+      "program": "gepa_gpt4o_no_prompt",
+      "program_label": "GPT-4o no prompt",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6957089958614682,
+      "gepa_qwk": 0.7070319984671393,
+      "delta_qwk": 0.011323002605671095,
+      "ci_95_low": -0.04269549990561321,
+      "ci_95_high": 0.06677999742244915,
+      "p_value_one_sided": 0.3213678632136786,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "gpt4o_context",
+      "condition": "GPT-4o context",
+      "program": "gepa_qwen3tts_parakeet",
+      "program_label": "Parakeet",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6957089958614682,
+      "gepa_qwk": 0.7064095071108514,
+      "delta_qwk": 0.010700511249383204,
+      "ci_95_low": -0.02738643552737203,
+      "ci_95_high": 0.05066030843479079,
+      "p_value_one_sided": 0.27717228277172284,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "gpt4o_context",
+      "condition": "GPT-4o context",
+      "program": "gepa_qwen3tts_qwen3asr",
+      "program_label": "Qwen3ASR",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6957089958614682,
+      "gepa_qwk": 0.6979552093476145,
+      "delta_qwk": 0.002246213486146287,
+      "ci_95_low": -0.04878181199982405,
+      "ci_95_high": 0.05185939862819603,
+      "p_value_one_sided": 0.44615538446155384,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "gpt4o_context",
+      "condition": "GPT-4o context",
+      "program": "gepa_whisper",
+      "program_label": "Whisper",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6957089958614682,
+      "gepa_qwk": 0.7183255399688265,
+      "delta_qwk": 0.02261654410735836,
+      "ci_95_low": -0.04174529891080636,
+      "ci_95_high": 0.0879268331256434,
+      "p_value_one_sided": 0.24227577242275772,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "condition": "GPT-4o no prompt",
+      "program": "gepa_manual",
+      "program_label": "Manual",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6730849727919632,
+      "gepa_qwk": 0.7157680569684639,
+      "delta_qwk": 0.042683084176500685,
+      "ci_95_low": 0.01461198114551702,
+      "ci_95_high": 0.07073659353017463,
+      "p_value_one_sided": 0.0026997300269973002,
+      "significant_raw": true,
+      "p_value_holm_36": 0.09719028097190281,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "condition": "GPT-4o no prompt",
+      "program": "gepa_gpt4o_context",
+      "program_label": "GPT-4o context",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6730849727919632,
+      "gepa_qwk": 0.6569978245105149,
+      "delta_qwk": -0.016087148281448305,
+      "ci_95_low": -0.06498029988785295,
+      "ci_95_high": 0.03165880005869938,
+      "p_value_one_sided": 0.7366263373662634,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "condition": "GPT-4o no prompt",
+      "program": "gepa_gpt4o_no_prompt",
+      "program_label": "GPT-4o no prompt",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6730849727919632,
+      "gepa_qwk": 0.7060594655626646,
+      "delta_qwk": 0.032974492770701413,
+      "ci_95_low": -0.01354148447312576,
+      "ci_95_high": 0.08285516961448335,
+      "p_value_one_sided": 0.08559144085591441,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "condition": "GPT-4o no prompt",
+      "program": "gepa_qwen3tts_parakeet",
+      "program_label": "Parakeet",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6730849727919632,
+      "gepa_qwk": 0.6539098436062558,
+      "delta_qwk": -0.019175129185707407,
+      "ci_95_low": -0.05937622077085926,
+      "ci_95_high": 0.022178458913656073,
+      "p_value_one_sided": 0.8129187081291871,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "condition": "GPT-4o no prompt",
+      "program": "gepa_qwen3tts_qwen3asr",
+      "program_label": "Qwen3ASR",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6730849727919632,
+      "gepa_qwk": 0.6802567006417516,
+      "delta_qwk": 0.007171727849788367,
+      "ci_95_low": -0.029972600978780756,
+      "ci_95_high": 0.044776793443649904,
+      "p_value_one_sided": 0.35496450354964504,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "gpt4o_no_prompt",
+      "condition": "GPT-4o no prompt",
+      "program": "gepa_whisper",
+      "program_label": "Whisper",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6730849727919632,
+      "gepa_qwk": 0.6872151074451921,
+      "delta_qwk": 0.014130134653228876,
+      "ci_95_low": -0.045268757427892235,
+      "ci_95_high": 0.07368054530026764,
+      "p_value_one_sided": 0.33256674332566744,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "condition": "Qwen3TTS to Parakeet",
+      "program": "gepa_manual",
+      "program_label": "Manual",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6875522138680034,
+      "gepa_qwk": 0.7002663388649867,
+      "delta_qwk": 0.012714124996983323,
+      "ci_95_low": -0.025552833511735703,
+      "ci_95_high": 0.047787580551105574,
+      "p_value_one_sided": 0.24477552244775522,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "condition": "Qwen3TTS to Parakeet",
+      "program": "gepa_gpt4o_context",
+      "program_label": "GPT-4o context",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6875522138680034,
+      "gepa_qwk": 0.6917795509370941,
+      "delta_qwk": 0.004227337069090731,
+      "ci_95_low": -0.0441956311908211,
+      "ci_95_high": 0.05072613200189414,
+      "p_value_one_sided": 0.41755824417558246,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "condition": "Qwen3TTS to Parakeet",
+      "program": "gepa_gpt4o_no_prompt",
+      "program_label": "GPT-4o no prompt",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6875522138680034,
+      "gepa_qwk": 0.6943850786866137,
+      "delta_qwk": 0.00683286481861034,
+      "ci_95_low": -0.038865550650441345,
+      "ci_95_high": 0.05087294867035532,
+      "p_value_one_sided": 0.37096290370962903,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "condition": "Qwen3TTS to Parakeet",
+      "program": "gepa_qwen3tts_parakeet",
+      "program_label": "Parakeet",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6875522138680034,
+      "gepa_qwk": 0.7194630872483222,
+      "delta_qwk": 0.03191087338031884,
+      "ci_95_low": -0.005798686334385039,
+      "ci_95_high": 0.07233163136208132,
+      "p_value_one_sided": 0.04839516048395161,
+      "significant_raw": true,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "condition": "Qwen3TTS to Parakeet",
+      "program": "gepa_qwen3tts_qwen3asr",
+      "program_label": "Qwen3ASR",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6875522138680034,
+      "gepa_qwk": 0.7111777944486122,
+      "delta_qwk": 0.023625580580608818,
+      "ci_95_low": -0.015270367109626433,
+      "ci_95_high": 0.06321025661363638,
+      "p_value_one_sided": 0.11758824117588242,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "qwen3tts_parakeet",
+      "condition": "Qwen3TTS to Parakeet",
+      "program": "gepa_whisper",
+      "program_label": "Whisper",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6875522138680034,
+      "gepa_qwk": 0.7023285084959093,
+      "delta_qwk": 0.014776294627905973,
+      "ci_95_low": -0.017605161434838045,
+      "ci_95_high": 0.04869981426574833,
+      "p_value_one_sided": 0.1847815218478152,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "condition": "Qwen3TTS to Qwen3ASR",
+      "program": "gepa_manual",
+      "program_label": "Manual",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.672340425531915,
+      "gepa_qwk": 0.682907023954527,
+      "delta_qwk": 0.010566598422611984,
+      "ci_95_low": -0.03611265869430173,
+      "ci_95_high": 0.054232930164985024,
+      "p_value_one_sided": 0.3094690530946905,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "condition": "Qwen3TTS to Qwen3ASR",
+      "program": "gepa_gpt4o_context",
+      "program_label": "GPT-4o context",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.672340425531915,
+      "gepa_qwk": 0.667531985907658,
+      "delta_qwk": -0.004808439624256922,
+      "ci_95_low": -0.05876472298604793,
+      "ci_95_high": 0.04807429692361009,
+      "p_value_one_sided": 0.5516448355164484,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "condition": "Qwen3TTS to Qwen3ASR",
+      "program": "gepa_gpt4o_no_prompt",
+      "program_label": "GPT-4o no prompt",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.672340425531915,
+      "gepa_qwk": 0.6603915662650602,
+      "delta_qwk": -0.011948859266854739,
+      "ci_95_low": -0.060861435318723726,
+      "ci_95_high": 0.038332623327417874,
+      "p_value_one_sided": 0.6788321167883211,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "condition": "Qwen3TTS to Qwen3ASR",
+      "program": "gepa_qwen3tts_parakeet",
+      "program_label": "Parakeet",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.672340425531915,
+      "gepa_qwk": 0.69497035762096,
+      "delta_qwk": 0.02262993208904507,
+      "ci_95_low": -0.017461172109882808,
+      "ci_95_high": 0.06301932521214103,
+      "p_value_one_sided": 0.1332866713328667,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "condition": "Qwen3TTS to Qwen3ASR",
+      "program": "gepa_qwen3tts_qwen3asr",
+      "program_label": "Qwen3ASR",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.672340425531915,
+      "gepa_qwk": 0.6792452830188679,
+      "delta_qwk": 0.006904857486952909,
+      "ci_95_low": -0.0379174717961189,
+      "ci_95_high": 0.05027777964797407,
+      "p_value_one_sided": 0.36426357364263573,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "qwen3tts_qwen3asr",
+      "condition": "Qwen3TTS to Qwen3ASR",
+      "program": "gepa_whisper",
+      "program_label": "Whisper",
+      "n_rows": 341,
+      "n_students": 126,
+      "zero_shot_qwk": 0.672340425531915,
+      "gepa_qwk": 0.7016184180533395,
+      "delta_qwk": 0.02927799252142449,
+      "ci_95_low": -0.04885708149755154,
+      "ci_95_high": 0.1089641705455479,
+      "p_value_one_sided": 0.2333766623337666,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "whisper",
+      "condition": "Whisper large-v3",
+      "program": "gepa_manual",
+      "program_label": "Manual",
+      "n_rows": 340,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6799335502180384,
+      "gepa_qwk": 0.7027346831448857,
+      "delta_qwk": 0.02280113292684738,
+      "ci_95_low": -0.02092181603203584,
+      "ci_95_high": 0.06427615869931601,
+      "p_value_one_sided": 0.1421857814218578,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "whisper",
+      "condition": "Whisper large-v3",
+      "program": "gepa_gpt4o_context",
+      "program_label": "GPT-4o context",
+      "n_rows": 340,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6799335502180384,
+      "gepa_qwk": 0.688999273079719,
+      "delta_qwk": 0.009065722861680614,
+      "ci_95_low": -0.044587087833970265,
+      "ci_95_high": 0.0623407865198287,
+      "p_value_one_sided": 0.3581641835816418,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "whisper",
+      "condition": "Whisper large-v3",
+      "program": "gepa_gpt4o_no_prompt",
+      "program_label": "GPT-4o no prompt",
+      "n_rows": 340,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6799335502180384,
+      "gepa_qwk": 0.6919359710057384,
+      "delta_qwk": 0.012002420787700085,
+      "ci_95_low": -0.04299780394558452,
+      "ci_95_high": 0.06676383465811031,
+      "p_value_one_sided": 0.3264673532646735,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "whisper",
+      "condition": "Whisper large-v3",
+      "program": "gepa_qwen3tts_parakeet",
+      "program_label": "Parakeet",
+      "n_rows": 340,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6799335502180384,
+      "gepa_qwk": 0.6963728668420087,
+      "delta_qwk": 0.016439316623970357,
+      "ci_95_low": -0.027443639848313432,
+      "ci_95_high": 0.0610188641418708,
+      "p_value_one_sided": 0.22567743225677434,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "whisper",
+      "condition": "Whisper large-v3",
+      "program": "gepa_qwen3tts_qwen3asr",
+      "program_label": "Qwen3ASR",
+      "n_rows": 340,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6799335502180384,
+      "gepa_qwk": 0.6781609195402298,
+      "delta_qwk": -0.0017726306778085288,
+      "ci_95_low": -0.051506805969098984,
+      "ci_95_high": 0.04565593339227659,
+      "p_value_one_sided": 0.5244475552444755,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    },
+    {
+      "dataset": "whisper",
+      "condition": "Whisper large-v3",
+      "program": "gepa_whisper",
+      "program_label": "Whisper",
+      "n_rows": 340,
+      "n_students": 126,
+      "zero_shot_qwk": 0.6799335502180384,
+      "gepa_qwk": 0.7069183324663744,
+      "delta_qwk": 0.026984782248336003,
+      "ci_95_low": -0.0524144312611407,
+      "ci_95_high": 0.10567487003246523,
+      "p_value_one_sided": 0.2595740425957404,
+      "significant_raw": false,
+      "p_value_holm_36": 1.0,
+      "significant_holm_36": false
+    }
+  ]
+}

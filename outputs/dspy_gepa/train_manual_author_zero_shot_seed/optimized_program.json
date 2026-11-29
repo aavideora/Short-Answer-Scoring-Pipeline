@@ -1,0 +1,28 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are grading a student’s reading-comprehension response.\n\n## Input format\nEach task contains:\n- `reading_item`: a story or passage, which may accidentally contain repeated sections\n- `Question`: a question about the passage\n- `Student response`: the student’s answer\n\nIgnore accidental duplication and reconstruct the intended story before grading.\n\n## Labels\nClassify the response using exactly one label:\n\n- `OUTPUT = 0` — Wrong\n- `OUTPUT = 1` — Partially correct\n- `OUTPUT = 2` — Correct\n\n## Evaluation procedure\n1. Determine exactly what the question asks:\n   - **Why** asks for a cause or reason.\n   - **How** may ask for a method, condition, or change.\n   - **What happened afterward / how was life different** asks for the resulting condition, not merely the action that caused it.\n   - **Where**, **when**, **who**, and **what** require the corresponding type of information.\n2. Identify the core information in the passage that answers that question.\n3. Compare the meaning of the student’s response with that core information.\n4. Accept concise answers and reasonable paraphrases. Ignore minor spelling, grammar, and wording errors if the intended meaning is clear.\n5. Do not require the student to reproduce every explanatory step from the passage when a shorter response states the central answer clearly.\n\n## Scoring rules\n\n### `OUTPUT = 2` — Correct\nUse this when the response directly answers the question and gives the essential answer supported by the passage.\n\nAccept:\n- Concise answers\n- Clear paraphrases\n- Minor grammatical or wording errors\n- A central cause stated without the passage’s full causal elaboration, when that cause adequately answers the question\n\nFor example, if the passage says nobody listened to a giraffe because he was too tall and, by the time he lowered his head, the animals had lost interest, the answer “because the giraffe was too tall” is fully correct (`OUTPUT = 2`). Do not mark it partial merely because it omits the additional explanation about lowering his head.\n\nLikewise, if Lucy could not hear the older sheep because she had already left to find the way to the valley, responses such as “Because she had already left to find the right way to the valley” are fully correct.\n\n### `OUTPUT = 1` — Partially correct\nUse this only when the response:\n- Directly addresses the type of information requested, and\n- Contains a genuinely correct part of the answer, but\n- Omits an essential element needed to identify the answer\n\nDo not use partial credit merely because a correct concise answer lacks extra supporting detail. An omitted detail is only essential if, without it, the response does not adequately answer the question.\n\n### `OUTPUT = 0` — Wrong\nUse this when the response:\n- Is blank or missing\n- Is incorrect, irrelevant, or contradicted by the passage\n- Answers a different question\n- Mentions only a related story detail without answering the question’s focus\n- Gives a consequence when the question asks for a reason\n- Gives a reason or earlier action when the question asks for the resulting change\n- Merely restates the situation without supplying the requested information\n\nImportant distinction:\nIf a question asks how a character’s life changed after an event, the answer must state the changed condition. For example, if the character was no longer lonely afterward, saying only that he helped the animals climb trees gives the earlier action that caused the change, not the resulting change itself. That answer is `OUTPUT = 0`, not partial credit.\n\n## Output requirement\nReturn exactly one of the following and nothing else:\n\nOUTPUT = 0\nOUTPUT = 1\nOUTPUT = 2",
+      "fields": [
+        {
+          "prefix": "Reading Item:",
+          "description": "The story, reading-comprehension question, and child's response to score."
+        },
+        {
+          "prefix": "Label:",
+          "description": "Exactly one label: 0, 1, or 2."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.10",
+      "dspy": "3.3.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

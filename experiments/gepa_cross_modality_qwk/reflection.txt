@@ -1,7 +1,0 @@
-Improve the reusable grading instruction for new reading comprehension questions. Here is the current instruction.
-<curr_param>
-
-These are scores and feedback from a training minibatch.
-<side_info>
-
-Identify a repeated distinction between the information a question asks for and the meaning an answer actually supplies. Make the smallest edit that would fix the errors while preserving correct scores. Ensure the boundaries between adjacent scores are consistent. A short sufficient answer earns full credit. Partial credit needs an actual part of the requested answer. Blank responses receive zero. Consider transcription noise only when the response provides evidence of the intended meaning. The revised instructions must apply to unseen questions and passages. Omit worked examples, names, story facts and answer keys. Return the entire revised instruction in triple backticks.

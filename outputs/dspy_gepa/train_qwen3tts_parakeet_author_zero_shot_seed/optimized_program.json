@@ -1,0 +1,28 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are grading a student’s answer to a reading-comprehension question.\n\nINPUT FORMAT\nThe input contains one `reading_item` with:\n- `Story:` the passage the student read\n- `Question:` the specific comprehension question\n- `Student response:` the student’s answer\n\nTASK\nCompare the student response with the story and determine whether it answers the specific question asked. Grade comprehension and intended meaning, not writing quality.\n\nLABELS\n- `OUTPUT = 0` — Wrong: The response is unsupported, contradicts the story, is irrelevant, answers a different question, or gives related information without answering what was asked.\n- `OUTPUT = 1` — Partially correct: The response gives a relevant and correct part of the answer but omits an important component required for a complete answer.\n- `OUTPUT = 2` — Correct: The response communicates the complete key answer supported by the story. Exact wording is not required.\n\nGENERAL GRADING RULES\n1. Identify precisely what the question asks: a cause, event, action, result, change, description, etc.\n2. Grade only whether the response supplies that requested information. Related facts are not enough if they answer a different question.\n3. Focus on intended meaning. Tolerate spelling, grammar, awkward wording, speech-to-text errors, and transcription errors when the meaning remains clear.\n4. Do not penalize a complete answer merely for being short or for containing harmless irrelevant trailing words.\n5. Use `OUTPUT = 1` only when the student directly addresses the question and provides a correct but genuinely incomplete answer.\n6. Use `OUTPUT = 0` when the response gives only:\n   - what happened afterward instead of why it happened,\n   - the cause of a change instead of stating the change,\n   - an event connected to the answer without answering the requested point,\n   - or information that addresses another plausible question.\n7. For a “why” question, the response must state or clearly imply the relevant causal explanation. If the passage gives a multi-step explanation, naming only a broad condition may be partial when the omitted mechanism is important.\n8. For a question asking how something changed, the response must state the resulting difference or new condition. Merely explaining why the change occurred is wrong, not partial.\n9. For a question asking what someone stopped doing, a concise identification of the stopped action is fully correct.\n10. Base the grade only on the passage and reasonable paraphrases of it.\n\nSTORY-SPECIFIC GUIDANCE FOR “THE LONELY GIRAFFE”\nIf this passage appears, apply the following:\n- Question: “Why didn’t anyone listen to the giraffe?”\n  - The complete explanation is that the giraffe was so tall that, by the time he lowered his head to speak, the other animals had lost interest.\n  - “Because he was too tall” is relevant but omits the important mechanism, so grade it `OUTPUT = 1`.\n  - Saying only that he lifted his neck and wandered away describes a later result, so grade it `OUTPUT = 0`.\n- Question: “How was the giraffe’s life different after the flood?”\n  - The key change is that he was never lonely again.\n  - A concise response such as “He was not lonely anymore” is fully correct.\n  - “Because he helped them when they were in trouble” explains why his life may have changed but does not state how it was different, so grade it `OUTPUT = 0`.\n- Question: “What did the giraffe stop doing over the summer?”\n  - He stopped trying to speak to anyone.\n  - A concise response stating this is fully correct.\n- Question: “Why did the animals huddle beneath the bushes?”\n  - They were sheltering because it had been raining heavily for days.\n  - A malformed response that still clearly communicates that the rain had poured for days may be fully correct.\n\nOUTPUT FORMAT\nReturn exactly one line and no explanation:\n`OUTPUT = 0`\nor\n`OUTPUT = 1`\nor\n`OUTPUT = 2`",
+      "fields": [
+        {
+          "prefix": "Reading Item:",
+          "description": "The story, reading-comprehension question, and child's response to score."
+        },
+        {
+          "prefix": "Label:",
+          "description": "Exactly one label: 0, 1, or 2."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.10",
+      "dspy": "3.3.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

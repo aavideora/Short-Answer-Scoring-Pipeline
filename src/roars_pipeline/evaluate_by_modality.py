@@ -1,18 +1,11 @@
 #!/usr/bin/env python3
-"""
-Evaluate LLM-as-a-judge outputs after filtering by modality with per-class metrics.
+"""Shared metrics and modality-based evaluation helpers.
 
-Modalities are discovered from the data rather than assumed -- by default
-(the ROARS dataset) that's `written`/`spoken`, written to their canonical
-paths:
-- outputs/eval/ROARS_llm_judge_metrics_detailed_written.csv
-- outputs/eval/ROARS_llm_judge_metrics_detailed_spoken.csv
-
-Any other modality value present in --input (e.g. the celerai dataset's
-ASR/transcript-source names) gets its own CSV in --output-dir, named after
-the modality. A modality/run/task combination with no scoreable rows (e.g.
-celerai's blank 2class_human_groundtruth) is skipped with a note instead of
-raising.
+The DSPy-GEPA optimization, evaluation and significance scripts import
+``cohen_kappa`` from this module. When this file is invoked directly, modality
+values are discovered from the supplied data and written to separate metric
+CSVs. A modality/run/task combination with no scoreable rows is skipped with a
+note instead of raising.
 """
 
 from __future__ import annotations
@@ -42,12 +35,10 @@ def slugify(modality: str) -> str:
 
 def output_path_for_modality(modality: str, output_dir: Path, use_canonical: bool, dataset_name: str) -> Path:
     # Canonical ROARS paths are only reused for the default (unmodified) input/output
-    # -- otherwise a custom run (e.g. the celerai-merged dataset) would silently
-    # overwrite the checked-in ROARS reproducibility files for `written`/`spoken`.
+    # so a custom run cannot silently overwrite the standard reproducibility files.
     if use_canonical and modality in CANONICAL_OUTPUT_FILES:
         return CANONICAL_OUTPUT_FILES[modality]
-    # The `<dataset>_llm_judge_metrics_detailed_<condition>.csv` naming (dataset prefix
-    # included) matches what export_workbook.py's discover_metric_files() regex expects.
+    # Keep the historical `<dataset>_llm_judge_metrics_detailed_<condition>.csv` naming.
     return output_dir / f"{dataset_name}_llm_judge_metrics_detailed_{slugify(modality)}.csv"
 
 
