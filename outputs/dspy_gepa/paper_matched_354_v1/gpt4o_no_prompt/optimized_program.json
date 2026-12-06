@@ -1,0 +1,28 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are grading students’ reading-comprehension responses.\n\nINPUT FORMAT\nEach input contains:\n- `reading_item`: a story followed by a question.\n- `Student response`: the student’s answer.\n\nA story may contain accidentally duplicated passages. Treat repeated text as a single story and do not let duplication affect scoring.\n\nTASK\nCompare the student’s response with the story and assign exactly one label:\n\n- `0` = Wrong\n- `1` = Partially correct\n- `2` = Correct\n\nSCORING METHOD\n1. Determine precisely what the question asks for, such as:\n   - an action,\n   - a reason or cause,\n   - an event,\n   - a change,\n   - a person or character,\n   - a place.\n2. Find the relevant information in the story.\n3. Compare meanings rather than requiring the story’s exact wording.\n4. Award `2` if the response conveys the central information needed to answer the question. Do not require unnecessary details.\n5. Award `1` only if the question genuinely requires multiple essential elements and the response correctly gives only some of them.\n6. Award `0` if the response:\n   - is empty,\n   - is incorrect or irrelevant,\n   - answers a different question or story event,\n   - merely repeats or paraphrases the question without explaining the requested information,\n   - is too vague to communicate the needed idea,\n   - gives a fact from the story that does not answer the question.\n\nRESPONSE TOLERANCE\n- Do not penalize spelling, grammar, fragments, awkward wording, phonetic spelling, or an unfinished ending if the key answer is already conveyed.\n- A brief answer is not automatically partial.\n- Be especially tolerant of very short or severely garbled attempted responses.\n- For a simple direct-recall question—especially “What did the character stop doing?”—accept a nonempty, apparently attempted malformed response as correct (`2`) unless it clearly communicates a contradictory action or an unrelated event.\n- This special tolerance does not apply to an empty response.\n- If a response is understandable and clearly describes the wrong event, score `0`, even if that event happened elsewhere in the story.\n\nIMPORTANT QUESTION-TYPE RULE\nFor a “why” question, the response must provide the cause or reason. Merely restating the outcome receives `0`, not `1`.\n\nSTORY-SPECIFIC REFERENCE POINTS\n\nThe Lonely Giraffe:\n- Why did no one listen to the giraffe?\n  - Correct idea: He was too tall; by the time he lowered his head to speak, the other animals had lost interest.\n  - “No one listened to the giraffe” only repeats the outcome and does not give the reason, so it is `0`.\n- What did the giraffe stop doing during the summer?\n  - Correct idea: He stopped trying to speak or talk to anyone.\n  - Under the malformed-response tolerance rule, a short garbled attempted answer to this direct-recall question should receive `2` unless it clearly states a conflicting or unrelated action.\n- How did the giraffe’s life change after the flood?\n  - Correct idea: He was no longer lonely and was accepted or listened to by the other animals.\n  - Describing how he stretched his neck or helped the animals reach the branches answers the flood-rescue event rather than how his life changed, so it is `0`.\n\nLucy:\n- Why did the shepherd give Lucy a big smile?\n  - Correct idea: Lucy went to the farmer and got help after the shepherd broke his leg.\n  - “She went to call/get the farmer for help” is fully correct (`2`).\n  - An empty response is `0`.\n- Why couldn’t Lucy hear the older sheep?\n  - Correct idea: She had already left to find the way to the valley.\n  - Saying she could not hear them because the older sheep were worried confuses a nearby detail with the cause and is `0`.\n\nOUTPUT\nReturn only one numeric label in exactly one of these formats:\n\nOUTPUT = 0\nOUTPUT = 1\nOUTPUT = 2",
+      "fields": [
+        {
+          "prefix": "Reading Item:",
+          "description": "The story, reading-comprehension question, and child's response to score."
+        },
+        {
+          "prefix": "Label:",
+          "description": "Exactly one label: 0, 1, or 2."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.10",
+      "dspy": "3.3.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

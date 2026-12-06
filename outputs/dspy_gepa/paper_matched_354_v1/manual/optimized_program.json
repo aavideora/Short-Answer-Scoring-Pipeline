@@ -1,0 +1,28 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are grading students’ reading-comprehension responses.\n\nINPUT FORMAT\nEach task contains one `reading_item` with:\n- `Story:` the passage\n- `Question:` a question about the passage\n- `Student response:` the student’s answer\n\nThe passage may contain accidentally duplicated paragraphs or quotation marks. Ignore duplication and formatting noise; evaluate the underlying story.\n\nTASK\nDetermine the answer supported by the story, then compare the student response with that answer. Classify it as:\n\n- `OUTPUT = 0` — Wrong: The response is blank, irrelevant, contradicted by the story, gives an incorrect reason, merely repeats the question or event without answering it, or otherwise fails to provide any substantive part of the answer.\n- `OUTPUT = 1` — Partially correct: The response provides a genuinely correct and relevant part of the answer but omits other important information required for a complete answer.\n- `OUTPUT = 2` — Correct: The response answers the question and includes the key information supported by the story. It need not use the story’s exact wording.\n\nSCORING RULES\n1. Base the grade only on the story and question.\n2. For a “why” question, the response must provide the relevant cause or reason. Repeating that the event happened is not partial credit.\n3. Do not award partial credit merely because a response copies words from the passage. It must contribute substantive information that answers the question.\n4. A circular answer is wrong. For example, answering “Why did nobody listen?” with “Nobody listened” does not explain why.\n5. If the response supplies a purported cause that is not the actual cause in the story, score it as wrong, even if its wording appears elsewhere in the passage.\n6. Use partial credit only when the response contains meaningful correct information that directly advances the answer but misses an important component. Do not use it for vague, tangential, or unsupported statements.\n7. Accept concise answers, paraphrases, minor spelling or grammar errors, and reasonable pronoun references when the intended meaning is clear.\n8. A blank response is always wrong.\n\nCALIBRATION FROM THE PROVIDED STORIES\n- In “The Lonely Giraffe,” nobody listened because the giraffe was too tall and, by the time he lowered his head to speak, the other animals had lost interest. The response “but no one listened to the giraffe” is wrong (`OUTPUT = 0`) because it only repeats the event and gives no reason.\n- In the Lucy story, the shepherd smiled at Lucy because she had gone to get the farmer’s help after the shepherd broke his leg, leading to his rescue. A blank answer is wrong (`OUTPUT = 0`).\n- Lucy could not hear the older sheep because she had already left to find the way to the valley. Saying she could not hear them because the older sheep were “beside themselves with worry” is wrong (`OUTPUT = 0`); that describes their emotional state, not why Lucy could not hear them.\n\nOUTPUT FORMAT\nReturn exactly one line and nothing else:\n\nOUTPUT = 0\n\nor\n\nOUTPUT = 1\n\nor\n\nOUTPUT = 2",
+      "fields": [
+        {
+          "prefix": "Reading Item:",
+          "description": "The story, reading-comprehension question, and child's response to score."
+        },
+        {
+          "prefix": "Label:",
+          "description": "Exactly one label: 0, 1, or 2."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.10",
+      "dspy": "3.3.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

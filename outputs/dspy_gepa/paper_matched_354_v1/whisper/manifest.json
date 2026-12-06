@@ -1,0 +1,40 @@
+{
+  "created_at_utc": "20261129T044255Z",
+  "implementation": "dspy.GEPA",
+  "dspy_version": "3.3.0",
+  "input": "/Users/aavideora/Documents/answerscoring-clean/data/roars_matched_354/train_whisper.jsonl",
+  "input_sha256": "bf27fc64fbb11b6f446d33b0b76b34d4ca9195081b2f18c893071762c01d2cef",
+  "seed_instruction": "author_zero_shot",
+  "split": {
+    "method": "whole-question-group holdout",
+    "validation_groups": [
+      "roars||2||Q4",
+      "roars||2||Q8"
+    ],
+    "train_rows": 534,
+    "validation_rows": 180,
+    "train_label_counts": {
+      "0": 200,
+      "1": 54,
+      "2": 280
+    },
+    "validation_label_counts": {
+      "0": 68,
+      "1": 10,
+      "2": 102
+    }
+  },
+  "task_model": "gpt-5.6-luna",
+  "task_reasoning": "none",
+  "reflection_model": "gpt-5.6-sol",
+  "reflection_reasoning": "medium",
+  "reflection_prompt_template": {
+    "source": "GEPA default",
+    "artifact": "reflection_prompt_template.txt",
+    "sha256": "c8125637a50786c335d73d2f0ac78b5463059d46a75843dae74576ddb8b28c80"
+  },
+  "max_metric_calls": 2000,
+  "reflection_minibatch_size": 3,
+  "seed": 0,
+  "external_student_data_confirmed": true
+}

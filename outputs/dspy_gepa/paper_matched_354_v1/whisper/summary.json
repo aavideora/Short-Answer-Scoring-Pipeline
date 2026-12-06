@@ -1,0 +1,36 @@
+{
+  "best_candidate_index": 10,
+  "num_candidates": 11,
+  "gepa_validation_score": 0.9458333333333333,
+  "gepa_total_metric_calls": 2079,
+  "gepa_full_validation_evaluations": 11,
+  "seed_validation": {
+    "n_rows": 180,
+    "n_valid": 180,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.9069444444444444,
+    "accuracy": 0.6944444444444444,
+    "qwk": 0.775435721733949
+  },
+  "optimized_validation": {
+    "n_rows": 180,
+    "n_valid": 180,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.9402777777777778,
+    "accuracy": 0.8111111111111111,
+    "qwk": 0.8618646487721302
+  },
+  "task_lm_usage": {
+    "calls_retained_in_history": 2439,
+    "input_tokens": 4392222,
+    "output_tokens": 39024,
+    "provider_reported_cost_usd": 0.4259886000000001
+  },
+  "reflection_lm_usage": {
+    "calls_retained_in_history": 10,
+    "input_tokens": 37860,
+    "output_tokens": 14839,
+    "provider_reported_cost_usd": 0.48605
+  },
+  "output_dir": "/Users/aavideora/Documents/answerscoring-clean/outputs/dspy_gepa/paper_matched_354_v1/whisper"
+}

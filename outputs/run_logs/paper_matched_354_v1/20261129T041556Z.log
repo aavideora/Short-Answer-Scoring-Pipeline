@@ -1,0 +1,8 @@
+Run ID: 20261129T041556Z
+Started at: 2026-11-29T04:15:56Z
+Maximum runtime: 3600 seconds
+Combined stdout/stderr log: outputs/run_logs/paper_matched_354_v1/20261129T041556Z.log
+Preflight passed: all six matched datasets contain 714 train and 354 eval rows.
+Run state: completed; stage: preflight; exit code: 0
+Combined stdout/stderr log: outputs/run_logs/paper_matched_354_v1/20261129T041556Z.log
+Run status: outputs/run_logs/paper_matched_354_v1/20261129T041556Z.status.json

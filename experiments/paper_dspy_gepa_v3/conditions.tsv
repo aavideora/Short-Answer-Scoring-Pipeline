@@ -1,0 +1,7 @@
+# Configure this file only after the supplied dataset and requested modalities are known.
+# Paths are relative to --data-root. Use - when a split is not needed for a condition.
+# Set train_gepa=yes only for modalities that should receive an optimized prompt.
+# Set evaluate=yes for every modality whose eval split should be scored.
+condition	train_file	eval_file	train_gepa	evaluate
+# manual	train_manual.jsonl	eval_manual.jsonl	yes	no
+# whisper	-	eval_whisper.jsonl	no	yes

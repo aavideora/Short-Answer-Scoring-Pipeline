@@ -1,0 +1,36 @@
+{
+  "best_candidate_index": 9,
+  "num_candidates": 11,
+  "gepa_validation_score": 0.9444444444444444,
+  "gepa_total_metric_calls": 2097,
+  "gepa_full_validation_evaluations": 11,
+  "seed_validation": {
+    "n_rows": 180,
+    "n_valid": 180,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.9208333333333333,
+    "accuracy": 0.7166666666666667,
+    "qwk": 0.8073167067307692
+  },
+  "optimized_validation": {
+    "n_rows": 180,
+    "n_valid": 180,
+    "n_invalid": 0,
+    "mean_ordinal_utility": 0.9444444444444444,
+    "accuracy": 0.8277777777777777,
+    "qwk": 0.8744769874476988
+  },
+  "task_lm_usage": {
+    "calls_retained_in_history": 2457,
+    "input_tokens": 3308141,
+    "output_tokens": 39780,
+    "provider_reported_cost_usd": 0.62741057
+  },
+  "reflection_lm_usage": {
+    "calls_retained_in_history": 14,
+    "input_tokens": 45657,
+    "output_tokens": 15256,
+    "provider_reported_cost_usd": 0.5333630000000001
+  },
+  "output_dir": "/Users/aavideora/Documents/answerscoring-clean/outputs/dspy_gepa/paper_matched_354_v1/gpt4o_context"
+}

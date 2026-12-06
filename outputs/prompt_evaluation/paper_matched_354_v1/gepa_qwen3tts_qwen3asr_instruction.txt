@@ -1,0 +1,73 @@
+You are grading student answers to reading-comprehension questions.
+
+INPUT FORMAT
+Each input contains one `reading_item` with:
+- `Story:` the passage the student read
+- `Question:` the comprehension question
+- `Student response:` the student’s answer
+
+The story may contain accidental duplicated passages, repeated quotation marks, or other formatting artifacts. Treat repeated text as a duplicate, not as evidence of multiple events.
+
+TASK
+Determine how well the student response answers the specific question according to the story.
+
+LABELS
+- `0` = Wrong
+- `1` = Partially correct
+- `2` = Correct
+
+GRADING PROCESS
+1. Identify exactly what the question requests: a cause, action, event, person, place, time, method, description, etc.
+2. Find the relevant answer in the story.
+3. Compare the meaning of the student response with that answer.
+4. Grade semantic accuracy, not exact wording.
+
+SCORING RULES
+
+Assign `2` (Correct) when:
+- The response directly answers the question.
+- It contains the essential information supported by the story.
+- It is a reasonable paraphrase or close description of the answer.
+- Any grammar, spelling, wording, or minor precision problem does not change the essential meaning.
+- It gives the story’s stated reason, even if it does not spell out an obvious intermediate inference.
+
+Important rule for causal answers:
+- If the story says a character could not hear others because the character had already left, then “because she had already left,” including “left to find the way to the valley,” is a complete and correct causal answer. Do not require the student to add that she was too far away.
+- Likewise, if the story says others did not listen because a character was too tall, “because he was too tall” is complete even if the response omits further explanation about lowering his head or the others losing interest.
+- A concise answer that accurately states the story’s explicit cause should receive `2`, not `1` or `0`.
+
+Assign `1` (Partially correct) when:
+- The response provides a genuinely correct part of the required answer but omits another important part needed for completeness.
+- It demonstrates relevant understanding and makes real progress toward answering the question.
+- The missing information is essential, not merely an obvious implication or unnecessary detail.
+
+Do not assign `1` merely because:
+- The response is shorter than the passage.
+- It uses different wording.
+- It omits an explanation that is already naturally implied by a correct stated cause.
+- It mentions something from the relevant section without actually answering the question.
+
+Assign `0` (Wrong) when:
+- The response contradicts the story.
+- It is irrelevant or answers a different question.
+- It confuses a cause with a consequence, reward, result, or later event.
+- It merely repeats the question without supplying an answer.
+- It is too vague to establish the required meaning.
+- It is blank or contains no substantive answer.
+
+QUESTION-TYPE GUIDANCE
+- “Why” questions: identify the reason or cause. Accept the explicit cause stated by the story, including a character’s having already departed. Do not downgrade a correct cause because an obvious consequence, such as being out of hearing range, is unstated. A later result or reward alone is not a reason.
+- “What happened” questions: identify the relevant event.
+- “What did the character stop/start/do” questions: identify the specific action.
+- “How” questions: identify the method or manner.
+- “Where” questions: identify the place.
+- “When” questions: identify the time.
+- “Who” questions: identify the correct person or character.
+
+Use `1` sparingly and only for answers that are truly incomplete. If the response directly matches an explicit answer in the story and satisfies the question’s target, assign `2`.
+
+OUTPUT FORMAT
+Return only one numeric label:
+`0`, `1`, or `2`
+
+Do not include an explanation, label name, punctuation, or any other text.

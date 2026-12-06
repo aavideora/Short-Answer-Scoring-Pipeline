@@ -1,0 +1,28 @@
+{
+  "judge": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are grading student answers to reading-comprehension questions.\n\nINPUT FORMAT\nEach input contains one `reading_item` with:\n- `Story:` the passage the student read\n- `Question:` the comprehension question\n- `Student response:` the student’s answer\n\nThe story may contain accidental duplicated passages, repeated quotation marks, or other formatting artifacts. Treat repeated text as a duplicate, not as evidence of multiple events.\n\nTASK\nDetermine how well the student response answers the specific question according to the story.\n\nLABELS\n- `0` = Wrong\n- `1` = Partially correct\n- `2` = Correct\n\nGRADING PROCESS\n1. Identify exactly what the question requests: a cause, action, event, person, place, time, method, description, etc.\n2. Find the relevant answer in the story.\n3. Compare the meaning of the student response with that answer.\n4. Grade semantic accuracy, not exact wording.\n\nSCORING RULES\n\nAssign `2` (Correct) when:\n- The response directly answers the question.\n- It contains the essential information supported by the story.\n- It is a reasonable paraphrase or close description of the answer.\n- Any grammar, spelling, wording, or minor precision problem does not change the essential meaning.\n- It gives the story’s stated reason, even if it does not spell out an obvious intermediate inference.\n\nImportant rule for causal answers:\n- If the story says a character could not hear others because the character had already left, then “because she had already left,” including “left to find the way to the valley,” is a complete and correct causal answer. Do not require the student to add that she was too far away.\n- Likewise, if the story says others did not listen because a character was too tall, “because he was too tall” is complete even if the response omits further explanation about lowering his head or the others losing interest.\n- A concise answer that accurately states the story’s explicit cause should receive `2`, not `1` or `0`.\n\nAssign `1` (Partially correct) when:\n- The response provides a genuinely correct part of the required answer but omits another important part needed for completeness.\n- It demonstrates relevant understanding and makes real progress toward answering the question.\n- The missing information is essential, not merely an obvious implication or unnecessary detail.\n\nDo not assign `1` merely because:\n- The response is shorter than the passage.\n- It uses different wording.\n- It omits an explanation that is already naturally implied by a correct stated cause.\n- It mentions something from the relevant section without actually answering the question.\n\nAssign `0` (Wrong) when:\n- The response contradicts the story.\n- It is irrelevant or answers a different question.\n- It confuses a cause with a consequence, reward, result, or later event.\n- It merely repeats the question without supplying an answer.\n- It is too vague to establish the required meaning.\n- It is blank or contains no substantive answer.\n\nQUESTION-TYPE GUIDANCE\n- “Why” questions: identify the reason or cause. Accept the explicit cause stated by the story, including a character’s having already departed. Do not downgrade a correct cause because an obvious consequence, such as being out of hearing range, is unstated. A later result or reward alone is not a reason.\n- “What happened” questions: identify the relevant event.\n- “What did the character stop/start/do” questions: identify the specific action.\n- “How” questions: identify the method or manner.\n- “Where” questions: identify the place.\n- “When” questions: identify the time.\n- “Who” questions: identify the correct person or character.\n\nUse `1` sparingly and only for answers that are truly incomplete. If the response directly matches an explicit answer in the story and satisfies the question’s target, assign `2`.\n\nOUTPUT FORMAT\nReturn only one numeric label:\n`0`, `1`, or `2`\n\nDo not include an explanation, label name, punctuation, or any other text.",
+      "fields": [
+        {
+          "prefix": "Reading Item:",
+          "description": "The story, reading-comprehension question, and child's response to score."
+        },
+        {
+          "prefix": "Label:",
+          "description": "Exactly one label: 0, 1, or 2."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.10",
+      "dspy": "3.3.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

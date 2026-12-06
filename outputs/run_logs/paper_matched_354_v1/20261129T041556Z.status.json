@@ -1,0 +1,10 @@
+{
+  "run_id": "20261129T041556Z",
+  "state": "completed",
+  "current_stage": "preflight",
+  "started_at_utc": "2026-11-29T04:15:56Z",
+  "ended_at_utc": "2026-11-29T04:15:56Z",
+  "exit_code": 0,
+  "max_runtime_seconds": 3600,
+  "log_file": "outputs/run_logs/paper_matched_354_v1/20261129T041556Z.log"
+}
