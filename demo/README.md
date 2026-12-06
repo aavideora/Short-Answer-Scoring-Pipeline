@@ -1,8 +1,13 @@
-# Qwen3-ASR MM interactive demo
+# Project demo page
 
-This static portfolio demo explains the project, presents public saved prediction examples, visualizes the paper result matrix, provides an interactive Qwen3-ASR MM setting explorer, and links to the reproducibility record. It does not call a model or start a new experiment.
+A static, single-page overview of the paper results for recruiters and reviewers:
+the headline finding, real saved predictions across typed and speech-to-text
+transcripts, how DSPy-GEPA optimization works, and the full result table. It
+shows saved results only and never calls a model.
 
-From the repository root, run:
+Live: https://aavideora.github.io/Short-Answer-Scoring-Pipeline/
+
+To preview locally from the repository root:
 
 ```bash
 python3 -m http.server 8000
@@ -10,4 +15,9 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000/demo/`.
 
-The demo is buildless HTML, CSS and JavaScript and can later be published directly with GitHub Pages.
+Every number and example in `app.js` is copied from files under `outputs/` and
+`data/`; the source paths are listed at the top of that file.
+
+**To add the paper link:** in `index.html`, set the `href` of the
+`data-paper-link` button (marked `TODO: PAPER_URL`). The button appears once
+the link is set. Add the citation in the footer as well.
