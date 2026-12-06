@@ -1,9 +1,8 @@
 # Project demo page
 
-A static, single-page overview of the paper results for recruiters and reviewers:
-the headline finding, real saved predictions across typed and speech-to-text
-transcripts, how DSPy-GEPA optimization works, and the full result table. It
-shows saved results only and never calls a model.
+A two-screen static overview for recruiters and reviewers: what the project
+did, and the three main findings. Plain HTML and CSS, no JavaScript; it shows
+saved results only and never calls a model.
 
 Live: https://aavideora.github.io/Short-Answer-Scoring-Pipeline/
 
@@ -15,9 +14,11 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000/demo/`.
 
-Every number and example in `app.js` is copied from files under `outputs/` and
-`data/`; the source paths are listed at the top of that file.
+QWK values come from
+`outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/significance.csv`.
+Per-question error rates are derived from the saved `dspy_author_zero_shot`
+prediction files in the same folder.
 
 **To add the paper link:** in `index.html`, set the `href` of the
-`data-paper-link` button (marked `TODO: PAPER_URL`). The button appears once
-the link is set. Add the citation in the footer as well.
+"Read the paper" button and remove its `hidden` attribute (marked
+`TODO: PAPER_URL`), and add a link in the footer.
