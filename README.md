@@ -1,4 +1,11 @@
-# ROARS DSPy-GEPA answer-scoring experiments
+# Robust Answer Scoring with DSPy-GEPA
+
+**[View live demo →](https://aavideora.github.io/Short-Answer-Scoring-Pipeline/demo/)**
+
+How closely does an LLM agree with human graders when speech recognition introduces errors into children’s answers? I compared manual transcripts with five speech-to-text versions and tested whether optimizing the grading prompt improved agreement.
+
+## Experiments
+
 
 This repository studies LLM grading of children's reading-comprehension answers on the public ROARS dataset. It is a cleaned research record containing three connected experiments and one prepared configurable workflow:
 
@@ -19,7 +26,7 @@ In short: use the **Paper experiment** to review the reported September table, t
 ## Start here
 
 - [Experiment index](docs/EXPERIMENTS.md)
-- [Qwen3-ASR MM interactive demo](demo/README.md)
+- [Live demo](https://aavideora.github.io/Short-Answer-Scoring-Pipeline/demo/) · [Demo documentation](demo/README.md)
 - [Paper DSPy-GEPA experiment](experiments/paper_dspy_gepa/README.md)
 - [Matched 354-row DSPy-GEPA experiment](experiments/paper_dspy_gepa_matched_354/README.md)
 - [Configurable paper V3 workflow](experiments/paper_dspy_gepa_v3/README.md)
