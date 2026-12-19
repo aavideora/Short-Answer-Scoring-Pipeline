@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Did the grade change? · Aavi Deora</title>
-<meta name="description" content="Explore how speech recognition changes a child's grade and test saved DSPy-GEPA prompts against human scores on ROARS.">
+<title>Can AI help teachers grade spoken answers? · Aavi Deora</title>
+<meta name="description" content="See how our team tested whether AI could help teachers assess reading comprehension from spoken answers. Compare AI scores with human grades.">
 <link rel="stylesheet" href="styles.css">
 <script defer src="results.js"></script>
 <script defer src="app.js?v=roars"></script>
@@ -13,18 +13,24 @@
 <header><a href="#" class="brand"><svg viewBox="0 0 36 32" width="36" aria-hidden="true"><path d="M3 13v6m7-13v20m8-23v26m8-20v14m7-10v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Aavi Deora</a><nav><a href="#listen">Transcripts</a><a href="#grade">Grading</a><a href="#lab">GEPA lab</a><a class="github" href="https://github.com/aavideora/Short-Answer-Scoring-Pipeline">GitHub ↗</a></nav></header>
 <main>
 <section class="hero">
-<div><small>Speech recognition &nbsp; / &nbsp; LLM evaluation</small>
-<h1>When “flood” becomes <em>“blood,”</em> does the grade change?</h1>
-<p>I tested how speech recognition errors affect an AI grader’s agreement with human readers, then used DSPy-GEPA to rewrite its grading instructions.</p>
-<a class="cta" href="#listen">Try an answer ↓</a> <a class="jump" href="#findings">See findings</a></div>
+<div>
+  <small>Reading comprehension · ROARS</small>
+  <h1>Can AI help <em>teachers</em> grade spoken answers?</h1>
+  <p>After a class reads a story, a teacher wants to know who understood it and who needs help. Listening to every child’s answer takes time.</p>
+  <p>Imagine each child answering into a microphone. An app turns their words into text and suggests a score for the teacher to review.</p>
+  <p><strong>How reliable would those scores be?</strong> Our team compared AI scores with human grades and tested what happens when the app mishears a word.</p>
+  <a class="cta" href="#listen">See an example ↓</a>
+  <a class="jump" href="#findings">See findings</a>
+</div>
 <img src="student.webp" alt="Block figures of Nobita speaking at a laptop and Doraemon listening" width="900" height="900">
 </section>
-<div class="flow"><span>Spoken answer</span><b>→</b><span>Transcript</span><b>→</b><span>AI grade</span><b>→</b><span>Human comparison</span></div>
+<div class="flow"><span>Spoken answer</span><b>→</b><span>Transcript</span><b>→</b><span>AI grade</span><b>→</b><span>Human grade check</span></div>
 <noscript>Enable JavaScript to switch between saved results. The main findings are at the end of this page.</noscript>
 <section id="listen">
 <small>01 &nbsp; / &nbsp; One answer · ROARS</small>
-<h2>What did the grader hear?</h2>
-<p>Switch from audio alone to audio with the story and question. For ROARS, we synthesized speech from written answers so we could test different transcription systems.</p>
+<h2>What if the app hears “blood” instead of “flood”?</h2>
+<p>In the first example, a child explains why animals climbed trees to escape a flood. Select <strong>GPT-4o · context</strong> to give the transcription system the story and question. Watch what changes in the transcript and the score.</p>
+<p class="note">For this study, we used computer-generated voices to read children’s written answers aloud. Each system heard the same answer.</p>
 <div class="panel">
 <div class="line"><strong id="counter"></strong><button id="next">Next answer →</button></div>
 <h3 id="question"></h3>
