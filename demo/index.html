@@ -1,132 +1,77 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Grading children's answers through speech-to-text errors · LLM + DSPy-GEPA</title>
-    <meta
-      name="description"
-      content="An LLM grader agrees with human raters at QWK 0.84 on typed answers but only 0.67–0.70 on speech-to-text transcripts. DSPy-GEPA prompt optimization wins back +0.01 to +0.04."
-    />
-    <meta property="og:title" content="Grading children's answers through speech-to-text errors" />
-    <meta property="og:description" content="What I built and what I found: LLM grading of reading-comprehension answers across typed and ASR transcripts, with DSPy-GEPA prompt optimization." />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <main>
-      <!-- ============ SCREEN 1: WHAT I DID ============ -->
-      <section class="screen" aria-labelledby="title">
-        <div class="wrap">
-          <p class="eyebrow">Research project · LLM grading · speech recognition · prompt optimization</p>
-          <h1 id="title">Can an LLM grade children's answers when speech-to-text gets them wrong?</h1>
-
-          <!-- TODO: confirm author list / byline wording -->
-          <p class="byline">Aavi Deora · public ROARS reading-comprehension dataset</p>
-
-          <p class="lede">
-            Children read a short story and answered questions about it. I had an LLM grade each answer as
-            <strong>wrong (0)</strong>, <strong>partially correct (1)</strong> or <strong>correct (2)</strong>, and measured how
-            closely it agreed with human graders. I tested the original typed answers and five speech-to-text versions of the
-            same answers, then used <strong>DSPy-GEPA</strong> to automatically rewrite the grading prompt and see how much of
-            the gap it could close.
-          </p>
-
-          <ol class="pipeline" aria-label="Method">
-            <li><span class="n">1</span><strong>Answer</strong><span>Typed, plus 5 speech-to-text transcripts (GPT-4o ×2, Parakeet, Qwen3-ASR, Whisper)</span></li>
-            <li><span class="n">2</span><strong>LLM grader</strong><span>Story + question + answer → score 0, 1 or 2</span></li>
-            <li><span class="n">3</span><strong>Compare</strong><span>Agreement with human graders (QWK*) on held-out answers</span></li>
-            <li><span class="n">4</span><strong>Optimize</strong><span>GEPA: a second LLM reads the grader's mistakes and rewrites its prompt</span></li>
-          </ol>
-          <p class="note">*QWK = quadratic weighted kappa: 0 is chance, 1 is perfect agreement.</p>
-
-          <div class="actions">
-            <!-- TODO: PAPER_URL — set href and delete the hidden attribute -->
-            <a class="btn btn-primary" href="#" hidden>Read the paper</a>
-            <a class="btn btn-primary" href="https://github.com/aavideora/Short-Answer-Scoring-Pipeline">View the code</a>
-            <a class="btn btn-ghost" href="#findings">What I found ↓</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ SCREEN 2: WHAT I FOUND ============ -->
-      <section class="screen screen-alt" id="findings" aria-labelledby="findings-title">
-        <div class="wrap">
-          <h2 id="findings-title">What I found</h2>
-
-          <div class="findings">
-            <article class="finding">
-              <p class="big">0.84 <span class="arrow">→</span> 0.67–0.70</p>
-              <h3>1. Speech-to-text errors are the biggest problem</h3>
-              <p>
-                With the same prompt, agreement with humans falls sharply on transcripts. One misheard word is enough:
-                “<em>flood</em> river was splashed…” became “<em>blood</em> river…” and a partially correct answer was graded wrong.
-              </p>
-            </article>
-
-            <article class="finding">
-              <p class="big">+0.01 to +0.04</p>
-              <h3>2. Prompt optimization helps, but only a little</h3>
-              <p>
-                The GEPA-optimized prompt improved agreement on every transcript type. Three of the six gains were significant
-                (p&nbsp;&lt;&nbsp;0.05), and none survived correction for multiple comparisons. It narrows the gap but doesn't close it.
-              </p>
-            </article>
-
-            <article class="finding">
-              <p class="big">44% <span class="small">vs 3–15%</span></p>
-              <h3>3. Mistakes pile up on one question</h3>
-              <p>
-                The grader struggles most with a <em>why</em> question, where the answer has to give a cause from the story.
-                That one question accounts for 59% of all grading errors on typed answers.
-              </p>
-            </article>
-          </div>
-
-          <div class="figures">
-            <figure class="fig">
-              <figcaption>
-                <strong>Agreement with human graders</strong>
-                <span>Original prompt vs. GEPA-optimized prompt, held-out answers</span>
-              </figcaption>
-              <div class="legend">
-                <span><i class="dot dot-base"></i>Original prompt</span>
-                <span><i class="dot dot-gepa"></i>GEPA prompt</span>
-              </div>
-              <div class="dumbbell" role="img" aria-label="QWK, original then GEPA prompt: Typed 0.84 to 0.87; GPT-4o with context 0.70 to 0.73; GPT-4o no prompt 0.67 to 0.72; Parakeet 0.69 to 0.70; Qwen3-ASR 0.67 to 0.68; Whisper 0.68 to 0.70.">
-                <div class="axis"><span style="left:0%">0.60</span><span style="left:33.3%">0.70</span><span style="left:66.7%">0.80</span><span style="left:100%">0.90</span></div>
-                <div class="row"><span class="lbl">Typed</span><div class="track"><i class="seg" style="left:80.5%;width:9.4%"></i><i class="dot dot-base" style="left:80.5%"></i><i class="dot dot-gepa" style="left:89.9%"></i></div><span class="val">0.84 → 0.87</span></div>
-                <div class="row"><span class="lbl">GPT-4o + context</span><div class="track"><i class="seg" style="left:31.9%;width:12.7%"></i><i class="dot dot-base" style="left:31.9%"></i><i class="dot dot-gepa" style="left:44.6%"></i></div><span class="val">0.70 → 0.73</span></div>
-                <div class="row"><span class="lbl">GPT-4o, no prompt</span><div class="track"><i class="seg" style="left:24.4%;width:14.2%"></i><i class="dot dot-base" style="left:24.4%"></i><i class="dot dot-gepa" style="left:38.6%"></i></div><span class="val">0.67 → 0.72</span></div>
-                <div class="row"><span class="lbl">Parakeet</span><div class="track"><i class="seg" style="left:29.2%;width:4.2%"></i><i class="dot dot-base" style="left:29.2%"></i><i class="dot dot-gepa" style="left:33.4%"></i></div><span class="val">0.69 → 0.70</span></div>
-                <div class="row"><span class="lbl">Qwen3-ASR</span><div class="track"><i class="seg" style="left:24.1%;width:3.5%"></i><i class="dot dot-base" style="left:24.1%"></i><i class="dot dot-gepa" style="left:27.6%"></i></div><span class="val">0.67 → 0.68</span></div>
-                <div class="row"><span class="lbl">Whisper</span><div class="track"><i class="seg" style="left:26.6%;width:7.6%"></i><i class="dot dot-base" style="left:26.6%"></i><i class="dot dot-gepa" style="left:34.2%"></i></div><span class="val">0.68 → 0.70</span></div>
-              </div>
-              <p class="src">Axis starts at 0.60. The GEPA prompt shown was optimized on typed answers.</p>
-            </figure>
-
-            <figure class="fig">
-              <figcaption>
-                <strong>How often the grader is wrong, by question</strong>
-                <span>Typed answers, original prompt (about 90 answers per question)</span>
-              </figcaption>
-              <div class="bars" role="img" aria-label="Error rate by question: Why did the animals climb to the treetops 44%; When did Lucy reach the road 15%; Where did the animals need to go 14%; What did Jack try to do with Lucy 3%.">
-                <div class="bar-row"><span class="q">Why were the animals trying to climb to the treetops?</span><div class="bar"><i style="width:44.4%" class="hot"></i></div><span class="val">44%</span></div>
-                <div class="bar-row"><span class="q">When did Lucy reach the road?</span><div class="bar"><i style="width:14.8%"></i></div><span class="val">15%</span></div>
-                <div class="bar-row"><span class="q">Where did the animals need to go to get help?</span><div class="bar"><i style="width:13.6%"></i></div><span class="val">14%</span></div>
-                <div class="bar-row"><span class="q">What did Jack try to do with Lucy?</span><div class="bar"><i style="width:3.4%"></i></div><span class="val">3%</span></div>
-              </div>
-              <p class="src">On the GPT-4o, Parakeet and Qwen3-ASR transcripts, the “when” question doubles to 30%: “in the night” came out as “but then the knight”.</p>
-            </figure>
-          </div>
-
-          <footer class="links">
-            <a href="https://github.com/aavideora/Short-Answer-Scoring-Pipeline">Code &amp; reproducibility</a>
-            <a href="https://github.com/aavideora/Short-Answer-Scoring-Pipeline/blob/main/outputs/prompt_evaluation/dspy_gepa_suite_luna_none_20260918T005324Z/significance.md">Full results table</a>
-            <a href="https://github.com/aavideora/Short-Answer-Scoring-Pipeline/blob/main/outputs/dspy_gepa/train_manual_author_zero_shot_seed/optimized_instruction.txt">The optimized prompt</a>
-            <!-- TODO: PAPER_URL — add a "Paper" link here -->
-          </footer>
-        </div>
-      </section>
-    </main>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did the grade change? · Aavi Deora</title>
+<meta name="description" content="Explore how speech recognition changes a child's grade and test saved DSPy-GEPA prompts against human scores on ROARS.">
+<link rel="stylesheet" href="styles.css">
+<script defer src="results.js"></script>
+<script defer src="app.js?v=roars"></script>
+</head>
+<body>
+<header><a href="#" class="brand"><svg viewBox="0 0 36 32" width="36" aria-hidden="true"><path d="M3 13v6m7-13v20m8-23v26m8-20v14m7-10v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Aavi Deora</a><nav><a href="#listen">Transcripts</a><a href="#grade">Grading</a><a href="#lab">GEPA lab</a><a class="github" href="https://github.com/aavideora/Short-Answer-Scoring-Pipeline">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small>Speech recognition &nbsp; / &nbsp; LLM evaluation</small>
+<h1>When “flood” becomes <em>“blood,”</em> does the grade change?</h1>
+<p>I tested how speech recognition errors affect an AI grader’s agreement with human readers, then used DSPy-GEPA to rewrite its grading instructions.</p>
+<a class="cta" href="#listen">Try an answer ↓</a> <a class="jump" href="#findings">See findings</a></div>
+<img src="student.webp" alt="Block figures of Nobita speaking at a laptop and Doraemon listening" width="900" height="900">
+</section>
+<div class="flow"><span>Spoken answer</span><b>→</b><span>Transcript</span><b>→</b><span>AI grade</span><b>→</b><span>Human comparison</span></div>
+<noscript>Enable JavaScript to switch between saved results. The main findings are at the end of this page.</noscript>
+<section id="listen">
+<small>01 &nbsp; / &nbsp; One answer · ROARS</small>
+<h2>What did the grader hear?</h2>
+<p>Switch from audio alone to audio with the story and question. For ROARS, we synthesized speech from written answers so we could test different transcription systems.</p>
+<div class="panel">
+<div class="line"><strong id="counter"></strong><button id="next">Next answer →</button></div>
+<h3 id="question"></h3>
+<div id="sources" class="choices" role="group" aria-label="Transcription system"></div>
+<div class="pair" aria-live="polite">
+<div><small>Original answer</small><blockquote id="original"></blockquote><div id="human"></div></div>
+<div><small id="heard"></small><blockquote id="transcript"></blockquote><div id="machine"></div></div>
+</div>
+<div class="line"><span id="edits"></span><label><input type="checkbox" role="switch" id="opt"> Use GEPA grading</label></div>
+<span class="note">Highlights show word edits. This answer’s word error rate (WER) ignores case and punctuation.</span><p id="lesson"></p>
+</div>
+<details><summary>Compare ROARS word errors across speech generators</summary>
+<p>Our team also ran the transcription systems on regenerated speech. Pick a speech generator to see corpus word error rates and the number of clips scored. These later runs have different coverage from the grading study.</p>
+<div id="voice" class="choices" role="group" aria-label="Speech generator"></div>
+<div id="clips" aria-live="polite"></div>
+</details>
+</section>
+<section id="grade">
+<div class="intro"><div><small>02 &nbsp; / &nbsp; Across the test set · ROARS</small>
+<h2>Can a better prompt help?</h2><p>I kept the grader fixed. A second model reviewed grading mistakes and proposed new instructions. GEPA tested those revisions and selected a prompt to use on unseen answers.</p></div><img src="grader.webp" alt="Blue scorecard with checkmarks and a yellow pencil" loading="lazy" width="900" height="900"></div>
+<div class="panel">
+<div class="controls"><label>Transcript to grade<select id="input"></select></label><label>Grading instructions<select id="strategy"></select></label></div>
+<div id="overall" aria-live="polite"></div>
+<details><summary>Read the grading instructions</summary><div id="instructions"></div></details>
+</div>
+<p class="note">QWK (quadratic weighted kappa) measures agreement beyond chance. A two-grade miss costs four times as much as a one-grade miss. A perfect match scores 1. Accuracy counts exact matches.</p>
+<details><summary>How I compared the runs</summary><p>The paper compares the original zero-shot prompt with GEPA trained on manual answers. The other training sources and Parakeet come from the wider experiment. The September runs used 354 manual answers, 340 Whisper answers and 341 for each remaining source. Compare prompts within a source. The sets differ in membership and the Whisper extension used a different temperature setting.</p></details>
+</section>
+<section id="lab">
+<small>03 &nbsp; / &nbsp; Follow-up · Qwen3-ASR MM</small>
+<h2>How should the AI learn from mistakes?</h2>
+<p>I changed how many examples the reflection model reviewed at once, then tested four ways to ask for feedback. Explore the two experiments separately.</p>
+<div class="panel">
+<div id="stage" class="choices" role="group" aria-label="Experiment"></div>
+<p id="hint"></p>
+<div id="variant" class="choices" role="group" aria-label="Optimization setting"></div>
+<div id="external" aria-live="polite"></div>
+<p id="finding"></p>
+<details><summary>Compare reflection and grading prompts</summary><div id="templates"></div></details>
+</div>
+<p class="note">Each experiment has its own baseline on 341 held-out answers from a separate transcript version. Qwen3-ASR supplied text, GPT-5.6 Luna graded it, and GPT-5.6 Sol proposed revisions. Each optimization had a budget of 2,000 metric calls.</p>
+</section>
+<section id="findings"><small>04 &nbsp; / &nbsp; What I found</small><h2>Where the gains came from</h2>
+<article><strong>4.15% → 3.49%</strong><p>On regenerated ROARS speech from Qwen3-TTS, GPT-4o’s word error rate was 4.15% with audio alone and 3.49% with the story and question. See the transcript comparison for coverage and StyleTTS2 results.</p></article>
+<article><strong>17.7%</strong><p>In our paper, optimizing the prompt on manual answers recovered 17.7% of the average ROARS agreement gap. Across the paper’s ASR conditions, QWK rose from 0.680 to 0.709. Manual answers scored 0.842 at baseline.</p></article>
+<article><strong>5 vs. 10</strong><p>Ten examples per reflection won on internal utility. Five gave the highest held-out agreement in the follow-up. Checking both revealed which prompt transferred best in this run.</p></article>
+</section>
+</main>
+<footer><strong>Aavi Deora · Research project</strong><a href="https://github.com/aavideora/Short-Answer-Scoring-Pipeline/tree/main/demo">Sources &amp; methods ↗</a><a href="#">Back to top ↑</a></footer>
+</body></html>
